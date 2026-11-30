@@ -4,7 +4,7 @@ Branch `bellview/integration`. Baseline `5df6dfe`. Initial audit and setup corre
 
 ## Current phase
 
-Knowledge integration, draft configuration, and synthetic validation. Ten Markdown sources were integrated verbatim. The owner then confirmed that a final exam is required. Product Knowledge v1.1 reflects that correction and the original remains in Git history. The original source transcript is on the owner's local computer. Its shortened playbook has a separate role. The supplied analytics file awaits verification of the requested 8:59 p.m. Central revision.
+Knowledge integration, draft configuration, and synthetic validation. All eleven Markdown sources were integrated verbatim at import. The owner then confirmed that a final exam is required. Product Knowledge v1.1 reflects that correction and the original remains in Git history. The original source transcript is on the owner's local computer. Its shortened playbook has a separate role. The owner confirmed the November 29, 2026 analytics revision from about 8:59 p.m. Central. It is integrated as `bellview/knowledge/analytics-rules.md` and consumed by the interpretation command.
 
 ## Working components
 
@@ -17,7 +17,7 @@ Knowledge integration, draft configuration, and synthetic validation. Ten Markdo
 
 ## Next work and launch requirements
 
-1. Verify the exact analytics revision and import the original training transcript privately. Complete the rubric, challenger source grounding, pilot policy and calibrated evaluation inputs.
+1. Import the original training transcript privately. Complete the rubric, challenger source grounding, pilot policy and calibrated evaluation inputs.
 2. Verify active provider and course requirements, including exam monitoring and scoring, approved methods and exact ethics allocations. Confirm the three live product links, course mapping and allowed callback number. Review the static disclosure and vendor storage settings.
 3. Supply approved written AI marketing consent evidence, DNC and callback process, calling hours, attempt policy, and signed configuration evidence for the kit. Licensed-prospect exports identify prospects and supply renewal context. They supply no consent evidence.
 4. Verify a deterministic checkout reference in a sandbox with the existing fulfillment flow. Keep order and enrollment records outside Git. Approve report costs and expense classifications. Confirm eligible Retell Call read scope on a separate processing key or use approved exports.

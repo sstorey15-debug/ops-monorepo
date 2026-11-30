@@ -1,6 +1,6 @@
 # Bellview knowledge manifest
 
-The owner uploaded all eleven Markdown references after the initial workspace and Drive searches. Ten were integrated byte for byte at import. The owner then corrected the final-exam requirement in Product Knowledge v1.1. The uploaded v1.0 text remains in Git history. The uploaded analytics file is pending confirmation of the timestamped revision requested in the brief. The table records the source version and runtime dependency.
+The owner uploaded all eleven Markdown references after the initial workspace and Drive searches. All eleven were integrated byte for byte at import. The owner then corrected the final-exam requirement in Product Knowledge v1.1. The uploaded v1.0 text remains in Git history. The owner confirmed that the upload named `analytics-rules.md` is the November 29, 2026 revision from about 8:59 p.m. Central, originally identified as `analytics-rules(1).md` in the brief. The table records the source version and runtime dependency.
 
 | Original filename | Integrated filename | Version and status | Purpose and dependent agents |
 | --- | --- | --- | --- |
@@ -13,10 +13,10 @@ The owner uploaded all eleven Markdown references after the initial workspace an
 | checkout-process.md | checkout-process.md | Unnumbered owner upload | Closers, QA and checkout attribution verification |
 | qa-training.md | qa-training.md | 1.0 pilot | Primary QA criteria and versioned scores |
 | qa-adversarial-agent.md | qa-adversarial-agent.md | 1.0 | Independent QA and reconciliation |
-| analytics-rules(1).md | analytics-rules.md | Uploaded as `analytics-rules.md`, 1.0 pilot, revision identity pending | Reporting definitions and thresholds. Requested source is the approximately 8:59 p.m. Central revision. |
+| analytics-rules(1).md | analytics-rules.md | 1.0 pilot, owner-confirmed November 29, 2026 at about 8:59 p.m. Central | Reporting definitions and thresholds for the analytics agent. |
 | experiment-rules.md | experiment-rules.md | 1.0.0 proposed | Assignment and inference rules for experiments |
 
-The original training transcript is also missing. Adversarial QA methodology signoff depends on the original. Any private transcript must stay in private operational storage.
+The reuploaded closer-training playbook matched the integrated copy byte for byte. The original training transcript is still outstanding. Adversarial QA methodology signoff depends on the original. Any private transcript must stay in private operational storage.
 
 Apply safeguards and confirmed compliance first, then approved product facts and original source documents. Owner-approved decisions govern operational changes within those boundaries. Generated summaries and proposals carry no independent authority. The implementation brief establishes the verified-sale conversion formula and operational restrictions. It supplies no product pricing or source-specific scoring criteria.
 
@@ -27,4 +27,4 @@ Apply safeguards and confirmed compliance first, then approved product facts and
 - Historical WebCE review paraphrases do not establish current features, reliability or comparative outcomes. Keep those claims out of the runtime.
 - Script A and the disposition file describe voicemail and callbacks subject to campaign policy. The existing kit defaults to silent voicemail hang-up and owner-only dispatch.
 - Where a file uses a legacy logical reference, map `sales-training.md` to `bellview_voice_closer_sales_training.md`, `compliance-rules.md` to `compliance.md`, and `sales-script.md` to the actual versioned assigned script. The original `Pasted text.txt` referenced by training is a separate transcript. The upload named `Pasted text.txt` in this session is the implementation brief.
-- The working analytics file and experiment policy use different proposed windows and distinguish call-level conversion, unique-prospect experimental conversion, and verified paid order counts. Require separate explicit approved window settings and report both bases.
+- The analytics rules and experiment policy use different proposed windows and distinguish call-level conversion, unique-prospect experimental conversion, and verified paid order counts. Require separate explicit approved window settings and report both bases.

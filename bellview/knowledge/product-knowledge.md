@@ -1,6 +1,6 @@
 # Bellview Continuing Education - Product Knowledge
 
-Version: 1.0 | Updated: November 29, 2026 | Status: Owner-confirmed core product facts; remaining details restricted pending verification
+Version: 1.1 | Updated: November 29, 2026 | Status: Owner-confirmed core product facts; remaining details restricted pending verification
 
 ## 1. Purpose and authority
 
@@ -61,9 +61,9 @@ The three historical bundle configurations contain 12 unique course IDs because 
 
 - Online courses through the Bellview CE student learning area (LearnWorlds).
 - Courses are designed to be completed around the student's schedule, subject to required timing and participation controls.
-- All courses are offered without a final exam, as confirmed by the owner in response to the question "Are all courses offered without a final exam?"
+- A final exam is required under the current Bellview course requirements, as confirmed by the owner. Exact monitoring, scoring, retake, and course-specific conditions remain subject to verification.
 - Existing operational notes describe SCORM 2004 delivery and PIN-based participation verification; exact technical and timing settings remain subject to verification.
-- No final exam does not mean no activities, participation checks or required study time.
+- Required course activities, participation checks and study time apply in addition to the final exam.
 - Students must complete all applicable course requirements to receive credit.
 - Never suggest skipping required timers, sharing login credentials or completing CE on someone else's behalf.
 - Students have 12 months of course access, as confirmed by the owner. The exact access start date, extension terms, supported devices, audio features and accessibility accommodations are not confirmed; do not promise them.
@@ -106,7 +106,7 @@ Historical published policy: refund requests must be emailed; refunds are not av
 
 **Can I do it online?** Yes. The courses are delivered online through the student learning area, subject to required course participation and timing controls.
 
-**Is there a final exam?** No. All courses are offered without a final exam. Required course participation and completion requirements still apply.
+**Is there a final exam?** Yes. A final exam is required. For exact monitoring, passing or retake requirements, contact Bellview support.
 
 **How long do I have access?** You have 12 months of course access. Your license renewal and CE deadlines still apply.
 
@@ -132,7 +132,7 @@ Use consistent bundle keys: TX_ADJUSTER, TX_PC, TX_LH. Track quoted total, scrip
 
 - Retail tuition: $79 for each bundle; standard total $110.20 including the documented $31.20 reporting fee.
 - Ethics: included in every bundle; exact ethics hours vary by bundle.
-- Final exams: none. Owner answered yes to "Are all courses offered without a final exam?"
+- Final exam: required, as corrected and confirmed by the owner.
 - Reporting: immediately through Sircon; no guarantee of instantaneous state posting.
 - Course access: 12 months.
 - P&C sixth course: Texas P&C Risk Analysis, Underwriting Information & Exposure Classification (149084).
@@ -141,7 +141,7 @@ Use consistent bundle keys: TX_ADJUSTER, TX_PC, TX_LH. Track quoted total, scrip
 
 - Exact current ethics and general credit allocation for each bundle. Until supplied, do not quote specific ethics hours.
 - Current course roster, enrollment mappings and individual credit hours against live LMS and approval records; 149084 inclusion is owner-confirmed.
-- PIN checks, classroom-equivalent classification and required timers across all courses.
+- PIN checks, instructional classification, required timers, and exam monitoring, score and retake conditions across all courses.
 - Certificate delivery, access start date, current refund policy and support arrangements.
 - Current availability of all courses in the LMS.
 
@@ -153,5 +153,5 @@ These unresolved details are restricted claims, not permission to guess. Escalat
 - Bellview CE Texas Continuing Education.txt, October 27, 2026 landing-page snapshot: $79 tuition, $31.20 reporting fee, six courses, ethics, provider number, P&C marketing lineup. Historical agency discount superseded by later removal.
 - Prior November 29 Life & Health checkout work: $110.20 standard total; one-off $10 discount is not a standard offer.
 - Prior Bellview operational notes and customer communications: learning platform, participation checks, reporting and refund details; unresolved conflicts identified above.
-- Owner confirmations, November 29, 2026: $79 tuition; variable ethics hours; all courses without a final exam (affirmative response to the negatively phrased question); immediate reporting; 12-month access; P&C course 149084. These supersede conflicting historical statements.
+- Owner confirmations, November 29, 2026: $79 tuition; variable ethics hours; final exam required (explicit owner correction during integration); immediate reporting; 12-month access; P&C course 149084. These supersede conflicting historical statements.
 - Live public website could not be retrieved during original drafting. This revision uses owner confirmations, not a live catalog or regulatory approval audit.

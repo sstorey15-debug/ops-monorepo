@@ -135,4 +135,11 @@ export type BellviewReport = {
   verifiedPayments: number;
   failedPayments: number;
   unattributedSales: number;
+  quality: {
+    reviewed: number;
+    reviewRequired: number;
+    criticalFailures: number;
+    majorFailures: number;
+    disagreementCalls: number;
+  };
 };

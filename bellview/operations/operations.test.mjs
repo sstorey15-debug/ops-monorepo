@@ -6,10 +6,12 @@ import { join } from "node:path";
 import { importSnapshot, openStore, purgePrivateEvidence, readCallForEvaluation } from "./store.mjs";
 import { reportFromStore } from "./report.mjs";
 import { reportingPeriods } from "./periods.mjs";
+import { qaReport } from "./qa-report.mjs";
+import { interpretReport } from "../agents/analytics.mjs";
 import { evaluateCall, pilotRubric, summarizeQuality } from "./qa.mjs";
 import { assignProspect, summarizeExperiment } from "./experiments.mjs";
 import { THRESHOLD_KEYS } from "../../agent-team-kit/skills/voice-call-staging/scripts/check-call-batch.mjs";
-import { compileCloserDrafts, sharedSources } from "../agents/closers.mjs";
+import { compileCloserDrafts, createScriptDrafts, sharedSources } from "../agents/closers.mjs";
 
 const start = Date.parse("2026-11-29T16:00:00Z");
 const period = {from: start, to: start + 60_000, asOf: start + 120_000};
@@ -208,11 +210,54 @@ test("QA weights exclude unobservable scores and surface compliance breaches ind
     { criterion: "discovery", category: "sales", grade: "scored", rating: 3 },
     { criterion: "delivery", category: "sales", grade: "uncertain" },
     { criterion: "objections", category: "sales", grade: "not_applicable" },
-    { criterion: "payment_privacy", category: "compliance", grade: "fail" },
+    { criterion: "TX-08", category: "compliance", grade: "fail" },
   ], false);
   assert.equal(result.numeric, 75);
   assert.equal(result.applicableWeight, 35);
   assert.equal(result.evidenceCoverage, 25 / 35);
   assert.equal(result.criticalGate, "FAIL_CRITICAL");
   assert.equal(result.reviewRequired, true);
+});
+
+test("three stored closer candidates render the fixed disclosure and isolate their assigned change", () => {
+  const opening = {business_name: "Bellview Continuing Education", purpose_phrases: ["our continuing education courses"],
+    recording_mode: "recorded", callback_number: "+15125550101"};
+  const scripts = createScriptDrafts(opening);
+  assert.deepEqual(Object.keys(scripts), ["BV-A-1", "BV-B-1", "BV-C-1"]);
+  for (const script of Object.values(scripts)) assert.match(script, /Is it OK to continue with the call being recorded and transcribed/);
+  assert.match(scripts["BV-B-1"], /recap the one need/);
+  assert.match(scripts["BV-C-1"], /stay on the phone/);
+  assert.throws(() => createScriptDrafts({...opening, callback_number: ""}), /opening settings/);
+});
+
+test("QA reporting keeps only comparable, resolved ratings and one call per prospect", () => {
+  const samples = ["intro", "discovery", "pitch", "close", "objections", "delivery"];
+  const calls = ["p1", "p1", "p2", "p3"].map((prospectId, index) => ({
+    id: `call_${index}`, prospectId, startedAt: start + index, live: true,
+    agentId: "agent-fixture", agentVersion: 1, scriptVersion: "script-A-1",
+  }));
+  const evaluations = calls.map((call, index) => ({
+    callId: call.id, agentId: call.agentId, agentVersion: call.agentVersion, scriptVersion: call.scriptVersion,
+    evaluatedAt: new Date(start + 60_000).toISOString(), rubricVersion: pilotRubric.version,
+    score: {criticalGate: "CLEAR"}, disagreements: [], status: "evaluated",
+    final: samples.map(criterion => ({criterion, category: "sales", grade: "scored", rating: index > 1 ? 4 : 1})),
+  }));
+  const review = qaReport(calls, evaluations, new Map([["call_2", []], ["call_3", []]]), period.asOf);
+  assert.equal(review.reviewed, 4);
+  assert.equal(review.descriptiveComparisons[0].sampleSize, 3);
+  assert.ok(Math.abs(review.descriptiveComparisons[0].correlation - 1) <= Number.EPSILON);
+});
+
+test("analytics suggestions require measured evidence and always require owner approval", async () => {
+  const report = {executive: {calls: 2, unknownLive: 1, liveConversion: null}, source: "synthetic"};
+  const draft = {hypothesis: "A classification gap is hiding the contact rate.", alternatives: "An incomplete export.",
+    action: "Check the call outcome export.", testPlan: "Compare unknown outcomes with a reviewed export.",
+    evidence: ["unknownLive"], successMetric: "liveContactRate"};
+  const input = {report, approvedAnalyticsRules: "Synthetic test instructions", request: async data => {
+    assert.equal(data.input.observed.calls, 2);
+    assert.equal("liveConversion" in data.input.observed, false);
+    return [draft];
+  }};
+  assert.equal((await interpretReport(input))[0].approvalRequired, true);
+  await assert.rejects(interpretReport({...input, request: () => [{...draft, evidence: ["liveConversion"]}]}), /measured evidence/);
 });

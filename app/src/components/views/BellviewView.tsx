@@ -64,7 +64,7 @@ export function BellviewView() {
     ["Live insurance agent conversations", executive.live],
     ["Verified attributable sales", executive.verifiedSales],
     ["Live-agent conversion", conversion(executive.liveConversion)],
-    ["Attributed revenue after refunds", money(executive.revenueCents, 100)],
+    ["Attributed collections after refunds and known tax", money(executive.revenueCents, 100)],
     ["Contribution profit", money(executive.contributionMicros, 1_000_000)],
     ["Subtotal after known direct costs", money(executive.directSubtotalMicros, 1_000_000)],
     ["Customer acquisition cost", money(executive.acquisitionCostMicros, 1_000_000)],
@@ -92,6 +92,23 @@ export function BellviewView() {
         {report.verifiedPayments} verified payments · {report.unattributedSales} unattributed · {report.failedPayments} failed.
         {executive.unknownLive > 0 && ` ${executive.unknownLive} calls lack a live-contact classification.`}
       </p>
+      <section aria-labelledby="bellview-quality" className="rounded-lg border border-slate-200 bg-white p-4">
+        <h3 id="bellview-quality" className="font-semibold text-slate-900">Quality assurance</h3>
+        <dl className="mt-2 grid grid-cols-2 gap-4 text-sm lg:grid-cols-4">
+          {([
+            ["Reviewed calls", report.quality.reviewed],
+            ["Need review", report.quality.reviewRequired],
+            ["Critical failures", report.quality.criticalFailures],
+            ["Major failures", report.quality.majorFailures],
+            ["Evaluator disagreements", report.quality.disagreementCalls],
+          ] as const).map(([label, value]) => (
+            <div key={label}>
+              <dt className="text-slate-600">{label}</dt>
+              <dd className="font-semibold tabular-nums text-slate-900">{value}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
       {report.closers.length > 0 && <PerformanceTable title="Closer performance" rows={report.closers} />}
       {report.scripts.length > 0 && <PerformanceTable title="Script performance" rows={report.scripts} />}
     </section>

@@ -50,11 +50,17 @@ export function projectReport(value: unknown): BellviewReport {
   const to = count(report.to);
   const asOf = count(report.asOf);
   if (from >= to || to > asOf || asOf > 8.64e15) throw new Error("Invalid sales dates");
+  const quality = object(report.quality);
   return {
     source: report.source, from, to, asOf,
     executive: totals(report.executive), closers: groups(report.closers), scripts: groups(report.scripts),
     verifiedPayments: count(report.verifiedPayments), failedPayments: count(report.failedPayments),
     unattributedSales: count(report.unattributedSales),
+    quality: {
+      reviewed: count(quality.reviewed), reviewRequired: count(quality.reviewRequired),
+      criticalFailures: count(quality.criticalFailures), majorFailures: count(quality.majorFailures),
+      disagreementCalls: count(quality.disagreementCalls),
+    },
   };
 }
 
@@ -67,6 +73,7 @@ const sampleReport: BellviewReport = {
   source: "synthetic", from: Date.parse("2026-11-23T06:00:00Z"), to: Date.parse("2026-11-30T06:00:00Z"),
   asOf: Date.parse("2026-11-30T06:00:00Z"), executive: sample, closers: [], scripts: [],
   verifiedPayments: 5, failedPayments: 1, unattributedSales: 1,
+  quality: { reviewed: 12, reviewRequired: 2, criticalFailures: 1, majorFailures: 1, disagreementCalls: 3 },
 };
 
 const digest = (value: string) => createHash("sha256").update(value).digest();

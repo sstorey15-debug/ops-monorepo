@@ -7,6 +7,7 @@ import { reportingPeriods } from "./periods.mjs";
 import { evaluateCall } from "./qa.mjs";
 import { compileCloserDrafts, createScriptDrafts, sharedSources } from "../agents/closers.mjs";
 import { requireId } from "./ingest.mjs";
+import { interpretReport } from "../agents/analytics.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "../..");
 const read = path => JSON.parse(readFileSync(path, "utf8"));
@@ -25,6 +26,11 @@ async function main([command, ...args]) {
       return [scriptVersion, drafts[scriptVersion]];
     }));
     return compileCloserDrafts({ ...options, sources, scripts });
+  }
+  if (command === "interpret" && args.length === 2 && isAbsolute(args[1])) {
+    const { request } = await import(pathToFileURL(args[1]).href);
+    const approvedAnalyticsRules = readFileSync(join(root, "bellview", "knowledge", "analytics-rules.md"), "utf8");
+    return interpretReport({ report: read(args[0]), approvedAnalyticsRules, request });
   }
   const [source, path, input, option] = args;
   if (["import", "report", "reports", "purge", "evaluate"].includes(command) && isAbsolute(path ?? "") && input) {
@@ -57,6 +63,7 @@ if (process.argv[2] === "--help" || !process.argv[2]) {
     "  import SOURCE ABSOLUTE_DB SNAPSHOT_JSON IMPORT_SETTINGS_JSON",
     "  report SOURCE ABSOLUTE_DB PERIOD_JSON",
     "  reports SOURCE ABSOLUTE_DB CALENDAR_SETTINGS_JSON",
+    "  interpret REPORT_JSON ABSOLUTE_MODEL_MODULE",
     "  purge SOURCE ABSOLUTE_DB ISO_TIMESTAMP",
     "  evaluate SOURCE ABSOLUTE_DB CALL_ID ABSOLUTE_EVALUATOR_MODULE",
   ].join("\n"));

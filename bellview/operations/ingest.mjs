@@ -54,6 +54,7 @@ export function normalizeCall(call, review, approvedVersions) {
   const transcript = typeof call.transcript === "string" && call.transcript.trim() ? call.transcript : null;
   return {
     id, agentId, agentVersion, scriptVersion, startedAt, endedAt,
+    prospectId: call.metadata?.contact_id == null ? null : requireId(call.metadata.contact_id, "pseudonymous prospect ID"),
     durationMs: call.duration_ms == null ? null : integer(call.duration_ms, "Retell duration"),
     costMicros: cost == null ? null : integer(Math.round(cost * 10_000), "Retell USD cost"),
     disposition, live, objections: [...new Set(objections.map(value => requireId(value, "objection code")))],

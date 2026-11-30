@@ -30,7 +30,7 @@ export function createBellviewEvaluators({ request, originalTraining, scriptByVe
       role,
       system: [
         evidenceBoundary,
-        "Return an array of findings for every criterion. Include criterion, grade, rating, exact quoted evidence, recommendation and uncertainty.",
+        "Return an array of findings for every criterion. Include criterion, grade, rating, exact quoted evidence, recommendation and uncertainty. For TX-03 alone, include severity when a confirmed violation is knowingly false or material to eligibility.",
         "For sales use scored with rating 0–4, uncertain or not_applicable. For compliance use pass, fail, uncertain or not_applicable. Use passive uncertainty for mandatory checks that need external evidence.",
         instructions,
       ].join("\n\n"),

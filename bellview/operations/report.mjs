@@ -1,4 +1,5 @@
 import { readRecords, transaction } from "./store.mjs";
+import { qaReport } from "./qa-report.mjs";
 
 const ratio = (numerator, denominator) => denominator > 0 && numerator !== null ? numerator / denominator : null;
 function countBy(values) {
@@ -67,7 +68,7 @@ function summarize(calls, matches) {
   };
 }
 
-export function calculateReport(calls, charges, { source, from, to, asOf, attributionGraceMs = 0 }) {
+export function calculateReport(calls, charges, { source, from, to, asOf, attributionGraceMs = 0, evaluations = [] }) {
   if (!["synthetic", "actual"].includes(source) || ![from, to, asOf, attributionGraceMs].every(Number.isSafeInteger) ||
       from < 0 || from >= to || to > asOf || attributionGraceMs < 0) throw new Error("Invalid reporting period");
   const confirmed = charges.filter(charge => charge.status === "captured" && charge.occurredAt <= asOf);
@@ -94,7 +95,7 @@ export function calculateReport(calls, charges, { source, from, to, asOf, attrib
     source, from, to, asOf, status: "PRELIMINARY", executive, companyStripe, closers: group("agentId"), scripts: group("scriptVersion"),
     verifiedPayments: periodCharges.filter(charge => charge.status === "captured").length,
     failedPayments: periodCharges.filter(charge => charge.status === "failed").length,
-    unattributedSales, anomalies,
+    unattributedSales, anomalies, quality: qaReport(periodCalls, evaluations, matches, asOf),
   };
 }
 
@@ -103,7 +104,10 @@ export function reportFromStore(db, period) {
     const source = db.prepare("SELECT value FROM settings WHERE name = 'source'").get().value;
     const latest = db.prepare("SELECT MAX(observed) AS observed FROM record_revisions WHERE observed <= ?").get(period.asOf).observed;
     if (source === "actual" && latest === null) throw new Error("No actual source observations are available for this report");
-    const report = calculateReport(readRecords(db, "call", period.asOf), readRecords(db, "charge", period.asOf), { ...period, source });
+    const evaluations = db.prepare("SELECT payload FROM evaluations").all().map(row => JSON.parse(row.payload));
+    const report = calculateReport(readRecords(db, "call", period.asOf), readRecords(db, "charge", period.asOf), {
+      ...period, source, evaluations,
+    });
     return { ...report, sourceObservedAt: latest };
   });
 }

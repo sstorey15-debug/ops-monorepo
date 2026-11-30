@@ -20,6 +20,7 @@ function fixture(extra = {}) {
     "README.md": "A voice ops console. Contact: noreply" + AT + "example.com. Test line +1 512 555 0101.\n",
     "app/src/App.tsx": "export default () => null;\n",
     "audit/notes.md": "private record, mentions someone" + AT + "realmail.dev\n",
+    "bellview/knowledge/product.md": "business" + AT + "realmail.dev",
     "docs/decisions.md": "owner decisions\n", "docs/OWNER-CHECKLIST.md": "x\n", "docs/skills-log.md": "x\n",
     "docs/ai-studio/research-2026-11.md": "x\n", "docs/ai-studio/BRIEF.md": "brief\n",
     "agent-team-kit/maintainer/notes.md": "x\n", "agent-team-kit/README.md": "kit\n",
@@ -44,7 +45,7 @@ test("a clean tree exports tracked files only, without the maintainer's records,
   const r = exportTo(fixture());
   assert.equal(r.status, 0, r.stderr + r.stdout);
   for (const kept of ["README.md", "app/src/App.tsx", "docs/ai-studio/BRIEF.md", "agent-team-kit/README.md", "tools/redaction-scan.mjs"]) assert.ok(existsSync(join(r.out, kept)), kept);
-  for (const gone of ["untracked.txt", "audit", "docs/decisions.md", "docs/OWNER-CHECKLIST.md", "docs/skills-log.md",
+  for (const gone of ["untracked.txt", "audit", "bellview", "docs/decisions.md", "docs/OWNER-CHECKLIST.md", "docs/skills-log.md",
     "docs/ai-studio/research-2026-11.md", "agent-team-kit/maintainer", ".github/CODEOWNERS", "metadata.json"]) assert.ok(!existsSync(join(r.out, gone)), gone);
   const log = spawnSync("git", ["-C", r.out, "log", "--format=%an <%ae>"], { encoding: "utf8" }).stdout.trim().split("\n");
   assert.deepEqual(log, ["Export <export" + AT + "example.com>"]);

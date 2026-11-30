@@ -277,3 +277,17 @@ refuses. docs-simplifier first kept the profile as an "advanced" option; cut for
 
 **Reopen if:** the second walk finds a policy he can't find or understand, the friend needs an agent to place test
 calls, or a send/dial tool reaches an agent while the checker passes.
+
+---
+
+## REPO-014 — Bellview processing and read-only reports
+
+**Status:** pilot
+
+**Decision:** Keep Bellview source material and operational code in the fork's Bellview layer. Preserve the existing harness, scope the new processor to Retell and Stripe exports, and use a private persistent SQLite store on one machine for validated records and QA. Show approved aggregate reports inside the existing console. Use deterministic Checkout references and leave unmatched records unattributed.
+
+**Why:** Vendor exports support a synthetic rehearsal with no new hosted service or write credentials. The existing app boundary excludes dialing, sending, publishing, and payments. The app can consume a narrow report payload without access to payment credentials or transcripts.
+
+**Dissent:** Export processing is easier to operate safely during a pilot, but manual handoff can leave reports stale and makes retries depend on a scheduled operator workflow. A narrowly scoped pull worker provides fresher data at the cost of a credential, monitored job, and authenticated runtime. The pilot preserves timestamps and observation history so a worker can use the same importer later.
+
+**Reopen if:** approved Retell event delivery or read scopes are verified and report freshness requires automated pulls, the intended host lacks persistent disk, concurrency exceeds one host, or an approved checkout change needs a separate integration decision.

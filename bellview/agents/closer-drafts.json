@@ -1,0 +1,30 @@
+{
+  "sharedVersion": "BV-KNOWLEDGE-1",
+  "role": "Bellview Continuing Education AI sales assistant",
+  "templates": [
+    {
+      "id": "bellview-closer-1",
+      "version": "draft-1",
+      "variant": "A",
+      "scriptVersion": "BV-A-1",
+      "hypothesis": "Founder-derived control with the kit's fixed disclosure before discovery.",
+      "script": "After a clear yes, ask whether the prospect finished CE for this renewal. If they have not, ask whether they already purchased or are still looking. Confirm the Texas license category, CE fit and purchase authority as relevant. Offer only the matching bundle and full verified total. Ask directly if they would like to enroll now, then wait for an answer."
+    },
+    {
+      "id": "bellview-closer-2",
+      "version": "draft-1",
+      "variant": "B",
+      "scriptVersion": "BV-B-1",
+      "hypothesis": "A brief confirmed recap before the offer may improve perceived relevance.",
+      "script": "Follow the control. After confirming the license, CE status and fit, recap the one need the prospect expressed and ask if that is correct. Wait for confirmation, then use the control offer and close."
+    },
+    {
+      "id": "bellview-closer-3",
+      "version": "draft-1",
+      "variant": "C",
+      "scriptVersion": "BV-C-1",
+      "hypothesis": "Offering live website help in the direct purchase ask may reduce checkout friction.",
+      "script": "Follow the control through the full verified price. Replace only the direct purchase ask with: If you are ready to enroll now, would you like me to stay on the phone while you get set up on BellviewCE.com? Wait for their answer."
+    }
+  ]
+}

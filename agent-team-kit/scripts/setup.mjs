@@ -178,6 +178,11 @@ function denySnippet() {
 async function main() {
   const argv = process.argv.slice(2);
   const opt = (n) => { const i = argv.indexOf(`--${n}`); return i > -1 ? argv[i + 1] : undefined; };
+  if (argv.includes("--help")) {
+    say("Usage: node agent-team-kit/scripts/setup.mjs [--root DIR] [--answers JSON_OR_FILE] [--yes]");
+    say("       --explain prints the policy catalog. --hash prints the current policy fingerprint.");
+    return;
+  }
   if (argv.includes("--explain")) return process.stdout.write(explain());
   const root = resolve(opt("root") ?? ".");
   const cfgPath = join(root, "voice", "voice-config.json");
@@ -259,7 +264,8 @@ async function main() {
   if (pre.errors.length) {
     say("Not saved. These answers were refused:");
     for (const e of pre.errors) say(`   - ${e}`);
-    process.exit(1);
+    process.exitCode = 1;
+    return;
   }
   const changed = CATALOG.policies.filter(isSetting).filter((p) => !same(getPath(config, p.key), getPath(next, p.key)));
   if (!changed.length && !plan.length && !newConfig) { say("No changes. voice/voice-config.json is as it was, so your lawyer's review (if any) still holds."); return; }

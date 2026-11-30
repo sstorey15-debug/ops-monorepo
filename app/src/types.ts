@@ -4,7 +4,8 @@ export type NavSection =
   | "batches"
   | "validator"
   | "audit"
-  | "gates";
+  | "gates"
+  | "bellview";
 
 export type HealthStatus = {
   ok: boolean;
@@ -105,4 +106,33 @@ export type GatesResponse = {
     reason: string | null;
   };
   error?: string;
+};
+
+export type BellviewTotals = {
+  calls: number;
+  live: number;
+  unknownLive: number;
+  verifiedSales: number;
+  liveConversion: number | null;
+  grossCents: number | null;
+  revenueCents: number | null;
+  refundCents: number | null;
+  stripeFeeCents: number | null;
+  retellCostMicros: number | null;
+  contributionMicros: number | null;
+  directSubtotalMicros: number | null;
+  acquisitionCostMicros: number | null;
+};
+
+export type BellviewReport = {
+  source: "actual" | "synthetic";
+  from: number;
+  to: number;
+  asOf: number;
+  executive: BellviewTotals;
+  closers: Array<BellviewTotals & { id: string }>;
+  scripts: Array<BellviewTotals & { id: string }>;
+  verifiedPayments: number;
+  failedPayments: number;
+  unattributedSales: number;
 };

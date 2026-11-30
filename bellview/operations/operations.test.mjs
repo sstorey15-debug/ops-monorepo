@@ -1,6 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { mkdtempSync, rmSync } from "node:fs";
+import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { execFileSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { importSnapshot, openStore, purgePrivateEvidence, readCallForEvaluation } from "./store.mjs";
@@ -260,4 +262,36 @@ test("analytics suggestions require measured evidence and always require owner a
   }};
   assert.equal((await interpretReport(input))[0].approvalRequired, true);
   await assert.rejects(interpretReport({...input, request: () => [{...draft, evidence: ["liveConversion"]}]}), /measured evidence/);
+});
+
+
+test("source-aware QA passes the private methodology only to the adversarial request", () => {
+  const directory = mkdtempSync(join(tmpdir(), "bellview-methodology-test-"));
+  try {
+    const path = join(directory, "operations.sqlite");
+    const training = join(directory, "training.txt");
+    const model = join(directory, "model.mjs");
+    const command = fileURLToPath(new URL("./run.mjs", import.meta.url));
+    const methodology = "0:00 Synthetic methodology source.";
+    {
+      using db = openStore(path, "synthetic");
+      importSnapshot(db, snapshot([call("call_paid", "INTERESTED", true)], []), config);
+    }
+    writeFileSync(training, methodology, { mode: 0o600 });
+    writeFileSync(model, `
+      import assert from "node:assert/strict";
+      export const scriptByVersion = { "script-A-1": "Synthetic reviewer script." };
+      export function request({ role, input }) {
+        assert.equal(input.script, scriptByVersion["script-A-1"]);
+        assert.equal(input.originalTraining, role === "adversarial" ? ${JSON.stringify(methodology)} : undefined);
+        return Object.keys(input.rubric.criteria).map(criterion => ({
+          criterion, grade: "uncertain", evidence: [], uncertainty: "Synthetic review."
+        }));
+      }
+    `);
+    const output = execFileSync(process.execPath, [command, "evaluate", "synthetic", path, "call_paid", model, training], { encoding: "utf8" });
+    assert.deepEqual(JSON.parse(output), { status: "evaluated" });
+  } finally {
+    rmSync(directory, { recursive: true, force: true });
+  }
 });

@@ -32,7 +32,7 @@ async function main([command, ...args]) {
     const approvedAnalyticsRules = readFileSync(join(root, "bellview", "knowledge", "analytics-rules.md"), "utf8");
     return interpretReport({ report: read(args[0]), approvedAnalyticsRules, request });
   }
-  const [source, path, input, option] = args;
+  const [source, path, input, option, trainingPath] = args;
   if (["import", "report", "reports", "purge", "evaluate"].includes(command) && isAbsolute(path ?? "") && input) {
     const store = openStore(path, source);
     try {
@@ -45,9 +45,19 @@ async function main([command, ...args]) {
         ]));
       }
       if (command === "purge") return { reviewedCalls: purgePrivateEvidence(store, Date.parse(input)) };
-      if (command === "evaluate" && isAbsolute(option ?? "")) {
-        const { rubric, primary, adversarial, adjudicate } = await import(pathToFileURL(option).href);
-        return await evaluateCall(store, input, { rubric, primary, adversarial, adjudicate });
+      if (command === "evaluate" && isAbsolute(option ?? "") && args.length <= 5) {
+        if (trainingPath !== undefined && !isAbsolute(trainingPath)) throw new Error("Use an absolute training transcript path");
+        const model = await import(pathToFileURL(option).href);
+        if (trainingPath === undefined) return await evaluateCall(store, input, model);
+
+        const { createBellviewEvaluators } = await import("../agents/qa-evaluators.mjs");
+        const evaluators = createBellviewEvaluators({
+          request: model.request,
+          scriptByVersion: model.scriptByVersion,
+          adjudicate: model.adjudicate,
+          originalTraining: readFileSync(trainingPath, "utf8"),
+        });
+        return await evaluateCall(store, input, evaluators);
       }
     } finally {
       store.close();
@@ -66,6 +76,7 @@ if (process.argv[2] === "--help" || !process.argv[2]) {
     "  interpret REPORT_JSON ABSOLUTE_MODEL_MODULE",
     "  purge SOURCE ABSOLUTE_DB ISO_TIMESTAMP",
     "  evaluate SOURCE ABSOLUTE_DB CALL_ID ABSOLUTE_EVALUATOR_MODULE",
+    "  evaluate SOURCE ABSOLUTE_DB CALL_ID ABSOLUTE_MODEL_MODULE ABSOLUTE_TRAINING_TRANSCRIPT",
   ].join("\n"));
 } else {
   try {

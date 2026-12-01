@@ -1,15 +1,15 @@
 {
   "status": "deployed-unpublished-validation-blocked",
   "deployedAtDate": "2026-12-01",
-  "agentName": "Bellview CE TEST A v1.1.0",
+  "agentName": "Bellview CE TEST A v1.1.1",
   "agentId": "agent_0c6dfa4f4ca8ff64505fd4ca70",
   "agentVersion": 0,
   "conversationFlowId": "conversation_flow_db29c11c1bbb",
   "flowVersion": 0,
-  "artifactSha256": "d4af3f16d26f78636b9f3170d20278c601eb66a12568fb07ea3d771f86eb03ea",
-  "nodes": 69,
-  "explicitTransitions": 161,
-  "globalEntryConditions": 13,
+  "artifactSha256": "744bed4c8938e61a31f3a40033edf7dbfe8934807b28a3680334ea6541e3d3ae",
+  "nodes": 76,
+  "explicitTransitions": 184,
+  "globalEntryConditions": 17,
   "globalReturnConditions": 3,
   "sourceFiles": [
     "bellview/knowledge/analytics-rules.md",
@@ -27,7 +27,7 @@
   ],
   "originalTranscript": "missing in this checkout; no original-source fidelity certification",
   "localTests": {
-    "flow": 25,
+    "flow": 33,
     "repositoryGuards": 46,
     "operationsIncludingPaymentVerification": 14,
     "appServer": 33,
@@ -49,12 +49,21 @@
     "verdict": "failed; includes agent behavior failures and incoherent generated user paths"
   },
   "correctedArtifactRetest": {
-    "fullConversationDefinitions": 36,
-    "fullConversationBatch": "not started; HTTP 429; read-only listing confirms no duplicate batch",
-    "nativeTestsPlanned": 199,
-    "nativeTests": "HTTP 402; no behavioral verdicts",
-    "providerMessage": "Credit balance exhausted, please top up to continue.",
-    "nextAction": "Owner restores Retell credit balance, then explicitly resumes the retained 36-case simulation and native node tests. No credit purchase or auto-recharge change was made."
+    "fullConversationScenarios": 40,
+    "fullConversationBatch": "not started; focused preflight returned HTTP 402",
+    "archivedPriorConversationDefinitions": 36,
+    "nativeTestsPlanned": 226,
+    "focusedNativeTestsPlanned": 17,
+    "focusedNativeTests": {
+      "attempted": 1,
+      "passed": 0,
+      "failed": 0,
+      "errors": 1,
+      "notRun": 16,
+      "httpStatus": 402
+    },
+    "priorProviderMessage": "Credit balance exhausted, please top up to continue.",
+    "nextAction": "Restore Retell credits, explicitly resume retell:native-test -- A --smoke --retry-blocked, then run the full conversation and native suites. No credit purchase or auto-recharge change was made."
   },
   "productionReady": false,
   "phoneCallsPlaced": 0,
@@ -71,5 +80,13 @@
     "Corrected artifact vendor retest blocked by exhausted Retell credits.",
     "Owner must test real voice, interruption timing, voicemail and IVR in Test Audio."
   ],
-  "githubPullRequest": "https://github.com/sstorey15-debug/ops-monorepo/pull/1"
+  "githubPullRequest": "https://github.com/sstorey15-debug/ops-monorepo/pull/1",
+  "fixes": [
+    "Static opt-out and dedicated driving, emergency and secret-disclosure endings.",
+    "Identity interruption retains processing consent and preserves receptionist transfer handling.",
+    "Explicit stage-preserving goodbye exits; global returns exclude departure and safety stops.",
+    "Resolved objections advance; unfamiliar bundles and repeated checkout errors stop for support.",
+    "Stage-specific native fixtures, resumable reports, shared lock, single-request billing stop and uncertain-request journal.",
+    "Simulation billing/rate-limit rejection recovery preserves test definitions."
+  ]
 }

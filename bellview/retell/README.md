@@ -4,11 +4,11 @@ This directory builds the native visual Conversation Flow inside the existing op
 
 ## Open and test the agent
 
-In the [Retell dashboard](https://dashboard.retellai.com/), open **Agents** and select **Bellview CE TEST A v1.1.0**. Its connected nodes appear in the native Conversation Flow editor. No manual node configuration is needed.
+In the [Retell dashboard](https://dashboard.retellai.com/), open **Agents** and select **Bellview CE TEST A v1.1.1**. Its connected nodes appear in the native Conversation Flow editor. No manual node configuration is needed.
 
 - Agent: `agent_0c6dfa4f4ca8ff64505fd4ca70`, draft version 0.
 - Flow: `conversation_flow_db29c11c1bbb`, draft version 0.
-- 69 nodes, 161 explicit edges, 13 global entry conditions, and 3 global return conditions.
+- 76 nodes, 184 explicit edges, 17 global entry conditions, and 3 global return conditions.
 - The original Outreach Dialer agent is separate and was not changed.
 
 For the first internal voice test, open the editor's **Test** panel → **Test Audio** → **Run Test**, allow microphone access, then say “Hello.” The agent waits for you to speak first. Consent to the disclosure and role-play a Texas insurance professional. Use fictional information and do not make a real purchase. Interrupt the pitch, request no further calls, and test reported payment, voicemail and an IVR greeting. **End the Call** stops the test. This works with a draft and requires no telephone number or publication. Retell bills audio tests as usage. [Official instructions](https://docs.retellai.com/test/test-web).
@@ -40,6 +40,8 @@ Review the generated diff and the plan's `sha256`. Once the owner approves that 
 
 ```sh
 npm run retell:deploy -- A --approve SHA256_FROM_REVIEWED_PLAN
+npm run retell:native-test -- A --smoke
+# After the focused tests pass:
 npm run retell:simulate -- A
 npm run retell:native-test -- A
 ```
@@ -53,11 +55,15 @@ There is no deployment in CI, watcher, automatic promotion, publish command or c
 - Local tests cover graph reachability, acyclic ordinary transitions, one checkout recovery lane, the two objection loops, global stops, consent reset, source consistency, reproducibility, canonical outcomes, approval, drift, uncertain writes and rollback.
 - `schema-check.mjs` uses pinned official SDK types. `openapi-check.mjs` additionally validates the current official request schemas, including numeric bounds. The schema directory records the official documentation revision, URLs, hashes and license. The initial SDK-only checks missed an invalid zero cooldown; current OpenAPI validation now catches it.
 - `simulate.mjs` runs full conversations and adversarial roles through Retell's Tests API. It resumes the same batch, validates all result IDs and fails on errors, pending or missing runs. A vendor behavior pass is not exhaustive branch or audio validation.
-- `native-tests.mjs` uses Retell's documented stateless agent-playground endpoint to test explicit transitions and DNC at conversation nodes with seeded synthetic histories. These are component tests, not evidence of complete real calls. Native transitions are checked, not inferred from model-written text. Failed synthetic responses stay in ignored private storage for diagnosis.
+- `native-tests.mjs` uses Retell's documented stateless agent-playground endpoint to test explicit transitions and DNC at conversation nodes with seeded synthetic histories. These are component tests, not evidence of complete real calls. Native transitions are checked, not inferred from model-written text. Fixtures establish the actual staff, consent, objection, checkout and privacy stage rather than one generic prospect history. Failed synthetic responses stay in ignored private storage for diagnosis. Reports are keyed by artifact and fixture hash; rerunning the same suite resumes without repeating completed cases. A shared lock prevents concurrent test/deploy writes. Billing/auth/rate-limit rejection stops immediately; retrying a blocked request requires `--retry-blocked`. Network/server uncertainty retains a pending marker for review.
 - The first 211-case exploratory suite produced 125 passes, 65 failures and 21 errors. It exposed both agent issues and unrealistic generated user paths. Its failed result remains archived; it is not a release pass. Full conversations and seeded node tests now have separate evidence.
 - Successful payment verification, captured/pending payments, refunds, deduplication and attribution remain covered by the existing `bellview/operations/operations.test.mjs`. No actual payments were made.
 
-The corrected artifact retest is blocked: Retell returned HTTP 402, “Credit balance exhausted, please top up to continue.” The 36 full-conversation definitions are saved; batch creation returned HTTP 429 and read-only listing confirmed no new batch. The 199 native requests returned billing errors, not behavioral verdicts. The runner now stops on its first billing rejection. After the owner restores credits, resume the commands above. No top-up or auto-recharge change was made.
+Version 1.1.1 fixes the observed unsupported opt-out promise with a static ending, separates driving/emergency/actual secret-disclosure stops, retains consent across identity questions, preserves staff transfer handling, and gives interruptions explicit goodbye exits. Global returns exclude goodbye and stop requests. Resolved objections advance without another review question; unfamiliar bundles and repeated checkout failures stop for support. Independent adversarial source review found additional routing conflicts that were corrected. All 33 flow tests, 46 repository guards and official SDK/OpenAPI checks pass; the same unpublished test agent passed deployment readback.
+
+Behavioral retesting is still blocked. The current 17-case focused suite stopped after its first HTTP 402 billing rejection: zero behavioral passes or failures, one error, 16 unrun cases. The earlier provider diagnostic was “Credit balance exhausted, please top up to continue.” The 40 current full-conversation scenarios and 226 full native cases have not run on this artifact. The earlier 36 blocked conversation definitions remain archived with their original artifact; they are not evidence for the revised flow. No top-up or auto-recharge change was made.
+
+After restoring Retell credits, explicitly resume the focused suite with `npm run retell:native-test -- A --smoke --retry-blocked`. If it passes, run the full simulation and native commands above. Simulation HTTP 402/429 rejections now preserve created definitions without leaving a falsely uncertain mutation; genuine timeout/server uncertainty still requires reconciliation.
 
 See `delivery.json` for the final deployed fingerprint and verification results. Text testing cannot certify acoustic interruption timing, silence, voicemail/IVR detection or carrier behavior. Those remain owner voice tests. Any failed vendor test or unresolved prerequisite keeps this draft unsuitable for production.
 

@@ -11,7 +11,7 @@ import { deploy as approvedDeploy, readState, saveState, sdkClient } from './dep
 import { verifyResults, simulate, branchEvidence } from './simulate.mjs';
 import { reviewFromRetell } from './outcomes.mjs';
 import { rollback } from './rollback.mjs';
-import {nativeTests} from './native-tests.mjs';
+import {nativeTests,nativeCases,nativeRequest} from './native-tests.mjs';
 const deploy=options=>approvedDeploy({...options,approvedSha256:options.bundle.manifest.artifactSha256});
 for(const variant of ['A','B','C']) {
  test(`${variant}: reproducible source-grounded native graph and committed artifacts`,()=>{
@@ -180,4 +180,88 @@ test('native test runner stops after its first billing rejection',async t=>{
  let requests=0;client.post=async()=>{requests++;throw Object.assign(new Error('billing'),{status:402});};
  const result=await nativeTests({client,statePath,bundle});
  assert.equal(requests,1);assert.equal(result.status,'blocked');assert.equal(result.counts.errors,1);assert.ok(result.counts.notRun>0);
+ await nativeTests({client,statePath,bundle});assert.equal(requests,1,'A blocked report must not silently repeat paid requests');
+});
+
+test('critical stop wording is static and secret exposure cannot resume sales',()=>{
+ const b=build(),by=Object.fromEntries(b.flow.nodes.map(n=>[n.id,n]));
+ assert.deepEqual(by.finish_dnc.instruction,{type:'static_text',text:'Understood. I will end the call now. Goodbye.'});
+ for(const id of ['driving_stop','emergency_stop','security_stop']) assert.equal(by[`finish_${id}`].instruction.type,'static_text');
+ assert.doesNotMatch(by.finish_driving_stop.instruction.text,/website|BellviewCE|pay|enroll/i);
+ assert.equal(by.security_stop.else_edge.destination_node_id,'finish_security_stop');
+ const security=by.payment_privacy.edges.find(e=>e.destination_node_id==='security_stop');
+ assert.match(security.transition_condition.prompt,/Apply the relevant stop immediately/);
+ assert.doesNotMatch(security.transition_condition.prompt,/no .*safety stop/);
+});
+test('identity interruption retains consent without repeating opening or bypassing staff routing',()=>{
+ const b=build(),by=Object.fromEntries(b.flow.nodes.map(n=>[n.id,n]));
+ assert.equal(by.identity_before_consent.global_node_setting.condition.equations[0].right,'false');
+ assert.equal(by.identity_question.global_node_setting.condition.equations[0].right,'true');
+ assert.equal(by.identity_before_consent.global_node_setting.go_back_conditions,undefined);
+ const consent=by.identity_before_consent.edges.find(e=>e.destination_node_id==='grant_consent');
+ assert.match(consent.transition_condition.prompt,/intended licensed prospect rather than staff/);
+ assert.ok(by.identity_before_consent.edges.some(e=>e.destination_node_id==='receptionist'));
+ assert.ok(by.identity_before_consent.edges.some(e=>e.destination_node_id==='staff_end'));
+ assert.ok(by.identity_before_consent.edges.some(e=>e.destination_node_id==='neutral_end'));
+ for(const id of ['identity_question','product_question','payment_privacy']) {
+  for(const to of ['checkout_incomplete','website_directed','interested','neutral_end']) assert.ok(by[id].edges.some(e=>e.destination_node_id===to),`${id} needs departure ${to}`);
+  assert.match(by[id].global_node_setting.go_back_conditions[0].transition_condition.prompt,/no goodbye\/end request, DNC, refusal, callback request or safety stop/);
+ }
+});
+test('native fixtures establish relevant stage and preserve staff and consent boundaries',()=>{
+ const bundle=build(),cases=nativeCases(bundle),spec=node=>cases.find(c=>c.node===node);
+ const staff=nativeRequest(bundle,spec('receptionist'));
+ assert.equal(staff.dynamic_variables.processing_consent,'false');
+ assert.doesNotMatch(JSON.stringify(staff.messages),/I am a Texas resident P&C|correct bundle.*total/);
+ const checkout=JSON.stringify(nativeRequest(bundle,spec('private_payment')).messages);
+ assert.match(checkout,/selected the matching Texas P&C bundle/);assert.match(checkout,/all material terms are clear/);
+ const retry=JSON.stringify(nativeRequest(bundle,spec('checkout_error_retry')).messages);
+ assert.match(retry,/already tried the one permitted recovery/);
+ assert.match(JSON.stringify(nativeRequest(bundle,spec('payment_privacy')).messages),/about to read my card/);
+ assert.ok(nativeCases(bundle,{smoke:true}).length<cases.length);
+ assert.equal(nativeCases(bundle,{smoke:true})[0].id,'dnc_at_opening');
+});
+test('native tests resume rejected requests explicitly and never rerun completed cases',async t=>{
+ const client=fakeClient(),statePath=tempState(t),bundle=build();await deploy({client,statePath,bundle});
+ let requests=0;client.post=async()=>{requests++;throw Object.assign(new Error('billing'),{status:402});};
+ await nativeTests({client,statePath,bundle,smoke:true});
+ const cases=nativeCases(bundle,{smoke:true});let index=0;
+ client.post=async()=>{requests++;return {current_node_id:cases[index++].to,messages:[]};};
+ const report=await nativeTests({client,statePath,bundle,smoke:true,retryBlocked:true});
+ assert.equal(report.status,'passed');assert.equal(requests,1+cases.length);
+ await nativeTests({client,statePath,bundle,smoke:true});assert.equal(requests,1+cases.length);
+});
+test('uncertain native requests remain blocked rather than duplicated',async t=>{
+ const client=fakeClient(),statePath=tempState(t),bundle=build();await deploy({client,statePath,bundle});
+ let requests=0;client.post=async()=>{requests++;throw new Error('timeout');};
+ const report=await nativeTests({client,statePath,bundle,smoke:true});assert.equal(report.status,'blocked');
+ assert.deepEqual(report.pending,['dnc_at_opening']);
+ await assert.rejects(()=>nativeTests({client,statePath,bundle,smoke:true,retryBlocked:true}),/uncertain outcome/);assert.equal(requests,1);
+});
+test('simulation billing and rate-limit rejections preserve definitions and resume safely',async t=>{
+ for(const status of [402,429]) {
+  const client=fakeClient(),statePath=tempState(t),bundle=build();await deploy({client,statePath,bundle});
+  let definitions=0,batches=0;
+  client.tests={createTestCaseDefinition:async()=>({test_case_definition_id:`t_${definitions++}`}),createBatchTest:async()=>{batches++;throw Object.assign(new Error('rejected'),{status});}};
+  await assert.rejects(()=>simulate({client,statePath,bundle,polls:0}),/rejected/);
+  const before=readState(statePath).simulation;assert.equal(before.pending,undefined);assert.equal(before.blockedHttpStatus,status);
+  client.tests.createBatchTest=async()=>{batches++;return {test_case_batch_job_id:'batch_resumed'};};
+  await simulate({client,statePath,bundle,polls:0});assert.equal(definitions,conversationScenarios().length);assert.equal(batches,2);
+  assert.equal(readState(statePath).simulation.batchId,'batch_resumed');
+ }
+});
+test('simulation network uncertainty remains journaled and blocked',async t=>{
+ const client=fakeClient(),statePath=tempState(t),bundle=build();await deploy({client,statePath,bundle});
+ let writes=0;client.tests={createTestCaseDefinition:async()=>{writes++;throw new Error('timeout');}};
+ await assert.rejects(()=>simulate({client,statePath,bundle}),/timeout/);
+ assert.ok(readState(statePath).simulation.pending);
+ await assert.rejects(()=>simulate({client,statePath,bundle}),/uncertain result/);assert.equal(writes,1);
+});
+test('draft updates archive rejected simulation definitions and reject uncertain ones',async t=>{
+ const client=fakeClient(),statePath=tempState(t),bundle=build();await deploy({client,statePath,bundle});
+ const state=readState(statePath);state.simulation={status:'blocked',cases:[{definitionId:'retained'}],pending:'unknown'};saveState(statePath,state);
+ const next=structuredClone(bundle);next.flow.global_prompt+='\nRevised.';next.manifest.artifactSha256=digest({flow:next.flow,agent:next.agent});
+ await assert.rejects(()=>deploy({client,statePath,bundle:next}),/uncertain simulation/);
+ delete state.simulation.pending;saveState(statePath,state);await deploy({client,statePath,bundle:next});
+ assert.equal(readState(statePath).simulations[0].cases[0].definitionId,'retained');
 });

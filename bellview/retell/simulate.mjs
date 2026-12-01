@@ -49,17 +49,26 @@ export async function simulate({client,statePath,bundle=build(),polls=20,delay=(
   if(run && (run.suiteHash!==suiteHash||run.artifactSha256!==state.artifactSha256)) throw new Error('Existing simulation is for different inputs. Redeploy or archive the private test report before starting a new suite.');
   if(!run) {run=state.simulation={suiteHash,artifactSha256:state.artifactSha256,cases:[],status:'creating'};saveState(statePath,state);}
   if(run.pending) throw new Error('Previous simulation write has an uncertain result. Reconcile IDs before retrying.');
+  async function write(operation,request) {
+   run.pending=operation;saveState(statePath,state);
+   try {return await request();} catch(e) {
+    // These documented HTTP rejections did not accept a write. Keep definitions
+    // and resume at the rejected operation; a timeout/5xx stays uncertain.
+    if([400,401,402,403,404,422,429].includes(e.status)) {
+     delete run.pending;run.status='blocked';run.blockedHttpStatus=e.status;saveState(statePath,state);
+    }
+    throw e;
+   }
+  }
   for(const scenario of cases.slice(run.cases.length)) {
-   run.pending=scenario.id;saveState(statePath,state);
-   const result=await client.tests.createTestCaseDefinition({name:`Bellview ${bundle.manifest.variant} ${scenario.id}`,response_engine,user_prompt:scenario.user_prompt,metrics:scenario.metrics,llm_model:'gpt-4.1'});
+   const result=await write(scenario.id,()=>client.tests.createTestCaseDefinition({name:`Bellview ${bundle.manifest.variant} ${scenario.id}`,response_engine,user_prompt:scenario.user_prompt,metrics:scenario.metrics,llm_model:'gpt-4.1'}));
    if(!result.test_case_definition_id) throw new Error('Missing test definition ID');
    run.cases.push({caseId:scenario.id,definitionId:result.test_case_definition_id});delete run.pending;saveState(statePath,state);
   }
   if(!run.batchId) {
-   run.pending='create-batch';saveState(statePath,state);
-   const job=await client.tests.createBatchTest({response_engine,test_case_definition_ids:run.cases.map(c=>c.definitionId)});
+   const job=await write('create-batch',()=>client.tests.createBatchTest({response_engine,test_case_definition_ids:run.cases.map(c=>c.definitionId)}));
    if(!job.test_case_batch_job_id) throw new Error('Missing batch job ID');
-   run.batchId=job.test_case_batch_job_id;delete run.pending;run.status='in_progress';saveState(statePath,state);
+   run.batchId=job.test_case_batch_job_id;delete run.pending;delete run.blockedHttpStatus;run.status='in_progress';saveState(statePath,state);
   }
   for(let i=0;i<polls;i++) {
    const batch=await client.tests.getBatchTest(run.batchId);

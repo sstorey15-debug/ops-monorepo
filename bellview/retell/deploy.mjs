@@ -30,7 +30,7 @@ export async function deploy({client,bundle=build(),statePath,approvedSha256}) {
  async function mutate(operation,fn) {
   s.pending={operation};persist();
   try {const r=await fn();delete s.pending;return r;} catch(e) {
-   if([400,401,403,404,422].includes(e.status)) {delete s.pending;persist();}
+   if([400,401,402,403,404,422,429].includes(e.status)) {delete s.pending;persist();}
    throw new Error(`Retell ${operation} failed (${e.status??'network/timeout'}). ${s.pending?'Outcome uncertain; inspect Retell and reconcile the private state before retrying to prevent duplicates.':'Correct the prerequisite, then retry.'}`);
   }
  }
@@ -52,8 +52,9 @@ export async function deploy({client,bundle=build(),statePath,approvedSha256}) {
     if(batch.status!=='complete') throw new Error('Wait for the active simulation batch before changing its draft version.');
     s.simulation.counts={total:batch.total_count,passed:batch.pass_count,failed:batch.fail_count,errors:batch.error_count};
     s.simulation.status=batch.fail_count||batch.error_count?'failed':'vendor_passed';
-    s.simulations??=[];s.simulations.push(s.simulation);delete s.simulation;persist();
    }
+   if(s.simulation?.pending) throw new Error('Reconcile the uncertain simulation write before changing its draft.');
+   if(s.simulation) {s.simulations??=[];s.simulations.push(s.simulation);delete s.simulation;persist();}
   }
   // Read-only check before any writes; never silently substitute a different experiment voice.
   const v=await client.voice.retrieve(bundle.agent.voice_id);

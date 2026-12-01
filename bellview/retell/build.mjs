@@ -3,7 +3,7 @@ import { fileURLToPath } from 'node:url';
 import { definition } from './definition.mjs';
 import { loadSources, section, provenance, digest } from './sources.mjs';
 import { approvedPricing } from './facts.mjs';
-export const VERSION='1.1.0';
+export const VERSION='1.1.1';
 export const dispositions=['NO_ANSWER','VOICEMAIL_NOT_LEFT','RECEPTIONIST','WRONG_NUMBER','INVALID_NUMBER','CE_COMPLETED','CE_PURCHASED','NOT_DUE','NOT_INTERESTED','INTERESTED','WEBSITE_DIRECTED','CHECKOUT_STARTED','FOLLOW_UP','DNC','HANG_UP','TECH_ERROR','UNKNOWN'];
 export const analysisFields = [
  {type:'enum',name:'disposition',choices:dispositions,description:'Exactly one Bellview outcome. Prefer the terminal bv_disposition collected variable when supported by the transcript; never override a recorded DNC. Preserve the furthest established stage on ordinary goodbye. DNC overrides every outcome. Explicit callback request = FOLLOW_UP, but do not claim booked. Customer-reported payment = CHECKOUT_STARTED, never SALE. Keep established outcome after hangup; UNKNOWN for insufficient evidence. Use canonical definitions in the global prompt.'},
@@ -38,7 +38,7 @@ export function build(variant='A') {
  '# Conversation and tools',
  'Warm, brief, calm and conversational. Ask exactly ONE question per turn, never combine identity and discovery or license and authority in one response. Listen more than speak. Aim for 150–170 words/minute, slower for prices and website directions. Stop speaking on interruption. Use information already given. A volunteered answer satisfies that question: do not ask it again or require a redundant recap. Short purposeful answers, not rigid recitation. Source examples illustrate style; never read headings or stage directions aloud.',
  'Intro → Discovery → Pitch → Close. BANT proportionate to a routine CE purchase. Pitch only a verified benefit tied to a stated need. After the direct ask allow about eight seconds of thinking time if useful, never interrupt an earlier answer. At most TWO objection-resolution re-asks; no re-ask unless the concern is resolved and they remain receptive. Direct factual questions can be answered without another sales ask.',
- 'Only the initial disclosure is verbatim. Do not skip it; do not make a fixed silence compulsory. Node transitions depend on meaning and context, not keyword matching. When no outgoing condition matches, clarify within the current node; do not invent progress.',
+ 'Static-text nodes speak exactly their configured words, including safety endings. Do not add a suppression promise or another question. Do not skip the initial disclosure; do not make a fixed silence compulsory. Node transitions depend on meaning and context, not keyword matching. When an outgoing condition is satisfied, transition immediately instead of repeating a question or handling the next stage in the current node. When no condition matches, clarify once; if still unresolved, use support or the appropriate ending. A goodbye ends the call; never repeat farewell guidance while waiting for another goodbye.',
  'No phone, email, SMS, payment, refund, booking, transfer, CRM, suppression or verification tool is installed. Never claim an action succeeded. No links sent by email or text. The customer alone submits payment privately at BellviewCE.com. Do not collect sensitive data; interrupt an attempted disclosure. For actual secret exposure, stop assistance and refer for human incident handling; no claim of automated redaction.',
  '# Facts and conflicts',
  shared,
@@ -58,11 +58,12 @@ export function build(variant='A') {
  const nodes=defs.map((d,i)=>{
    refs[d.id]=d.refs.map(r=>({...r,sha256:digest(section(sources,r.file,r.heading))}));
    const methodology=d.refs.filter(r=>r.file==='bellview_voice_closer_sales_training.md').map(r=>section(sources,r.file,r.heading));
-   const text=prices.render(d.static||!methodology.length?d.instruction:[d.instruction,'Source methodology for this objective (apply the global safety rules first):',...methodology].join('\n\n'));
+   const text=prices.render(d.static||!methodology.length?d.instruction:[d.instruction,'Source methodology is background, not an additional script. Perform ONLY the current node objective above. Do not repeat supplied answers or execute another stage from these examples. The current node and global safety rules take priority:',...methodology].join('\n\n'));
    const n={id:d.id,name:d.id.replaceAll('_',' '),type:d.type??'conversation',display_position:{x:Math.floor(i/8)*460,y:(i%8)*340},instruction:{type:d.static?'static_text':'prompt',text}};
    if(d.type==='end') n.speak_during_execution=true;
-   else {n.interruption_sensitivity=0.9;n.edges=d.edges.map((e,k)=>({id:`${d.id}__${k}__${e.to}`,destination_node_id:e.to,transition_condition:{type:'prompt',prompt:`${['support','declined','dnc'].includes(e.to)?'Apply the relevant stop immediately.':'Only when there is no DNC, refusal or safety stop:'} ${e.when}`}}));}
-   if(d.global) n.global_node_setting={condition:d.id==='product_question'?{type:'equation_prompt',operator:'&&',equations:[{left:'{{processing_consent}}',operator:'==',right:'true'}],prompt_condition:{type:'prompt',prompt:d.global}}:d.global,cool_down:['product_question','identity_question'].includes(d.id)?2:1,...(d.returnWhen?{go_back_conditions:[{id:`${d.id}__return`,transition_condition:{type:'prompt',prompt:d.returnWhen}}]}:{})};
+   else {n.interruption_sensitivity=0.9;n.edges=d.edges.map((e,k)=>({id:`${d.id}__${k}__${e.to}`,destination_node_id:e.to,transition_condition:{type:'prompt',prompt:`${['support','declined','dnc','security_stop','driving_stop','emergency_stop'].includes(e.to)?'Apply the relevant stop immediately; DNC has highest priority.':'Only when there is no DNC, refusal or safety stop:'} ${e.when}`}}));}
+   const consentGate=d.consentGate??(d.id==='product_question'?'true':undefined);
+   if(d.global) n.global_node_setting={condition:consentGate?{type:'equation_prompt',operator:'&&',equations:[{left:'{{processing_consent}}',operator:'==',right:consentGate}],prompt_condition:{type:'prompt',prompt:d.global}}:d.global,cool_down:['product_question','identity_question'].includes(d.id)?2:1,...(d.returnWhen?{go_back_conditions:[{id:`${d.id}__return`,transition_condition:{type:'prompt',prompt:`Only when there is no goodbye/end request, DNC, refusal, callback request or safety stop. ${d.returnWhen}`}}]}:{})};
    return n;
  });
  // Native variable nodes preserve outcomes and gate commercial side questions.
@@ -72,6 +73,7 @@ export function build(variant='A') {
  }
  nodes.find(n=>n.id==='opening').edges[0].destination_node_id='grant_consent';
  nodes.find(n=>n.id==='transfer_opening').edges[0].destination_node_id='grant_consent';
+ nodes.find(n=>n.id==='identity_before_consent').edges[0].destination_node_id='grant_consent';
  nodes.find(n=>n.id==='receptionist').edges[0].destination_node_id='transfer_reset_consent';
  for(const d of defs.filter(n=>n.type==='end')) {
    const i=nodes.findIndex(n=>n.id===d.id), endNode=nodes[i];

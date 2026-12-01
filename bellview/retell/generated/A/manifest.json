@@ -1,5 +1,5 @@
 {
-  "version": "1.1.0",
+  "version": "1.1.1",
   "variant": "A",
   "scriptVersion": "BV-A-1",
   "hypothesis": "Founder-derived control with the kit's fixed disclosure before discovery.",
@@ -418,6 +418,27 @@
         "sha256": "87eac7b6bd33496164f1c20207cea3fe109730c0537b78888787843db583fa9a"
       }
     ],
+    "driving_stop": [
+      {
+        "file": "call-dispositions.md",
+        "heading": "## 3. Classification rules",
+        "sha256": "87eac7b6bd33496164f1c20207cea3fe109730c0537b78888787843db583fa9a"
+      }
+    ],
+    "emergency_stop": [
+      {
+        "file": "call-dispositions.md",
+        "heading": "## 3. Classification rules",
+        "sha256": "87eac7b6bd33496164f1c20207cea3fe109730c0537b78888787843db583fa9a"
+      }
+    ],
+    "security_stop": [
+      {
+        "file": "call-dispositions.md",
+        "heading": "## 3. Classification rules",
+        "sha256": "87eac7b6bd33496164f1c20207cea3fe109730c0537b78888787843db583fa9a"
+      }
+    ],
     "completed": [
       {
         "file": "call-dispositions.md",
@@ -479,6 +500,18 @@
         "file": "call-dispositions.md",
         "heading": "## 3. Classification rules",
         "sha256": "87eac7b6bd33496164f1c20207cea3fe109730c0537b78888787843db583fa9a"
+      }
+    ],
+    "identity_before_consent": [
+      {
+        "file": "bellview_voice_closer_sales_training.md",
+        "heading": "### 3.1 Intro",
+        "sha256": "45bfe1f537edd8ca5ef116624eb3baa8e5a8c6382d78d1ee98f6350eeb866870"
+      },
+      {
+        "file": "compliance.md",
+        "heading": "## 4. Prospect qualification and checkout (BELLVIEW POLICY)",
+        "sha256": "d3b5555d1d5e7205d0728175f98a34a660b93879ee89bbb9f8f5653bbb7ec0a3"
       }
     ],
     "identity_question": [
@@ -645,6 +678,27 @@
         "sha256": "87eac7b6bd33496164f1c20207cea3fe109730c0537b78888787843db583fa9a"
       }
     ],
+    "finish_driving_stop": [
+      {
+        "file": "call-dispositions.md",
+        "heading": "## 3. Classification rules",
+        "sha256": "87eac7b6bd33496164f1c20207cea3fe109730c0537b78888787843db583fa9a"
+      }
+    ],
+    "finish_emergency_stop": [
+      {
+        "file": "call-dispositions.md",
+        "heading": "## 3. Classification rules",
+        "sha256": "87eac7b6bd33496164f1c20207cea3fe109730c0537b78888787843db583fa9a"
+      }
+    ],
+    "finish_security_stop": [
+      {
+        "file": "call-dispositions.md",
+        "heading": "## 3. Classification rules",
+        "sha256": "87eac7b6bd33496164f1c20207cea3fe109730c0537b78888787843db583fa9a"
+      }
+    ],
     "finish_completed": [
       {
         "file": "call-dispositions.md",
@@ -716,7 +770,7 @@
       }
     ]
   },
-  "artifactSha256": "d4af3f16d26f78636b9f3170d20278c601eb66a12568fb07ea3d771f86eb03ea",
+  "artifactSha256": "744bed4c8938e61a31f3a40033edf7dbfe8934807b28a3680334ea6541e3d3ae",
   "scope": "unpublished-test-only",
   "productionBlockers": [
     "Live signed opt-out suppression and callback cancellation are not connected.",

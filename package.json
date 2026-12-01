@@ -1,12 +1,26 @@
 {
   "name": "voice-ops",
   "private": true,
-  "workspaces": ["app"],
+  "workspaces": [
+    "app"
+  ],
   "scripts": {
     "dev": "npm run dev --workspace=voice-ops-console",
     "build": "npm run build --workspace=voice-ops-console",
     "start": "npm run start --workspace=voice-ops-console",
     "lint": "npm run typecheck --workspace=voice-ops-console",
-    "test": "npm run test --workspace=voice-ops-console"
+    "test": "npm run test --workspace=voice-ops-console",
+    "retell:build": "node bellview/retell/build.mjs A && node bellview/retell/build.mjs B && node bellview/retell/build.mjs C",
+    "retell:check": "node --test bellview/retell/*.test.mjs && node bellview/retell/schema-check.mjs && node bellview/retell/openapi-check.mjs",
+    "retell:deploy": "npm run retell:check && node --use-env-proxy bellview/retell/deploy.mjs",
+    "retell:simulate": "npm run retell:check && node --use-env-proxy bellview/retell/simulate.mjs",
+    "retell:plan": "node bellview/retell/plan.mjs",
+    "retell:rollback": "npm run retell:check && node --use-env-proxy bellview/retell/rollback.mjs",
+    "retell:native-test": "node --use-env-proxy bellview/retell/native-tests.mjs"
+  },
+  "devDependencies": {
+    "ajv": "8.17.1",
+    "ajv-draft-04": "1.0.0",
+    "retell-sdk": "6.2.25"
   }
 }

@@ -291,3 +291,18 @@ calls, or a send/dial tool reaches an agent while the checker passes.
 **Dissent:** Export processing is easier to operate safely during a pilot, but manual handoff can leave reports stale and makes retries depend on a scheduled operator workflow. A narrowly scoped pull worker provides fresher data at the cost of a credential, monitored job, and authenticated runtime. The pilot preserves timestamps and observation history so a worker can use the same importer later.
 
 **Reopen if:** approved Retell event delivery or read scopes are verified and report freshness requires automated pulls, the intended host lacks persistent disk, concurrency exceeds one host, or an approved checkout change needs a separate integration decision.
+
+
+## REPO-015 — Native Bellview conversation flow with test-only API deployment
+
+**Status:** one unpublished test agent deployed December 1, 2026; corrected artifact vendor retest blocked by exhausted Retell credits.
+
+**Decision:** Compile the Bellview integration branch's sales/QA Markdown into native Retell conversation-flow nodes under `bellview/retell/`, preserving section hashes, stable editor coordinates, immutable A/B/C differences and canonical dispositions. Keep deployment outside the read-only app. Read `RETELL_API_KEY` only from runtime; use official SDK types and endpoints. Create/update only one owned unpublished test agent by default. No phone-call, publication, messaging or payment capability is added. Run native vendor simulations against the exact flow version before any later publication.
+
+**Why:** The existing adapter generates single-prompt LLM drafts. The requested visual flow needs native nodes/edges and reproducible API deployment. Selected current Markdown methodology/product sections compile directly into prompts; curated transition instructions and cross-file price validation exclude conflicting historical examples. The manifest preserves exact section provenance. Paid outcomes continue through authoritative Stripe reconciliation, never customer assertions.
+
+**Dissent:** A prompt-only disposition and global FAQ were simpler, but adversarial review found lost terminal outcomes and a pre-consent FAQ path. Native outcome extraction and a consent variable now control those paths. Immediate live suppression remains an external integration prerequisite; recording a DNC disposition alone is not presented as production suppression.
+
+**Validation and recovery:** Read-only authentication succeeded. Current official OpenAPI validation and remote native-flow readback passed. The exploratory 211-case simulation produced 125 passes, 65 failures and 21 errors; fixes were deployed, but Retell then returned HTTP 402 with exhausted credits. The corrected draft is not certified for production. Exact artifact approval, immutable local snapshots and tested rollback preserve owner control. No existing agent, number binding, publication or call was changed.
+
+**Reopen if:** vendor simulations expose transition failures; the Retell schema changes; live suppression, verified payment, support routing or missing product facts become available; or the original private training transcript changes the methodology review.

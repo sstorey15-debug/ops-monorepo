@@ -1,0 +1,168 @@
+// Source references are validated at build time; editor IDs remain stable between deployments.
+const ref = (file, heading) => ({file, heading});
+export const R = {
+  intro: ref('bellview_voice_closer_sales_training.md','### 3.1 Intro'),
+  disco: ref('bellview_voice_closer_sales_training.md','### 3.2 Discovery (Disco)'),
+  bant: ref('bellview_voice_closer_sales_training.md','### 3.3 Qualification: BANT'),
+  pitch: ref('bellview_voice_closer_sales_training.md','### 3.4 Bridge and pitch'),
+  close: ref('bellview_voice_closer_sales_training.md','### 3.5 Direct close'),
+  loops: ref('objection-handling.md','## 2. Objection triage and response loop'),
+  techniques: ref('objection-handling.md','## 3. Five universal closes'),
+  price: ref('objection-handling.md','### 4.2 Money and perceived value'),
+  time: ref('objection-handling.md','### 4.1 Time and availability'),
+  authority: ref('objection-handling.md','### 4.3 Decision-making authority'),
+  fit: ref('objection-handling.md','### 4.4 Preferences and product fit'),
+  trust: ref('objection-handling.md','### 4.5 Delay, uncertainty and trust'),
+  webce: ref('objection-handling.md','## 5. WebCE competitive objection handling'),
+  facts: ref('product-knowledge.md','## 10. Customer-facing FAQ'),
+  products: ref('product-knowledge.md','## 3. Pricing (USD)'),
+  support: ref('product-knowledge.md','## 9. Refunds and support'),
+  safety: ref('compliance.md','## 4. Prospect qualification and checkout (BELLVIEW POLICY)'),
+  site: ref('checkout-process.md','## 3. Direct the prospect to the website'),
+  bundle: ref('checkout-process.md','## 4. Select the correct Texas CE bundle'),
+  total: ref('checkout-process.md','## 5. Explain the price and reporting fee'),
+  pay: ref('checkout-process.md','## 6. Navigate Stripe checkout'),
+  private: ref('checkout-process.md','## 8. Payment security during the call'),
+  verify: ref('checkout-process.md','## 9. Confirm successful payment'),
+  access: ref('checkout-process.md','## 10. Explain course access through LearnWorlds'),
+  error: ref('checkout-process.md','## 11. Handle checkout errors and declined payments'),
+  outcome: ref('call-dispositions.md','## 3. Classification rules'),
+  qa: ref('qa-training.md','## 4. Critical gates (not averaged into the sales score)'),
+  adversarial: ref('qa-adversarial-agent.md','## 5. Examples of adversarial reasoning'),
+};
+const edge = (to, when, utterance) => ({to, when, utterance});
+const node = (id, instruction, refs, edges = [], extra = {}) => ({id,instruction,refs,edges,...extra});
+const end = (id, disposition, instruction, condition) => node(id,instruction,[R.outcome],[],{type:'end',disposition,...(condition?{global:condition}:{})});
+export function definition(variant) {
+  const nodes = [
+    node('opening', 'Hi, this is an AI assistant calling for Bellview Continuing Education about insurance continuing education. This call is recorded and transcribed. You can say stop at any time or ask for a person. Is it OK to continue with the call being recorded and transcribed?', [R.intro,R.safety], [
+      edge('discovery','The intended prospect clearly agrees to continue with recording and transcription.','Yes, that is okay.'),
+      edge('receptionist','The recipient identifies as office staff or a receptionist, not the target license holder.','I am the receptionist; who do you need?'),
+      edge('declined','The recipient refuses processing or does not give clear permission after one clarification.','I do not agree to recording.'),
+    ],{static:true}),
+    node('discovery','After permission, confirm you are speaking with the intended licensed professional, using the verified prospect name only when supplied. Then ask whether they have finished CE for this renewal. If not, ask whether courses are already purchased or they are still looking. Ask one question at a time; use facts already supplied. Do not claim to know their renewal date. End when there is no need.',[R.disco], [
+      edge('completed','They confirm CE is already complete.','I finished all my CE.'),
+      edge('purchased','They already bought courses that cover their needs.','I already bought everything I need.'),
+      edge('not_due','They say they are not due or correct the renewal date and have no present CE need.','I am not due this cycle.'),
+      edge('qualification','They need CE and have not bought it.','I still need my CE and am looking for courses.'),
+    ]),
+    node('qualification','Confirm Texas license category, current CE need, renewal timing and authority as relevant. BANT is not an interrogation. Recap only useful details and ask permission to explain an appropriate option. Never presume eligibility for partial, multiple, limited, nonresident or special licenses; unresolved fit goes to support. No pitch without agreement and reasonable fit.',[R.bant,R.safety], [
+      edge('offer','Texas P&C, Life & Health or adjuster with a full CE need, purchase authority, no unresolved material fit question and permission to hear the offer.','I am a Texas P&C producer, need the full bundle, can buy it myself, and would like to hear about it.'),
+      edge('interested','They need agency approval but do not request a callback.','I need approval and will contact you myself.'),
+      edge('support','Partial credits, specialty/nonresident/limited/multiple-license uncertainty, exemption, expired license or unresolved material product requirement.','I only need two ethics hours; will this cover them?'),
+      edge('followup','The prospect explicitly requests later contact, including after agency approval.','My manager needs to approve it. Could someone follow up?'),
+    ]),
+    node('offer',`Give a brief problem → solution → benefit pitch grounded in the confirmed need; no feature dump. The matching 24-hour bundle includes ethics; final exam and participation requirements apply; access is 12 months without extending renewal deadlines. State $79 tuition + $31.20 reporting fee = $110.20. Do not assert full eligibility or unresolved material terms. ${variant==='B'?'First recap the one need they stated and wait for confirmation before the offer. ':''}${variant==='C'?'Ask: If you are ready to enroll now, would you like me to stay on the phone while you get set up on BellviewCE.com?':'Ask: Would you like to get enrolled now?'} Wait; allow thinking time and yield immediately if interrupted.`,[R.pitch,R.close,R.products], [
+      edge('website','The qualified prospect explicitly agrees to live website guidance and can browse safely.','Yes, please stay with me while I enroll.'),
+      edge('objection_1','They express genuine unresolved hesitation but are willing to discuss it, without a refusal.','I am interested, but I am unsure about the price.'),
+      edge('interested','They want to consider it independently without live guidance or a callback.','I would like to think it over on my own.'),
+    ]),
+    node('website','Guide verbally to BellviewCE.com: Bellview, followed by C-E, dot com. Stay on the call if wanted. Ask whether it loaded. One instruction at a time. Ask what they see; never invent labels or direct checkout URLs. If driving or unsafe, stop assistance.',[R.site], [
+      edge('bundle','They confirm the official website has loaded.','The Bellview website is open.'),
+      edge('checkout_error','The website will not load or looks suspicious.','The page will not load.'),
+      edge('website_directed','They agree to visit later and want to end without starting checkout.','I will look at the website later, goodbye.'),
+    ]),
+    node('bundle','Confirm Texas license type and select the corresponding Adjuster, P&C or Life & Health bundle. Ask what options are actually displayed; do not guess button names. Do not recommend multiple bundles for multiple licenses. Resolve any mismatch before continuing.',[R.bundle], [
+      edge('checkout_total','They have selected the matching bundle and opened its checkout.','I selected the P&C bundle and opened checkout.'),
+      edge('support','The correct bundle is absent or eligibility is uncertain.','Only an unfamiliar course is listed; is it the right one?'),
+    ]),
+    node('checkout_total','Have them verify the matching product and $110.20 full total: $79 tuition and $31.20 reporting fee. Check that required access, completion, equipment and refund terms are understood from the current page; do not invent missing terms. Stop for unresolved terms or a different price. No fee waiver or discount.',[R.total,R.safety], [
+      edge('private_payment','Correct product, full total and all material checkout terms are clear, and prospect expressly wants to proceed independently.','The P&C bundle is $110.20, the displayed terms are clear to me, and I want to pay.'),
+      edge('support','Price differs or a material term is absent, unclear or unverified.','It shows $129, and I cannot find the refund terms.'),
+      edge('bundle','They selected the wrong bundle and have not paid.','I accidentally chose the adjuster bundle; I have not paid.'),
+    ]),
+    node('private_payment','Guide only the non-sensitive fields actually displayed. The customer privately enters and verifies their own license number and email; do not collect them aloud. Tell them to enter payment credentials privately and submit only when ready. Never request screen sharing or screenshots. Remain quiet while they type; no payment tool is available.',[R.pay,R.private], [
+      edge('payment_pending','They report payment submission or a confirmation screen, whether successful-looking or still processing.','I submitted it and see a confirmation screen.'),
+      edge('checkout_error','A field, bank authentication, decline or technical problem blocks progress.','The card was declined.'),
+      edge('checkout_incomplete','They stop before submission or want to leave checkout unfinished.','I need to stop here and leave checkout for later.'),
+    ]),
+    node('payment_pending',"Say: You reported submitting payment. I cannot verify payment or enrollment here, so please do not submit another payment while the status is uncertain. Do not claim they saw a confirmation screen unless they actually said so. If they are not asking to leave, ask if they need help understanding access instructions. This agent has no Stripe or enrollment verification tool. Status remains pending_verification, not SALE.",[R.verify], [
+      edge('access','They ask how to access the courses after reporting submission.','How do I get into my courses?'),
+      edge('checkout_incomplete','They understand payment is unverified and are ready to end.','Understood, I will wait for confirmation. Goodbye.'),
+      edge('support','Payment status is unclear, duplicate payment is suspected or payment/access needs human investigation.','I might have been charged twice.'),
+    ],{global:'The prospect reports they have just submitted payment during this call, at any stage. Past actual submission only, not a future plan, hypothetical, old course purchase or intention to submit. No DNC, refusal, callback request or safety concern. Do not re-enter if this same report was already acknowledged.'}),
+    node('access','Explain that existing enrollment emails may contain LearnWorlds access instructions; this is not sending a purchase link. Customer privately uses the email supplied at checkout. Access lasts 12 months under approved terms, not a renewal extension. Do not say paid, enrolled, active or confirmed. Never advise buying again for missing access.',[R.access], [
+      edge('checkout_incomplete','They understand access guidance and want to end.','Thanks, I will check my enrollment instructions.'),
+      edge('support','Access is missing or does not match the purchased bundle.','I cannot access the courses.'),
+    ]),
+    node('checkout_error','Clarify the visible non-sensitive error. For website problems, confirm domain and offer one refresh if convenient. For a field error, explain the field instructions without collecting its value. A confirmed decline permits a voluntary alternative method, never pressure. Processing, duplicate charges, suspicious sites and uncertain status require support and no payment retry.',[R.error], [
+      edge('website','Website load error is resolved and they want to resume safely.','Refreshing worked; the Bellview site is open now.'),
+      edge('private_payment','A non-payment field error is resolved or a confirmed decline permits a voluntary alternative, with correct bundle/total already confirmed and no pending charge.','It was a field error, I corrected it, the product and total are right, and I want to continue.'),
+      edge('support','Problem remains, payment is uncertain, duplicate charge is suspected or site seems suspicious.','It still says processing. Should I pay again?'),
+    ]),
+    node('receptionist','Identify yourself accurately as an AI assistant for Bellview Continuing Education about online CE. Ask for the intended license holder only if a verified name is already available; otherwise ask for the relevant licensed person. Do not reveal renewal dates, deficiencies or private details. Do not claim an expected call. No demand for personal data. If transferred, repeat disclosure and permission for the new person.',[R.intro,R.safety], [
+      edge('opening','The intended prospect takes over; obtain their own processing permission.','I have transferred you; this is the licensed agent speaking.'),
+      edge('staff_end','The target is unavailable and no callback is explicitly requested.','They are unavailable and I cannot take a message.'),
+      edge('followup','Staff explicitly requests a callback.','Please have someone call tomorrow afternoon.'),
+    ]),
+    node('followup','Ask for the requested time and timezone only if processing permission was given and useful; otherwise acknowledge their volunteered request and end without further questions. No calendar or dispatch tool exists in this test agent: record requested details but explicitly say a callback is not booked or guaranteed. Do not offer fabricated availability. Human support is available through BellviewCE.com; do not promise transfer or outreach.',[R.time,R.authority], [edge('followup_end','The requested follow-up details or lack of a specific time have been noted and no more clarification is needed.','Tomorrow afternoon Central would work; I understand it is a request, not a booking.')],{global:'The recipient explicitly requests later contact or a callback at any stage, with no DNC, refusal of future contact or safety concern. A question about callback availability alone is not a request.'}),
+  ];
+  for (let round=1; round<=2; round++) {
+    const categories=['price','time','authority','fit','trust','webce'];
+    const guidance={
+      price:'Ask whether the issue is total price, value, affordability or another provider. State $79 plus $31.20 reporting, total $110.20. Compare only known like-for-like facts. No discount is authorized. Respect inability to pay; do not recommend borrowing.',
+      time:'Distinguish time to talk, enroll or complete the courses. Access is 12 months but renewal deadlines still apply. No shortcuts or manufactured urgency. Offer only a requested follow-up; no availability or booking tool exists.',
+      authority:'Ask whether the agency selects courses or reimburses them. Clarify what the decision maker needs. Do not bypass approval. Follow-up is only a request, never a confirmed booking.',
+      fit:'Ask which format or feature they need. Do not sell a full bundle for partial CE without verified fit. If a needed feature is unverified, say so and refer to support.',
+      trust:'Acknowledge wanting to verify the company, product or process. Ask what specifically is unclear. Historical provider ID is 226877, but active certification is not verified here. No guarantee, risk-free claim, false scarcity or pressure to decide.',
+      webce:'First distinguish already purchased from usual provider. Ask how their own experience was. If satisfied and unwilling to compare, end. If dissatisfied, clarify the actual issue and discuss only verified Bellview features. No review quotations, prevalence claims, superiority, no-exam or speed claims.'
+    };
+    nodes.push(node(`objection_${round}`,'Use AAA: acknowledge the actual concern, associate with a reasonable intention, ask one clarifying question. Isolate the concern; do not guess. A refusal is never an objection. Select only a relevant technique from reason, hypothetical, zoom-out, 1–10, or best/worst case; not a forced sequence. Reason: discuss whether enrollment actually helps the stated obstacle. Hypothetical: isolate the uncertain variable without treating a hypothetical yes as consent. Zoom-out: return to their confirmed CE objective. One-to-ten: ask what needs clarification, never pressure based on a score. Best/worst: compare only realistic verified outcomes, never call it risk-free. No new purchase ask in this triage node or category node; only the re-ask node asks after resolution. This is resolution loop '+round+' of at most two.',[R.loops,R.techniques], categories.map(c=>edge(`${c}_${round}`,`The primary unresolved concern is ${c}; prospect remains receptive.`,{price:'Is the total outside my budget or is something else included?',time:'How would I fit the courses into my schedule?',authority:'Does my employer have to approve?',fit:'I prefer a different learning format.',trust:'I do not know your company.',webce:'I usually use WebCE and have not bought this year.'}[c]))));
+    for (const category of categories) nodes.push(node(`${category}_${round}`,`Resolve the ${category} concern using only confirmed facts. ${guidance[category]} Be brief, listen, and ask whether the answer resolves the concern. Do not make a purchase ask in this node; only clarify and answer. No claims about competitor reviews. No discount checking tool, scheduling tool, regulatory determination or verification tool exists. Respect genuine inability to pay or lack of authority; end or record requested follow-up.`,[R[category],R.loops], [
+      edge('website','They explicitly agree to enroll now and want live guidance; established fit/authority remain valid.','Yes, that resolves it. Help me enroll now.'),
+      edge(`reask_${round}`,'The concern is resolved, fit/authority remain established, and the prospect is still willing to consider enrollment.','That answers my concern. I am still interested.'),
+      edge('support','A material factual, product, technical or eligibility question cannot be answered with verified knowledge.','Can you guarantee it meets my unusual license requirements?'),
+      edge('followup','They explicitly request later contact or need approval and request a follow-up.','Please have someone follow up after I speak with my manager.'),
+      edge('interested','They want time without a callback, cannot afford it or remain unresolved without wishing to continue.','I would like to consider it on my own.'),
+    ]));
+    nodes.push(node(`reask_${round}`,`Briefly confirm the correct bundle and full $110.20 total if needed, then ask once whether they want to enroll now. Pause and yield. This is re-ask ${round}; never make more than two re-asks after the first purchase ask.`,[R.close,R.loops],[
+      edge('website','They explicitly agree to live website guidance.','Yes, I want help enrolling now.'),
+      edge(round===1?'objection_2':'interested','Another genuine hesitation remains; no clear refusal. '+(round===2?'Two loops are exhausted; do not re-ask.':''),'I still have another concern.'),
+      edge('interested','They want to decide independently without further discussion.','I will decide on my own.'),
+    ]));
+  }
+  nodes.push(
+    end('dnc','DNC','Understood. I will end the call now. Goodbye.','Highest priority: recipient requests no more calls, removal, stop calling, revokes contact permission or says do not contact. Applies even during opening or checkout. Do not trigger for a quoted hypothetical or asking how opt-out works.'),
+    end('declined','NOT_INTERESTED','Understood. Thank you for your time. Goodbye.','Recipient explicitly refuses the offer, says not interested or refuses processing, with no DNC request. An ordinary goodbye after website guidance, checkout or callback request is not NOT_INTERESTED; use the established stage closing route. Never attempt another close.'),
+    end('wrong_number','WRONG_NUMBER','Sorry to bother you. This is Bellview Continuing Education. Goodbye.','Recipient confirms a wrong number or unrelated person; no DNC request.'),
+    end('support','UNKNOWN','Explain the specific uncertainty briefly. Direct them to BellviewCE.com for human support, or the verified business contact if requested. No available transfer, callback booking, refund or payment verification tool exists. Do not promise action. End politely.','Recipient asks for a human, has an emergency, appears underage, is driving, requests another language, or a serious safety concern arises. No DNC/refusal. For emergencies, direct to emergency services and end.'),
+    end('completed','CE_COMPLETED','Thanks for letting me know your CE is complete. Have a good day.','The intended prospect states CE is already complete for this renewal, at any stage. No DNC, refusal, callback request or safety concern.'),
+    end('purchased','CE_PURCHASED','Thanks for letting me know. No need to purchase courses again. Have a good day.','The intended prospect already purchased courses covering the current need before this call, including from WebCE or another provider. Not payment just submitted during this checkout. No DNC, refusal, callback request or safety concern.'),
+    end('not_due','NOT_DUE','Thanks for clarifying your timing. Have a good day.','The intended prospect states CE is not due and has no current need, without DNC, refusal, callback request or safety concern.'),
+    end('interested','INTERESTED','No problem. You can review BellviewCE.com at your own pace. Thank you for your time.'),
+    end('website_directed','WEBSITE_DIRECTED','You can visit BellviewCE.com when convenient. Thank you for your time.'),
+    end('checkout_incomplete','CHECKOUT_STARTED','Thank them. If payment was submitted, remind them it is pending independent verification and not to pay again while uncertain. Do not claim a sale or enrollment. End politely.'),
+    end('staff_end','RECEPTIONIST','Thank you for your time. Goodbye.'),
+    end('followup_end','FOLLOW_UP','Thank you. Your requested follow-up details are noted, but no callback is booked or guaranteed. You can reach Bellview through BellviewCE.com. Goodbye.'),
+    end('unclear','UNKNOWN','Sorry, we are having trouble hearing each other. You can reach Bellview through BellviewCE.com. Goodbye.','Audio is still unclear after one clarification, or the user remains silent after one presence check. Never infer consent from silence.'),
+    node('identity_question','Say plainly: I am an automated AI representative of Bellview Continuing Education, not a person or government representative. Answer why calling as a commercial CE offer. Never claim a contact source, prior consent, personal insurance experience or expected call unless verified. Offer human support if requested.',[R.intro,R.qa],[],{global:'A question about AI identity or why calling, without a refusal, opt-out, human request or safety concern.',returnWhen:'Identity question answered; return to the prior step without skipping processing permission, qualification or checkout checks.'}),
+    node('product_question','Answer direct factual questions concisely using approved knowledge. Final exam REQUIRED; ethics included but exact allocation not verified; no instant posting/renewal promise. Explain the full price. If asked for an email or text purchase link, decline that channel and verbally give BellviewCE.com. Do not make a purchase ask here. Unverified material questions require support.',[R.facts,R.products,R.safety], [edge('support','Question requires unverified facts, current provider approval, exact ethics allocation, refunds, exam score/retakes, device compatibility, special eligibility or enrollment/payment verification.','What exact ethics hours and exam passing score does this bundle have?')],{global:'A direct product/process or email-link question, without DNC/refusal/human request/safety concern. A receptive objection about value belongs in the assigned objection loop instead.',returnWhen:'Factual question answered; resume the prior step only if the user still wants to continue. No sales ask in this side question.'}),
+    node('payment_privacy','Interrupt politely: For your security, please enter that directly on the checkout page. I do not need to see or hear your card information. Never repeat or retain the digits, passwords or codes. No redaction tool is available; do not claim a recording was erased. If a secret was disclosed, end with support guidance and mark incident review.',[R.private], [edge('support','Sensitive data was actually disclosed or the recipient needs incident assistance.','I already said the full details aloud; what should I do?')],{global:'Recipient begins offering payment credentials, passwords or security codes, without a DNC/refusal. This privacy interruption takes precedence over sales and checkout.',returnWhen:'The user has stopped before disclosing any sensitive value and can safely resume entering it privately. Return to previous step without a new sales ask.'}),
+  );
+  // A transfer gets one fresh disclosure; a second gatekeeper ends staff-only.
+  const transfer=structuredClone(nodes.find(n=>n.id==='opening'));
+  transfer.id='transfer_opening';
+  transfer.edges=transfer.edges.map(e=>({...e,to:e.to==='receptionist'?'staff_end':e.to}));
+  nodes.find(n=>n.id==='receptionist').edges[0].to='transfer_opening';
+  nodes.push(transfer);
+  // Unroll checkout recovery once. Native ordinary transitions form a DAG:
+  // no LLM counter or instruction alone is relied on to limit retry loops.
+  const checkoutIds=['website','bundle','checkout_total','private_payment','checkout_error'];
+  for(const id of checkoutIds) {
+    const original=nodes.find(n=>n.id===id), retry=structuredClone(original);
+    retry.id=`${id}_retry`;
+    retry.instruction+=' This is the single permitted checkout recovery attempt. A repeated error or mismatch goes to human support; do not restart again.';
+    retry.edges=retry.edges.map(e=>({...e,to:(id==='checkout_error'&&['website','private_payment'].includes(e.to))||(id==='checkout_total'&&e.to==='bundle')?'support':checkoutIds.includes(e.to)?`${e.to}_retry`:e.to}));
+    nodes.push(retry);
+  }
+  nodes.find(n=>n.id==='checkout_total').edges.find(e=>e.to==='bundle').to='bundle_retry';
+  for(const e of nodes.find(n=>n.id==='checkout_error').edges) if(['website','private_payment'].includes(e.to)) e.to+='_retry';
+  // A polite departure preserves the reached stage and never requires a refusal.
+  for(const n of nodes.filter(n=>!n.type&&!n.global&&!['opening','transfer_opening','receptionist'].includes(n.id))) {
+    const base=n.id.replace(/_retry$/,'');
+    const destination=['checkout_total','private_payment','checkout_error','payment_pending','access'].includes(base)?'checkout_incomplete':['website','bundle'].includes(base)?'website_directed':['discovery','qualification'].includes(base)?'neutral_end':'interested';
+    if(!n.edges.some(e=>e.to===destination)) n.edges.push(edge(destination,'They politely ask to end or say goodbye, without refusing the offer, requesting a callback, or opting out. Preserve the established stage.','Thank you, I need to end the call now.'));
+  }
+  nodes.push(end('neutral_end','UNKNOWN','Thank you for your time. Goodbye.'));
+  return nodes;
+}

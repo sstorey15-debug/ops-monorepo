@@ -1,0 +1,75 @@
+{
+  "status": "deployed-unpublished-validation-blocked",
+  "deployedAtDate": "2026-12-01",
+  "agentName": "Bellview CE TEST A v1.1.0",
+  "agentId": "agent_0c6dfa4f4ca8ff64505fd4ca70",
+  "agentVersion": 0,
+  "conversationFlowId": "conversation_flow_db29c11c1bbb",
+  "flowVersion": 0,
+  "artifactSha256": "d4af3f16d26f78636b9f3170d20278c601eb66a12568fb07ea3d771f86eb03ea",
+  "nodes": 69,
+  "explicitTransitions": 161,
+  "globalEntryConditions": 13,
+  "globalReturnConditions": 3,
+  "sourceFiles": [
+    "bellview/knowledge/analytics-rules.md",
+    "bellview/knowledge/bellview_voice_closer_sales_training.md",
+    "bellview/knowledge/call-dispositions.md",
+    "bellview/knowledge/checkout-process.md",
+    "bellview/knowledge/compliance.md",
+    "bellview/knowledge/experiment-rules.md",
+    "bellview/knowledge/manifest.md",
+    "bellview/knowledge/objection-handling.md",
+    "bellview/knowledge/product-knowledge.md",
+    "bellview/knowledge/qa-adversarial-agent.md",
+    "bellview/knowledge/qa-training.md",
+    "bellview/knowledge/sales-script-a.md"
+  ],
+  "originalTranscript": "missing in this checkout; no original-source fidelity certification",
+  "localTests": {
+    "flow": 25,
+    "repositoryGuards": 46,
+    "operationsIncludingPaymentVerification": 14,
+    "appServer": 33,
+    "kit": 116
+  },
+  "apiValidation": {
+    "authenticatedRead": true,
+    "officialSchemaRevision": "2026-12-01-d5a805c",
+    "nativeFlowReadback": true,
+    "unpublishedAgentReadback": true
+  },
+  "exploratorySimulation": {
+    "artifactSha256": "fd09deb0a1b5b4a99a06bb29b90f61019dceb196158bda814b82b6054d3a0ce7",
+    "batchId": "test_batch_4d5ca4267222",
+    "total": 211,
+    "passed": 125,
+    "failed": 65,
+    "errors": 21,
+    "verdict": "failed; includes agent behavior failures and incoherent generated user paths"
+  },
+  "correctedArtifactRetest": {
+    "fullConversationDefinitions": 36,
+    "fullConversationBatch": "not started; HTTP 429; read-only listing confirms no duplicate batch",
+    "nativeTestsPlanned": 199,
+    "nativeTests": "HTTP 402; no behavioral verdicts",
+    "providerMessage": "Credit balance exhausted, please top up to continue.",
+    "nextAction": "Owner restores Retell credit balance, then explicitly resumes the retained 36-case simulation and native node tests. No credit purchase or auto-recharge change was made."
+  },
+  "productionReady": false,
+  "phoneCallsPlaced": 0,
+  "agentsCreated": 1,
+  "existingAgentsChanged": 0,
+  "numbersAttached": 0,
+  "outstanding": [
+    "Live signed opt-out suppression and callback cancellation are not connected.",
+    "Stripe attribution and real-time payment verification are not connected; SALE is never asserted.",
+    "Verified human callback number/transfer and recording incident handling are not configured.",
+    "Current course approvals, exact credit allocations, methods/equipment/exam/refund terms and live checkout require verification.",
+    "Original private training transcript is not in this checkout; original-source fidelity is not certified.",
+    "Vendor simulations and voice/interruptions testing must pass before any publication.",
+    "Corrected artifact vendor retest blocked by exhausted Retell credits.",
+    "Owner must test real voice, interruption timing, voicemail and IVR in Test Audio."
+  ],
+  "githubPullRequest": "https://github.com/sstorey15-debug/ops-monorepo/pull/1"
+}

@@ -1,0 +1,90 @@
+# Bellview CE native Retell test agent
+
+This directory builds the native visual Conversation Flow inside the existing operations repository. It creates one unpublished variant A test agent. It does not publish, attach numbers, place calls, send messages or take payments. The owner console stays read-only.
+
+## Open and test the agent
+
+In the [Retell dashboard](https://dashboard.retellai.com/), open **Agents** and select **Bellview CE TEST A v1.1.0**. Its connected nodes appear in the native Conversation Flow editor. No manual node configuration is needed.
+
+- Agent: `agent_0c6dfa4f4ca8ff64505fd4ca70`, draft version 0.
+- Flow: `conversation_flow_db29c11c1bbb`, draft version 0.
+- 69 nodes, 161 explicit edges, 13 global entry conditions, and 3 global return conditions.
+- The original Outreach Dialer agent is separate and was not changed.
+
+For the first internal voice test, open the editor's **Test** panel → **Test Audio** → **Run Test**, allow microphone access, then say “Hello.” The agent waits for you to speak first. Consent to the disclosure and role-play a Texas insurance professional. Use fictional information and do not make a real purchase. Interrupt the pitch, request no further calls, and test reported payment, voicemail and an IVR greeting. **End the Call** stops the test. This works with a draft and requires no telephone number or publication. Retell bills audio tests as usage. [Official instructions](https://docs.retellai.com/test/test-web).
+
+An actual telephone test is owner initiated: on Retell's Phone Numbers page, use a designated internal test number, select this draft as its outbound agent, and use **Make an outbound call** to call only your own number. Account identity verification may be required. Do not replace a production number binding. No number was attached by this implementation. [Official telephone-test instructions](https://docs.retellai.com/test/test-phone).
+
+## Training and source of truth
+
+All 11 training documents plus the knowledge manifest are inventoried and hashed under `bellview/knowledge/`. The primary methodology is `bellview_voice_closer_sales_training.md`, with the founder-derived `sales-script-a.md` control. The remaining sources are product knowledge, objection handling, checkout, dispositions, compliance, QA training, adversarial QA, analytics rules and experiment rules. The legacy logical filename `sales-training.md` maps to the actual closer-training filename.
+
+The compiler includes selected Markdown methodology and current product sections directly in runtime prompts. Each node also has exact file/section references in its manifest. Product and checkout pricing tables are parsed together: contradictory prices fail the build, and approved changes render into curated instructions. Structural changes or newly resolved product restrictions require reviewing `definition.mjs` and shared `agents/runtime-knowledge.md` alongside the Markdown diff; changing a hash alone is not proof of semantic correctness. Deployments require approval for the exact generated artifact.
+
+The private original transcript named in the manifest is absent from this checkout. The adapted training is available, but fidelity to the missing original transcript is not certified. Do not substitute the new implementation-request upload for that transcript.
+
+Known source conflicts remain explicit: the owner's correction requires a final exam; historical no-exam/four-ethics-hour language and unverified WebCE reviews are excluded from spoken claims. Exact ethics allocations, current approval records, method/equipment/exam/refund details and live checkout require verification. The agent refers unresolved material questions to support.
+
+## Build, validate and approve deployment
+
+Use Node 24 and the root lockfile:
+
+```sh
+npm ci
+npm run retell:build
+npm run retell:check
+npm run retell:plan -- A
+```
+
+Review the generated diff and the plan's `sha256`. Once the owner approves that exact configuration:
+
+```sh
+npm run retell:deploy -- A --approve SHA256_FROM_REVIEWED_PLAN
+npm run retell:simulate -- A
+npm run retell:native-test -- A
+```
+
+There is no deployment in CI, watcher, automatic promotion, publish command or call command. Omitting or mismatching approval stops before network writes. B/C are generated locally to support future experiments; neither has been deployed. Future deployment of either requires separate approval and state. Voice, model, product and controls stay constant; B adds a confirmed recap, C changes the direct ask.
+
+`RETELL_API_KEY` comes only from the environment's secure credential binding. Never put it in source, command arguments, checked-in files, browser code or logs. Read-only authentication and voice availability checks precede writes. Transport uses the fixed official HTTPS API, inherited proxy support, a 30-second timeout, and no automatic mutation retries.
+
+## Tests and evidence
+
+- Local tests cover graph reachability, acyclic ordinary transitions, one checkout recovery lane, the two objection loops, global stops, consent reset, source consistency, reproducibility, canonical outcomes, approval, drift, uncertain writes and rollback.
+- `schema-check.mjs` uses pinned official SDK types. `openapi-check.mjs` additionally validates the current official request schemas, including numeric bounds. The schema directory records the official documentation revision, URLs, hashes and license. The initial SDK-only checks missed an invalid zero cooldown; current OpenAPI validation now catches it.
+- `simulate.mjs` runs full conversations and adversarial roles through Retell's Tests API. It resumes the same batch, validates all result IDs and fails on errors, pending or missing runs. A vendor behavior pass is not exhaustive branch or audio validation.
+- `native-tests.mjs` uses Retell's documented stateless agent-playground endpoint to test explicit transitions and DNC at conversation nodes with seeded synthetic histories. These are component tests, not evidence of complete real calls. Native transitions are checked, not inferred from model-written text. Failed synthetic responses stay in ignored private storage for diagnosis.
+- The first 211-case exploratory suite produced 125 passes, 65 failures and 21 errors. It exposed both agent issues and unrealistic generated user paths. Its failed result remains archived; it is not a release pass. Full conversations and seeded node tests now have separate evidence.
+- Successful payment verification, captured/pending payments, refunds, deduplication and attribution remain covered by the existing `bellview/operations/operations.test.mjs`. No actual payments were made.
+
+The corrected artifact retest is blocked: Retell returned HTTP 402, “Credit balance exhausted, please top up to continue.” The 36 full-conversation definitions are saved; batch creation returned HTTP 429 and read-only listing confirmed no new batch. The 199 native requests returned billing errors, not behavioral verdicts. The runner now stops on its first billing rejection. After the owner restores credits, resume the commands above. No top-up or auto-recharge change was made.
+
+See `delivery.json` for the final deployed fingerprint and verification results. Text testing cannot certify acoustic interruption timing, silence, voicemail/IVR detection or carrier behavior. Those remain owner voice tests. Any failed vendor test or unresolved prerequisite keeps this draft unsuitable for production.
+
+## Existing operations integration
+
+The flow collects canonical dispositions and post-call fields for license, renewal timing, CE status, current provider, objections, offer/ask, selected bundle, checkout stage, requested callback and security review. It accepts pseudonymous prospect/campaign/closer/assignment IDs as dynamic variables. Supply actual attribution metadata only through the existing approved owner dispatch process.
+
+`outcomes.mjs` maps analyzed Retell calls to the existing import review contract, preserving supplemental QA context, setting `internalTest: true`, and requiring review. DNC wins. A reported payment stays `CHECKOUT_STARTED`/`pending_verification`. The existing importer validates actual call metadata and agent-version-to-script mappings; its Stripe reconciliation alone establishes paid orders and attribution. A browser web test is not a production outbound phone record and must not be counted in production KPIs. No second CRM, webhook service, database or dashboard was created.
+
+The existing Stripe integration consumes scoped exports; it is not a real-time payment verification tool. No live suppression/callback cancellation, appointment booking, human phone transfer, enrollment verification or recording-redaction service is connected. The agent stops and records DNC but cannot claim suppression was completed. These are production prerequisites, not features supplied by post-call analysis.
+
+The eventual capacity plan remains three closers, two numbers each, at most 60 outbound calls per number per day. This draft adds no dialer or scheduler; those limits belong to the existing owner-controlled dispatch configuration before expansion.
+
+## Rollback and recovery
+
+Private, ignored state is `voice/operations/retell/test-A.json`, mode 0600 in a private directory. It retains successful artifact snapshots, ownership, remote versions, hashes and prior simulation summaries. Back it up securely with the environment. It contains no API credential or actual customer transcript.
+
+To restore a retained successful draft snapshot after explicit owner approval:
+
+```sh
+npm run retell:rollback -- A PRIOR_SHA256 --approve PRIOR_SHA256
+```
+
+Rollback restores the exact prior payload into this same owned unpublished test agent, verifies readback and requires new tests. It never deletes resources, changes the original agent or affects published agents. A remote rename, publication, mismatched flow binding or drift stops the operation. An active simulation batch also blocks updates.
+
+A pending/uncertain mutation journal must be reconciled with Retell before retrying. Do not delete the state and rerun: that risks duplicates. Confirm the remote resource and version first. Do not clear a lock until its process has ended. There is no automatic rollback or duplicate resource creation after an uncertain request.
+
+## Main files
+
+`definition.mjs` defines stable node IDs, reusable objection generators and transitions; `build.mjs` compiles native nodes and semantic canvas columns. `sources.mjs`/`facts.mjs` validate Markdown provenance and prices. `generated/{A,B,C}/` holds reviewable API payloads and manifests. `deploy.mjs`, `plan.mjs` and `rollback.mjs` handle approved draft changes. `scenarios.mjs`, `simulate.mjs`, `native-tests.mjs`, `flow.test.mjs` and schema checks provide separate behavioral and structural evidence.

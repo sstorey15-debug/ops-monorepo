@@ -20,6 +20,15 @@ jobs:
         run: if test -d bellview/operations; then node --test bellview/operations/*.test.mjs; fi
       - name: app server and integration adapters (read-only Retell gateway, gates bridge)
         run: node --test "app/server/**/*.test.ts"
+  retell-flow:
+    name: Bellview native flow and API schema (offline)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      - run: npm run retell:check
   kit:
     name: lane kit selftest and gate lint
     runs-on: ubuntu-latest

@@ -255,6 +255,8 @@
     "candidateSaved": true,
     "productionCallingIntegration": "not-connected",
     "configuredAgentScope": "existing Bellview unpublished test agent only",
-    "productionSuppressionsEnabled": false
+    "productionSuppressionsEnabled": false,
+    "candidateDeployment": "blocked-by-automatic-approval-review",
+    "liveSiteVersionAtInspection": 2
   }
 }

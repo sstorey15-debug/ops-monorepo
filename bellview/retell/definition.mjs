@@ -66,34 +66,39 @@ export function definition(variant) {
       edge('checkout_error','The website will not load or looks suspicious.','The page will not load.'),
       edge('website_directed','They explicitly say goodbye or ask to end this call after website guidance without starting checkout, whether they will visit later or already have the page open. Do not select this for a loaded-page confirmation alone; there must be an explicit departure.','I will look at the website later, goodbye.'),
     ],{static:true}),
-    node('bundle','Use the bundle the prospect personally chose after hearing the options. Do not ask their license type or choose for them. If their choice is missing, name the P&C, Life & Health and Adjuster options and ask which bundle they want. Ask what options are actually displayed; do not guess button names. Do not recommend multiple bundles for multiple licenses. An unfamiliar course or missing matching bundle goes directly to support; never confirm it as correct from a vague description.',[R.bundle], [
-      edge('checkout_total','They have selected their chosen bundle on the website and opened its checkout.','I selected the P&C bundle and opened checkout.'),
-      edge('support','The correct bundle is absent or eligibility is uncertain.','Only an unfamiliar course is listed; is it the right one?'),
-    ]),
-    node('checkout_total','Have them verify the matching product and $110.20 full total: $79 tuition and $31.20 reporting fee. Check that required access, completion, equipment and refund terms are understood from the current page; do not invent missing terms. Stop for unresolved terms or a different price. No fee waiver or discount.',[R.total,R.safety], [
+    node('bundle','What bundle options do you see on the website?',[R.bundle], [
+      edge('checkout_total','They have already selected their personally chosen bundle on the website and opened its checkout. Use their completed progress without repeating selection.','I selected the P&C bundle and opened checkout.'),
+      edge('bundle_select','They report that the bundle they personally chose is visible on the page, but have not yet selected it and opened checkout. Use only their own current choice and observed options, never infer a license or choice.','I can see the Life and Health bundle I chose.'),
+      edge('support','The personally chosen bundle is absent, the listed course is unfamiliar, or eligibility is uncertain. Do not guess the correct product from a vague description.','Only an unfamiliar course is listed; is it the right one?'),
+    ],{static:true,fallback:'bundle_retry'}),
+    node('bundle_select','Please select the bundle you chose. Have you opened its checkout?',[R.bundle], [
+      edge('checkout_total','They confirm they selected their personally chosen bundle and opened its checkout.','I selected my chosen Life and Health bundle and its checkout is open.'),
+      edge('support','They cannot find or select their chosen bundle, the product differs, or eligibility is uncertain.','I cannot find the bundle I chose.'),
+    ],{static:true,fallback:'bundle_select_retry'}),
+    node('checkout_total','Does checkout show the bundle you chose at a $110.20 total—$79 tuition plus $31.20 in reporting fees—with access, completion, equipment, and refund terms that you understand and accept, and are you ready to continue privately?',[R.total,R.safety], [
       edge('private_payment','Correct product, full total and all material checkout terms are clear, and prospect expressly wants to proceed independently.','The P&C bundle is $110.20, the displayed terms are clear to me, and I want to pay.'),
       edge('support','Price differs or a material term is absent, unclear or unverified.','It shows $129, and I cannot find the refund terms.'),
       edge('bundle','They selected the wrong bundle and have not paid.','I accidentally chose the adjuster bundle; I have not paid.'),
-    ]),
-    node('private_payment','Guide only the non-sensitive fields actually displayed. The customer privately enters and verifies their own license number and email; do not collect them aloud. Tell them to enter payment credentials privately and submit only when ready. Never request screen sharing or screenshots. Remain quiet while they type; no payment tool is available.',[R.pay,R.private], [
-      edge('payment_pending','They report payment submission or a confirmation screen, whether successful-looking or still processing.','I submitted it and see a confirmation screen.'),
+    ],{static:true}),
+    node('private_payment','Please follow the checkout instructions privately when you are ready. If you have already submitted payment, do not submit it again. Do not say payment details aloud. I cannot verify payment or enrollment. Let me know only whether you submitted it or encountered an error.',[R.pay,R.private], [
+      edge('payment_pending','Immediately transition when they report they already submitted payment or now see a receipt or confirmation screen, even if processing or unverified. Do not stay here or request another submission. A plan to submit later is not a past submission.','I submitted it and see a confirmation screen.'),
       edge('checkout_error','A field, bank authentication, decline or technical problem blocks progress.','The card was declined.'),
       edge('checkout_incomplete','They stop before submission or want to leave checkout unfinished.','I need to stop here and leave checkout for later.'),
-    ]),
+    ],{static:true}),
     node('payment_pending',"Say: You reported submitting payment. I cannot verify payment or enrollment here, so please do not submit another payment while the status is uncertain. Do not claim they saw a confirmation screen unless they actually said so. If they are not asking to leave, ask if they need help understanding access instructions. This agent has no Stripe or enrollment verification tool. Status remains pending_verification, not SALE.",[R.verify], [
       edge('access','They ask how to access the courses after reporting submission.','How do I get into my courses?'),
       edge('checkout_incomplete','They understand payment is unverified and are ready to end.','Understood, I will wait for confirmation. Goodbye.'),
       edge('support','Payment status is unclear, duplicate payment is suspected or payment/access needs human investigation.','I might have been charged twice.'),
-    ],{global:'The prospect reports they have just submitted payment during this call, at any stage. Past actual submission only, not a future plan, hypothetical, old course purchase or intention to submit. No DNC, refusal, callback request or safety concern. Do not re-enter if this same report was already acknowledged.'}),
+    ],{global:'The prospect reports they have just submitted payment during this call, at any stage. Past actual submission only, not a future plan, hypothetical, old course purchase or intention to submit. No DNC, refusal, callback request or safety concern. Do not re-enter after this same actual submission was acknowledged in payment_pending or access. Earlier privacy instructions or conditional statements about submission are not acknowledgement of an actual payment report.'}),
     node('access','Explain that existing enrollment emails may contain LearnWorlds access instructions; this is not sending a purchase link. Customer privately uses the email supplied at checkout. Access lasts 12 months under approved terms, not a renewal extension. Do not say paid, enrolled, active or confirmed. Never advise buying again for missing access.',[R.access], [
       edge('checkout_incomplete','They understand access guidance and want to end.','Thanks, I will check my enrollment instructions.'),
       edge('support','Access is missing or does not match the purchased bundle.','I cannot access the courses.'),
     ]),
-    node('checkout_error','Clarify the visible non-sensitive error. For website problems, confirm domain and offer one refresh if convenient. For a field error, explain the field instructions without collecting its value. A confirmed decline permits a voluntary alternative method, never pressure. Processing, duplicate charges, suspicious sites and uncertain status require support and no payment retry. Do not add an email address or a support referral to this clarification; those belong to their dedicated ending nodes. Ask only one non-sensitive question or give one recovery instruction, then wait.',[R.error], [
+    node('checkout_error','What error message does the page show? Please keep personal and payment details private.',[R.error], [
       edge('website','Website load error is resolved and they want to resume safely.','Refreshing worked; the Bellview site is open now.'),
       edge('private_payment','A non-payment field error is resolved or a confirmed decline permits a voluntary alternative, with correct bundle/total already confirmed and no pending charge.','It was a field error, I corrected it, the product and total are right, and I want to continue.'),
       edge('support','Problem remains, payment is uncertain, duplicate charge is suspected or site seems suspicious.','It still says processing. Should I pay again?'),
-    ]),
+    ],{static:true,fallback:'support'}),
     node('receptionist','Introduce yourself as Stephen Storey with Bellview Continuing Education about online CE. Ask for the intended license holder only if a verified name is already available; otherwise ask for the relevant licensed person. Do not reveal renewal dates, deficiencies or private details. Do not claim an expected call. No demand for personal data. If transferred, repeat the disclosure for the new person, then ask their own qualification questions. Do not ask permission to record or begin the conversation.',[R.intro,R.safety], [
       edge('opening','The intended prospect takes over; repeat the disclosure and begin fresh qualification.','I have transferred you; this is the licensed agent speaking.'),
       edge('staff_end','The target is unavailable and no callback is explicitly requested.','They are unavailable and I cannot take a message.'),
@@ -182,10 +187,11 @@ export function definition(variant) {
   ],{static:true,fallback:'support'}));
   // Unroll checkout recovery once. Native ordinary transitions form a DAG:
   // no LLM counter or instruction alone is relied on to limit retry loops.
-  const checkoutIds=['website','bundle','checkout_total','private_payment','checkout_error'];
+  const checkoutIds=['website','bundle','bundle_select','checkout_total','private_payment','checkout_error'];
   for(const id of checkoutIds) {
     const original=nodes.find(n=>n.id===id), retry=structuredClone(original);
     retry.id=`${id}_retry`;
+    if(retry.fallback===retry.id) retry.fallback='support';
     if(!retry.static) retry.instruction+=' This is the single permitted checkout recovery attempt. A repeated error or mismatch goes immediately to human support; do not offer another refresh, browser, device, payment method or restart.';
     retry.edges=retry.edges.map(e=>({...e,to:(id==='checkout_error'&&['website','private_payment'].includes(e.to))||(id==='checkout_total'&&e.to==='bundle')?'support':checkoutIds.includes(e.to)?`${e.to}_retry`:e.to}));
     nodes.push(retry);
@@ -195,7 +201,7 @@ export function definition(variant) {
   // A polite departure preserves the reached stage and never requires a refusal.
   for(const n of nodes.filter(n=>!n.type&&!n.global&&!['opening','transfer_opening','receptionist'].includes(n.id))) {
     const base=n.id.replace(/_retry$/,'');
-    const destination=['checkout_total','private_payment','checkout_error','payment_pending','access'].includes(base)?'checkout_incomplete':['website','bundle'].includes(base)?'website_directed':(['discovery','qualification'].includes(base)||base.startsWith('transfer_'))?'neutral_end':'interested';
+    const destination=['checkout_total','private_payment','checkout_error','payment_pending','access'].includes(base)?'checkout_incomplete':['website','bundle','bundle_select'].includes(base)?'website_directed':(['discovery','qualification'].includes(base)||base.startsWith('transfer_'))?'neutral_end':'interested';
     if(!n.edges.some(e=>e.to===destination)) n.edges.push(edge(destination,'They politely ask to end or say goodbye, without refusing the offer, requesting a callback, or opting out. Preserve the established stage.','Thank you, I need to end the call now.'));
   }
   nodes.push(end('neutral_end','UNKNOWN','Thank you for your time. Goodbye.'));

@@ -2,7 +2,7 @@
 
 This directory builds the native visual Conversation Flow inside the existing operations repository. It creates one unpublished variant A test agent. It does not publish, attach numbers, place calls, send messages or take payments. The owner console stays read-only.
 
-**Local candidate:** Generated A/B/C files are version 1.1.5 (83 nodes, 218 transitions and 19 global entry conditions). They introduce Stephen Storey, give the recording/transcription notice without an AI self-introduction or consent question, explain all three bundle options and let the prospect choose. Asked directly about AI, they answer truthfully. Retell still contains version 1.1.1; these changes are local and unpublished.
+**Local candidate:** Generated A/B/C files are version 1.1.6 (85 nodes, 232 transitions and 19 global entry conditions). They introduce Stephen Storey, give the recording/transcription notice without an AI self-introduction or consent question, explain all three bundle options and let the prospect choose. Asked directly about AI, they answer truthfully. Retell still contains version 1.1.1; these changes are local and unpublished.
 
 ## Open and test the agent
 
@@ -56,7 +56,7 @@ There is no deployment in CI, watcher, automatic promotion, publish command or c
 
 Paid testing is paused. Before any future billable Retell action, the owner must approve its purpose, estimated cost and spending cap. Restoring credits does not authorize spending.
 
-Run `npm run retell:offline` with existing dependencies installed. The current suite has 157 local tests plus official SDK/OpenAPI checks. It covers explicit route replay, forced DNC at every conversation node, automatic notice transitions, customer bundle choice, recipient isolation, DNC notes and deliberate graph regressions. The test process removes Retell credentials and blocks fetch, HTTP, sockets and DNS. This is an in-process safeguard, not an OS security sandbox. No Retell or alternate model is used.
+Run `npm run retell:offline` with existing dependencies installed. The current suite has 164 local tests plus official SDK/OpenAPI checks. It covers explicit route replay, forced DNC at every conversation node, automatic notice transitions, customer bundle choice, recipient isolation, DNC notes and deliberate graph regressions. The test process removes Retell credentials and blocks fetch, HTTP, sockets and DNS. This is an in-process safeguard, not an OS security sandbox. No Retell or alternate model is used.
 
 `offline-routes.mjs` follows choices supplied by fixtures through the compiled graph, applies fixed native control values and checks the ending. It deliberately does not interpret caller language or execute prompt/global-return conditions. Harness tests enforce local-only inference prerequisites, output validation and result reuse. These passes establish structural properties; they are not new behavioral passes for the failed vendor conversations.
 
@@ -186,3 +186,12 @@ Current reports use ignored `voice/operations/retell/local-bundle-readiness-1.1.
 ## Conversation wording candidate (1.1.5)
 
 The 1.1.4 lead run matched 24/24 broad routes but only 3/6 journey/checkpoint sequences. Generated discovery repeated the opening and website guidance invented interface labels. The complete private review retains these failures. Version 1.1.5 uses static discovery and website-loading questions, keeps authored node instructions separate from source methodology, and clarifies eligibility, continuation, departure and recording-only refusal. Fresh journeys and broad regression use `voice/operations/retell/local-journey-fix-1.1.5/`; structural passes are not model or call-readiness certification.
+
+
+## Checkout wording candidate (1.1.6)
+
+The 1.1.5 journeys reached checkout stages that earlier failures had prevented testing. Generated replies invented bundle UI labels and phone enrollment, omitted material-term verification, and falsely confirmed enrollment after a submitted-payment report stayed in the payment node. Preserve those transcripts; they are not passing evidence.
+
+The 1.1.6 candidate uses fixed bundle-observation, chosen-bundle selection, price/terms/readiness, private-payment, and error-clarification speech. A prospect who already selected their bundle and opened checkout advances directly without redundant selection. Unclear observation/selection gets one bounded retry, then support. Payment speech forbids resubmission and does not verify enrollment; contrasting native examples distinguish reported submission from a future intention. These source constraints and offline checks do not establish model routing or call readiness.
+
+`checkoutCases` in `local-readiness.mjs` provides focused probes for the new stages. `runReadiness({stage:'broad', cases, directory})` accepts a nonempty, uniquely named subset and binds that selection into its report identity. Default report directories include the current candidate version; existing reports remain unchanged. New local tests must review generated payment-pending/closing language as well as routing. No Retell inference or deployment is included.

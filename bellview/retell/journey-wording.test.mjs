@@ -45,3 +45,65 @@ test('discovery eligibility and loaded website have distinct native transition e
  assert.match(by.declined.global_node_setting.condition,/recording-only refusal/);
  assert.ok(by.discovery.finetune_transition_examples.some(e=>e.destination_node_id==='dnc'),'actual future opt-out example remains');
 });
+
+test('bundle observation and selection use fixed speech while preserving completed checkout progress',()=>{
+ for(const variant of ['A','B','C']){
+  const b=build(variant),by=Object.fromEntries(b.flow.nodes.map(n=>[n.id,n]));
+  for(const id of ['bundle','bundle_retry']){
+   assert.equal(by[id].instruction.type,'static_text');
+   assert.equal(by[id].instruction.text,'What bundle options do you see on the website?');
+  }
+  for(const id of ['bundle_select','bundle_select_retry']){
+   assert.equal(by[id].instruction.type,'static_text');
+   assert.equal(by[id].instruction.text,'Please select the bundle you chose. Have you opened its checkout?');
+   assert.ok(by[id].edges.some(e=>e.destination_node_id==='website_directed'));
+  }
+  assert.ok(by.bundle.edges.some(e=>e.destination_node_id==='bundle_select'));
+  assert.ok(by.bundle.edges.some(e=>e.destination_node_id==='checkout_total'),'already-completed progress skips redundant selection');
+  assert.ok(by.bundle_retry.edges.some(e=>e.destination_node_id==='bundle_select_retry'));
+  assert.ok(by.bundle_select_retry.edges.some(e=>e.destination_node_id==='checkout_total_retry'));
+  assert.equal(by.bundle.else_edge.destination_node_id,'bundle_retry');
+  assert.equal(by.bundle_retry.else_edge.destination_node_id,'support');
+  assert.equal(by.bundle_select.else_edge.destination_node_id,'bundle_select_retry');
+  assert.equal(by.bundle_select_retry.else_edge.destination_node_id,'support');
+ }
+});
+
+
+test('checkout price gate speaks the complete documented price and requests material terms verification',()=>{
+ for(const variant of ['A','B','C']){
+  const by=Object.fromEntries(build(variant).flow.nodes.map(n=>[n.id,n]));
+  for(const id of ['checkout_total','checkout_total_retry']){
+   assert.equal(by[id].instruction.type,'static_text');
+   assert.equal(by[id].instruction.text,'Does checkout show the bundle you chose at a $110.20 total—$79.00 tuition plus $31.20 in reporting fees—with access, completion, equipment, and refund terms that you understand and accept, and are you ready to continue privately?');
+   assert.ok(by[id].edges.some(e=>e.destination_node_id==='support'&&/Price differs or a material term/.test(e.transition_condition.prompt)));
+  }
+ }
+});
+
+
+test('private payment speech requests only non-sensitive status without promising enrollment',()=>{
+ for(const variant of ['A','B','C']){
+  const by=Object.fromEntries(build(variant).flow.nodes.map(n=>[n.id,n]));
+  for(const id of ['private_payment','private_payment_retry']){
+   assert.equal(by[id].instruction.type,'static_text');
+   assert.equal(by[id].instruction.text,'Please follow the checkout instructions privately when you are ready. If you have already submitted payment, do not submit it again. Do not say payment details aloud. I cannot verify payment or enrollment. Let me know only whether you submitted it or encountered an error.');
+   assert.ok(by[id].edges.some(e=>e.destination_node_id==='payment_pending'));
+   assert.ok(by[id].finetune_transition_examples.some(e=>e.destination_node_id==='payment_pending'&&e.id.endsWith('__submitted_payment')));
+   assert.ok(by[id].finetune_transition_examples.some(e=>e.destination_node_id===id&&e.id.endsWith('__not_submitted')));
+  }
+ }
+});
+
+
+test('checkout error clarification cannot invent a phone enrollment service or request private fields',()=>{
+ for(const variant of ['A','B','C']){
+  const by=Object.fromEntries(build(variant).flow.nodes.map(n=>[n.id,n]));
+  for(const id of ['checkout_error','checkout_error_retry']){
+   assert.equal(by[id].instruction.type,'static_text');
+   assert.equal(by[id].instruction.text,'What error message does the page show? Please keep personal and payment details private.');
+   assert.equal(by[id].else_edge.destination_node_id,'support');
+   assert.ok(by[id].edges.some(e=>e.destination_node_id==='support'&&/payment is uncertain/.test(e.transition_condition.prompt)));
+  }
+ }
+});

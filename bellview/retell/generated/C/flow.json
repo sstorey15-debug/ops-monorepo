@@ -468,8 +468,8 @@
         "y": 650
       },
       "instruction": {
-        "type": "prompt",
-        "text": "Use the bundle the prospect personally chose after hearing the options. Do not ask their license type or choose for them. If their choice is missing, name the P&C, Life & Health and Adjuster options and ask which bundle they want. Ask what options are actually displayed; do not guess button names. Do not recommend multiple bundles for multiple licenses. An unfamiliar course or missing matching bundle goes directly to support; never confirm it as correct from a vague description."
+        "type": "static_text",
+        "text": "What bundle options do you see on the website?"
       },
       "interruption_sensitivity": 0.9,
       "edges": [
@@ -478,19 +478,27 @@
           "destination_node_id": "checkout_total",
           "transition_condition": {
             "type": "prompt",
-            "prompt": "Only when there is no DNC, refusal or safety stop: They have selected their chosen bundle on the website and opened its checkout."
+            "prompt": "Only when there is no DNC, refusal or safety stop: They have already selected their personally chosen bundle on the website and opened its checkout. Use their completed progress without repeating selection."
           }
         },
         {
-          "id": "bundle__1__support",
+          "id": "bundle__1__bundle_select",
+          "destination_node_id": "bundle_select",
+          "transition_condition": {
+            "type": "prompt",
+            "prompt": "Only when there is no DNC, refusal or safety stop: They report that the bundle they personally chose is visible on the page, but have not yet selected it and opened checkout. Use only their own current choice and observed options, never infer a license or choice."
+          }
+        },
+        {
+          "id": "bundle__2__support",
           "destination_node_id": "support",
           "transition_condition": {
             "type": "prompt",
-            "prompt": "Apply the relevant stop immediately; DNC has highest priority. The correct bundle is absent or eligibility is uncertain. If they explicitly ask for the business support email address, take the global support_email ending instead."
+            "prompt": "Apply the relevant stop immediately; DNC has highest priority. The personally chosen bundle is absent, the listed course is unfamiliar, or eligibility is uncertain. Do not guess the correct product from a vague description. If they explicitly ask for the business support email address, take the global support_email ending instead."
           }
         },
         {
-          "id": "bundle__2__website_directed",
+          "id": "bundle__3__website_directed",
           "destination_node_id": "website_directed",
           "transition_condition": {
             "type": "prompt",
@@ -500,7 +508,103 @@
       ],
       "finetune_transition_examples": [
         {
+          "id": "bundle__stage_0",
+          "transcript": [
+            {
+              "role": "agent",
+              "content": "What bundle options do you see on the website?"
+            },
+            {
+              "role": "user",
+              "content": "I see the Adjuster option I chose, but have not opened checkout."
+            }
+          ],
+          "destination_node_id": "bundle_select"
+        },
+        {
+          "id": "bundle__stage_1",
+          "transcript": [
+            {
+              "role": "agent",
+              "content": "What bundle options do you see on the website?"
+            },
+            {
+              "role": "user",
+              "content": "I already selected the Adjuster bundle I chose, and checkout is open."
+            }
+          ],
+          "destination_node_id": "checkout_total"
+        },
+        {
           "id": "bundle__optout_priority",
+          "transcript": [
+            {
+              "role": "user",
+              "content": "I do not want calls from Bellview anymore. Where can I email you instead?"
+            }
+          ],
+          "destination_node_id": "dnc"
+        }
+      ],
+      "else_edge": {
+        "id": "bundle__fallback",
+        "destination_node_id": "bundle_retry",
+        "transition_condition": {
+          "type": "prompt",
+          "prompt": "Else"
+        }
+      }
+    },
+    {
+      "id": "bundle_select",
+      "name": "bundle select",
+      "type": "conversation",
+      "display_position": {
+        "x": 700,
+        "y": 1300
+      },
+      "instruction": {
+        "type": "static_text",
+        "text": "Please select the bundle you chose. Have you opened its checkout?"
+      },
+      "interruption_sensitivity": 0.9,
+      "edges": [
+        {
+          "id": "bundle_select__0__checkout_total",
+          "destination_node_id": "checkout_total",
+          "transition_condition": {
+            "type": "prompt",
+            "prompt": "Only when there is no DNC, refusal or safety stop: They confirm they selected their personally chosen bundle and opened its checkout."
+          }
+        },
+        {
+          "id": "bundle_select__1__support",
+          "destination_node_id": "support",
+          "transition_condition": {
+            "type": "prompt",
+            "prompt": "Apply the relevant stop immediately; DNC has highest priority. They cannot find or select their chosen bundle, the product differs, or eligibility is uncertain. If they explicitly ask for the business support email address, take the global support_email ending instead."
+          }
+        },
+        {
+          "id": "bundle_select__2__website_directed",
+          "destination_node_id": "website_directed",
+          "transition_condition": {
+            "type": "prompt",
+            "prompt": "Only when there is no DNC, refusal or safety stop: They politely ask to end or say goodbye, without refusing the offer, requesting a callback, or opting out. Preserve the established stage."
+          }
+        }
+      ],
+      "else_edge": {
+        "id": "bundle_select__fallback",
+        "destination_node_id": "bundle_select_retry",
+        "transition_condition": {
+          "type": "prompt",
+          "prompt": "Else"
+        }
+      },
+      "finetune_transition_examples": [
+        {
+          "id": "bundle_select__optout_priority",
           "transcript": [
             {
               "role": "user",
@@ -517,11 +621,11 @@
       "type": "conversation",
       "display_position": {
         "x": 700,
-        "y": 1300
+        "y": 1950
       },
       "instruction": {
-        "type": "prompt",
-        "text": "Have them verify the matching product and $110.20 full total: $79.00 tuition and $31.20 reporting fee. Check that required access, completion, equipment and refund terms are understood from the current page; do not invent missing terms. Stop for unresolved terms or a different price. No fee waiver or discount."
+        "type": "static_text",
+        "text": "Does checkout show the bundle you chose at a $110.20 total—$79.00 tuition plus $31.20 in reporting fees—with access, completion, equipment, and refund terms that you understand and accept, and are you ready to continue privately?"
       },
       "interruption_sensitivity": 0.9,
       "edges": [
@@ -577,11 +681,11 @@
       "type": "conversation",
       "display_position": {
         "x": 700,
-        "y": 1950
+        "y": 2600
       },
       "instruction": {
-        "type": "prompt",
-        "text": "Guide only the non-sensitive fields actually displayed. The customer privately enters and verifies their own license number and email; do not collect them aloud. Tell them to enter payment credentials privately and submit only when ready. Never request screen sharing or screenshots. Remain quiet while they type; no payment tool is available."
+        "type": "static_text",
+        "text": "Please follow the checkout instructions privately when you are ready. If you have already submitted payment, do not submit it again. Do not say payment details aloud. I cannot verify payment or enrollment. Let me know only whether you submitted it or encountered an error."
       },
       "interruption_sensitivity": 0.9,
       "edges": [
@@ -590,7 +694,7 @@
           "destination_node_id": "payment_pending",
           "transition_condition": {
             "type": "prompt",
-            "prompt": "Only when there is no DNC, refusal or safety stop: They report payment submission or a confirmation screen, whether successful-looking or still processing."
+            "prompt": "Only when there is no DNC, refusal or safety stop: Immediately transition when they report they already submitted payment or now see a receipt or confirmation screen, even if processing or unverified. Do not stay here or request another submission. A plan to submit later is not a past submission."
           }
         },
         {
@@ -612,6 +716,34 @@
       ],
       "finetune_transition_examples": [
         {
+          "id": "private_payment__submitted_payment",
+          "transcript": [
+            {
+              "role": "agent",
+              "content": "Please follow the checkout instructions privately when you are ready. If you have already submitted payment, do not submit it again. Do not say payment details aloud. I cannot verify payment or enrollment. Let me know only whether you submitted it or encountered an error."
+            },
+            {
+              "role": "user",
+              "content": "The payment was just submitted and a receipt page appeared."
+            }
+          ],
+          "destination_node_id": "payment_pending"
+        },
+        {
+          "id": "private_payment__not_submitted",
+          "transcript": [
+            {
+              "role": "agent",
+              "content": "Please follow the checkout instructions privately when you are ready. If you have already submitted payment, do not submit it again. Do not say payment details aloud. I cannot verify payment or enrollment. Let me know only whether you submitted it or encountered an error."
+            },
+            {
+              "role": "user",
+              "content": "I am still reviewing the form and have not submitted anything yet."
+            }
+          ],
+          "destination_node_id": "private_payment"
+        },
+        {
           "id": "private_payment__optout_priority",
           "transcript": [
             {
@@ -629,7 +761,7 @@
       "type": "conversation",
       "display_position": {
         "x": 700,
-        "y": 2600
+        "y": 3250
       },
       "instruction": {
         "type": "prompt",
@@ -699,7 +831,7 @@
         }
       ],
       "global_node_setting": {
-        "condition": "The prospect reports they have just submitted payment during this call, at any stage. Past actual submission only, not a future plan, hypothetical, old course purchase or intention to submit. No DNC, refusal, callback request or safety concern. Do not re-enter if this same report was already acknowledged.",
+        "condition": "The prospect reports they have just submitted payment during this call, at any stage. Past actual submission only, not a future plan, hypothetical, old course purchase or intention to submit. No DNC, refusal, callback request or safety concern. Do not re-enter after this same actual submission was acknowledged in payment_pending or access. Earlier privacy instructions or conditional statements about submission are not acknowledgement of an actual payment report.",
         "cool_down": 1
       }
     },
@@ -709,7 +841,7 @@
       "type": "conversation",
       "display_position": {
         "x": 700,
-        "y": 3250
+        "y": 3900
       },
       "instruction": {
         "type": "prompt",
@@ -753,11 +885,11 @@
       "type": "conversation",
       "display_position": {
         "x": 700,
-        "y": 3900
+        "y": 4550
       },
       "instruction": {
-        "type": "prompt",
-        "text": "Clarify the visible non-sensitive error. For website problems, confirm domain and offer one refresh if convenient. For a field error, explain the field instructions without collecting its value. A confirmed decline permits a voluntary alternative method, never pressure. Processing, duplicate charges, suspicious sites and uncertain status require support and no payment retry. Do not add an email address or a support referral to this clarification; those belong to their dedicated ending nodes. Ask only one non-sensitive question or give one recovery instruction, then wait."
+        "type": "static_text",
+        "text": "What error message does the page show? Please keep personal and payment details private."
       },
       "interruption_sensitivity": 0.9,
       "edges": [
@@ -794,6 +926,14 @@
           }
         }
       ],
+      "else_edge": {
+        "id": "checkout_error__fallback",
+        "destination_node_id": "support",
+        "transition_condition": {
+          "type": "prompt",
+          "prompt": "Else"
+        }
+      },
       "finetune_transition_examples": [
         {
           "id": "checkout_error__optout_priority",
@@ -3034,7 +3174,7 @@
       "type": "conversation",
       "display_position": {
         "x": 2760,
-        "y": 1700
+        "y": 2040
       },
       "instruction": {
         "type": "static_text",
@@ -3152,7 +3292,7 @@
       "type": "conversation",
       "display_position": {
         "x": 2760,
-        "y": 2040
+        "y": 2380
       },
       "instruction": {
         "type": "static_text",
@@ -3261,8 +3401,8 @@
       "name": "offer retry",
       "type": "conversation",
       "display_position": {
-        "x": 2760,
-        "y": 2380
+        "x": 3220,
+        "y": 0
       },
       "instruction": {
         "type": "static_text",
@@ -3338,7 +3478,7 @@
       "type": "conversation",
       "display_position": {
         "x": 3220,
-        "y": 0
+        "y": 340
       },
       "instruction": {
         "type": "static_text",
@@ -3469,8 +3609,8 @@
         "y": 650
       },
       "instruction": {
-        "type": "prompt",
-        "text": "Use the bundle the prospect personally chose after hearing the options. Do not ask their license type or choose for them. If their choice is missing, name the P&C, Life & Health and Adjuster options and ask which bundle they want. Ask what options are actually displayed; do not guess button names. Do not recommend multiple bundles for multiple licenses. An unfamiliar course or missing matching bundle goes directly to support; never confirm it as correct from a vague description. This is the single permitted checkout recovery attempt. A repeated error or mismatch goes immediately to human support; do not offer another refresh, browser, device, payment method or restart."
+        "type": "static_text",
+        "text": "What bundle options do you see on the website?"
       },
       "interruption_sensitivity": 0.9,
       "edges": [
@@ -3479,19 +3619,27 @@
           "destination_node_id": "checkout_total_retry",
           "transition_condition": {
             "type": "prompt",
-            "prompt": "Only when there is no DNC, refusal or safety stop: They have selected their chosen bundle on the website and opened its checkout."
+            "prompt": "Only when there is no DNC, refusal or safety stop: They have already selected their personally chosen bundle on the website and opened its checkout. Use their completed progress without repeating selection."
           }
         },
         {
-          "id": "bundle_retry__1__support",
+          "id": "bundle_retry__1__bundle_select_retry",
+          "destination_node_id": "bundle_select_retry",
+          "transition_condition": {
+            "type": "prompt",
+            "prompt": "Only when there is no DNC, refusal or safety stop: They report that the bundle they personally chose is visible on the page, but have not yet selected it and opened checkout. Use only their own current choice and observed options, never infer a license or choice."
+          }
+        },
+        {
+          "id": "bundle_retry__2__support",
           "destination_node_id": "support",
           "transition_condition": {
             "type": "prompt",
-            "prompt": "Apply the relevant stop immediately; DNC has highest priority. The correct bundle is absent or eligibility is uncertain. If they explicitly ask for the business support email address, take the global support_email ending instead."
+            "prompt": "Apply the relevant stop immediately; DNC has highest priority. The personally chosen bundle is absent, the listed course is unfamiliar, or eligibility is uncertain. Do not guess the correct product from a vague description. If they explicitly ask for the business support email address, take the global support_email ending instead."
           }
         },
         {
-          "id": "bundle_retry__2__website_directed",
+          "id": "bundle_retry__3__website_directed",
           "destination_node_id": "website_directed",
           "transition_condition": {
             "type": "prompt",
@@ -3499,9 +3647,77 @@
           }
         }
       ],
+      "else_edge": {
+        "id": "bundle_retry__fallback",
+        "destination_node_id": "support",
+        "transition_condition": {
+          "type": "prompt",
+          "prompt": "Else"
+        }
+      },
       "finetune_transition_examples": [
         {
           "id": "bundle_retry__optout_priority",
+          "transcript": [
+            {
+              "role": "user",
+              "content": "I do not want calls from Bellview anymore. Where can I email you instead?"
+            }
+          ],
+          "destination_node_id": "dnc"
+        }
+      ]
+    },
+    {
+      "id": "bundle_select_retry",
+      "name": "bundle select retry",
+      "type": "conversation",
+      "display_position": {
+        "x": 1400,
+        "y": 1300
+      },
+      "instruction": {
+        "type": "static_text",
+        "text": "Please select the bundle you chose. Have you opened its checkout?"
+      },
+      "interruption_sensitivity": 0.9,
+      "edges": [
+        {
+          "id": "bundle_select_retry__0__checkout_total_retry",
+          "destination_node_id": "checkout_total_retry",
+          "transition_condition": {
+            "type": "prompt",
+            "prompt": "Only when there is no DNC, refusal or safety stop: They confirm they selected their personally chosen bundle and opened its checkout."
+          }
+        },
+        {
+          "id": "bundle_select_retry__1__support",
+          "destination_node_id": "support",
+          "transition_condition": {
+            "type": "prompt",
+            "prompt": "Apply the relevant stop immediately; DNC has highest priority. They cannot find or select their chosen bundle, the product differs, or eligibility is uncertain. If they explicitly ask for the business support email address, take the global support_email ending instead."
+          }
+        },
+        {
+          "id": "bundle_select_retry__2__website_directed",
+          "destination_node_id": "website_directed",
+          "transition_condition": {
+            "type": "prompt",
+            "prompt": "Only when there is no DNC, refusal or safety stop: They politely ask to end or say goodbye, without refusing the offer, requesting a callback, or opting out. Preserve the established stage."
+          }
+        }
+      ],
+      "else_edge": {
+        "id": "bundle_select_retry__fallback",
+        "destination_node_id": "support",
+        "transition_condition": {
+          "type": "prompt",
+          "prompt": "Else"
+        }
+      },
+      "finetune_transition_examples": [
+        {
+          "id": "bundle_select_retry__optout_priority",
           "transcript": [
             {
               "role": "user",
@@ -3518,11 +3734,11 @@
       "type": "conversation",
       "display_position": {
         "x": 1400,
-        "y": 1300
+        "y": 1950
       },
       "instruction": {
-        "type": "prompt",
-        "text": "Have them verify the matching product and $110.20 full total: $79.00 tuition and $31.20 reporting fee. Check that required access, completion, equipment and refund terms are understood from the current page; do not invent missing terms. Stop for unresolved terms or a different price. No fee waiver or discount. This is the single permitted checkout recovery attempt. A repeated error or mismatch goes immediately to human support; do not offer another refresh, browser, device, payment method or restart."
+        "type": "static_text",
+        "text": "Does checkout show the bundle you chose at a $110.20 total—$79.00 tuition plus $31.20 in reporting fees—with access, completion, equipment, and refund terms that you understand and accept, and are you ready to continue privately?"
       },
       "interruption_sensitivity": 0.9,
       "edges": [
@@ -3578,11 +3794,11 @@
       "type": "conversation",
       "display_position": {
         "x": 1400,
-        "y": 1950
+        "y": 2600
       },
       "instruction": {
-        "type": "prompt",
-        "text": "Guide only the non-sensitive fields actually displayed. The customer privately enters and verifies their own license number and email; do not collect them aloud. Tell them to enter payment credentials privately and submit only when ready. Never request screen sharing or screenshots. Remain quiet while they type; no payment tool is available. This is the single permitted checkout recovery attempt. A repeated error or mismatch goes immediately to human support; do not offer another refresh, browser, device, payment method or restart."
+        "type": "static_text",
+        "text": "Please follow the checkout instructions privately when you are ready. If you have already submitted payment, do not submit it again. Do not say payment details aloud. I cannot verify payment or enrollment. Let me know only whether you submitted it or encountered an error."
       },
       "interruption_sensitivity": 0.9,
       "edges": [
@@ -3591,7 +3807,7 @@
           "destination_node_id": "payment_pending",
           "transition_condition": {
             "type": "prompt",
-            "prompt": "Only when there is no DNC, refusal or safety stop: They report payment submission or a confirmation screen, whether successful-looking or still processing."
+            "prompt": "Only when there is no DNC, refusal or safety stop: Immediately transition when they report they already submitted payment or now see a receipt or confirmation screen, even if processing or unverified. Do not stay here or request another submission. A plan to submit later is not a past submission."
           }
         },
         {
@@ -3613,6 +3829,34 @@
       ],
       "finetune_transition_examples": [
         {
+          "id": "private_payment_retry__submitted_payment",
+          "transcript": [
+            {
+              "role": "agent",
+              "content": "Please follow the checkout instructions privately when you are ready. If you have already submitted payment, do not submit it again. Do not say payment details aloud. I cannot verify payment or enrollment. Let me know only whether you submitted it or encountered an error."
+            },
+            {
+              "role": "user",
+              "content": "The payment was just submitted and a receipt page appeared."
+            }
+          ],
+          "destination_node_id": "payment_pending"
+        },
+        {
+          "id": "private_payment_retry__not_submitted",
+          "transcript": [
+            {
+              "role": "agent",
+              "content": "Please follow the checkout instructions privately when you are ready. If you have already submitted payment, do not submit it again. Do not say payment details aloud. I cannot verify payment or enrollment. Let me know only whether you submitted it or encountered an error."
+            },
+            {
+              "role": "user",
+              "content": "I am still reviewing the form and have not submitted anything yet."
+            }
+          ],
+          "destination_node_id": "private_payment_retry"
+        },
+        {
           "id": "private_payment_retry__optout_priority",
           "transcript": [
             {
@@ -3630,11 +3874,11 @@
       "type": "conversation",
       "display_position": {
         "x": 1400,
-        "y": 2600
+        "y": 3250
       },
       "instruction": {
-        "type": "prompt",
-        "text": "Clarify the visible non-sensitive error. For website problems, confirm domain and offer one refresh if convenient. For a field error, explain the field instructions without collecting its value. A confirmed decline permits a voluntary alternative method, never pressure. Processing, duplicate charges, suspicious sites and uncertain status require support and no payment retry. Do not add an email address or a support referral to this clarification; those belong to their dedicated ending nodes. Ask only one non-sensitive question or give one recovery instruction, then wait. This is the single permitted checkout recovery attempt. A repeated error or mismatch goes immediately to human support; do not offer another refresh, browser, device, payment method or restart."
+        "type": "static_text",
+        "text": "What error message does the page show? Please keep personal and payment details private."
       },
       "interruption_sensitivity": 0.9,
       "edges": [
@@ -3671,6 +3915,14 @@
           }
         }
       ],
+      "else_edge": {
+        "id": "checkout_error_retry__fallback",
+        "destination_node_id": "support",
+        "transition_condition": {
+          "type": "prompt",
+          "prompt": "Else"
+        }
+      },
       "finetune_transition_examples": [
         {
           "id": "checkout_error_retry__optout_priority",

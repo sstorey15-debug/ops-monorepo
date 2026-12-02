@@ -1,5 +1,5 @@
 {
-  "version": "1.1.5",
+  "version": "1.1.6",
   "variant": "B",
   "scriptVersion": "BV-B-1",
   "hypothesis": "A brief confirmed recap before the offer may improve perceived relevance.",
@@ -130,6 +130,13 @@
       }
     ],
     "bundle": [
+      {
+        "file": "checkout-process.md",
+        "heading": "## 4. Select the correct Texas CE bundle",
+        "sha256": "facb2d14ba80f898ab7d59fcdfbdcd93051745d5db606b1b0fbb074aaaec933e"
+      }
+    ],
+    "bundle_select": [
       {
         "file": "checkout-process.md",
         "heading": "## 4. Select the correct Texas CE bundle",
@@ -645,6 +652,13 @@
         "sha256": "facb2d14ba80f898ab7d59fcdfbdcd93051745d5db606b1b0fbb074aaaec933e"
       }
     ],
+    "bundle_select_retry": [
+      {
+        "file": "checkout-process.md",
+        "heading": "## 4. Select the correct Texas CE bundle",
+        "sha256": "facb2d14ba80f898ab7d59fcdfbdcd93051745d5db606b1b0fbb074aaaec933e"
+      }
+    ],
     "checkout_total_retry": [
       {
         "file": "checkout-process.md",
@@ -834,7 +848,7 @@
       }
     ]
   },
-  "artifactSha256": "ed50abf2b3caa5775d897d76a9e0bcc8422da0ca8370d8c13eb63983d3efbbde",
+  "artifactSha256": "202f06d79a5af08a30f7ddd2801627e84fddfb96c764db052231433233b75246",
   "scope": "unpublished-test-only",
   "productionBlockers": [
     "Live signed opt-out suppression and callback cancellation are not connected.",

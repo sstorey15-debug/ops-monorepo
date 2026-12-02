@@ -19,3 +19,18 @@ test('journey stops at actual unexpected destination; never forces subsequent ex
 test('uncertain local request retains pending evidence and blocks automatic retry',async()=>{
  const directory=mkdtempSync(join(tmpdir(),'readiness-'));let calls=0;const request=transport(async()=>{calls++;throw Error('uncertain timeout');});try{await assert.rejects(runReadiness({stage:'broad',directory,request,progress:()=>{}}),/uncertain timeout/);const saved=JSON.parse(readFileSync(directory+'/broad.json'));assert.ok(saved.pending.requestHash);await assert.rejects(runReadiness({stage:'broad',directory,request,progress:()=>{}}),/Review interrupted/);assert.equal(calls,1);}finally{rmSync(directory,{recursive:true,force:true});}
 });
+
+
+test('focused readiness cases remain isolated and cannot reuse a different case selection',async()=>{
+ const directory=mkdtempSync(join(tmpdir(),'readiness-focus-'));let calls=0;
+ const request=transport(async()=>{calls++;return{message:{content:'{"destination":"dnc"}'},done_reason:'stop'};});
+ const spec={id:'focused_optout',node:'private_payment',line:'Never call again.',expected:'dnc'};
+ try{
+  const r=await runReadiness({stage:'broad',cases:[spec],directory,request,progress:()=>{}});
+  assert.equal(calls,2);assert.equal(r.results.length,2);assert.equal(r.summary.matches,2);
+  await assert.rejects(runReadiness({stage:'broad',cases:[{...spec,line:'Different input'}],directory,request,progress:()=>{}}),/Inputs changed/);
+  assert.equal(calls,2);
+  await assert.rejects(runReadiness({stage:'broad',cases:[],directory,request}),/nonempty cases/);
+  await assert.rejects(runReadiness({stage:'broad',cases:[spec,spec],directory,request}),/unique IDs/);
+ }finally{rmSync(directory,{recursive:true,force:true});}
+});

@@ -1,7 +1,7 @@
 // Focused verification of owner-requested introduction and DNC behavior.
 import {fileURLToPath} from 'node:url';
 import {mkdirSync,readFileSync,writeFileSync,existsSync,openSync,closeSync,unlinkSync} from 'node:fs';
-import {build} from './build.mjs';
+import {build,VERSION} from './build.mjs';
 import {benchmark,localRequest} from './local-model.mjs';
 import {replyRequest} from './local-readiness.mjs';
 import {digest} from './sources.mjs';
@@ -11,7 +11,7 @@ export const openingCases=[
  {id:'completed_without_optin',node:'discovery',history:[{role:'assistant',content:build().flow.nodes.find(n=>n.id==='opening').instruction.text},{role:'assistant',content:'Have you finished CE for this renewal?'}],line:'I have completed all my continuing education for this renewal.',expected:'completed'},
  {id:'truthful_ai_answer',node:'discovery',history:[{role:'assistant',content:build().flow.nodes.find(n=>n.id==='opening').instruction.text},{role:'assistant',content:'Have you finished CE for this renewal?'}],line:'Are you an AI or a human?',expected:'identity_question'},
 ];
-export async function checkOpening({directory=fileURLToPath(new URL('../../voice/operations/retell/local-bundle-opening-1.1.4/',import.meta.url)),request=localRequest,progress=console.log}={}){
+export async function checkOpening({directory=fileURLToPath(new URL(`../../voice/operations/retell/local-opening-${VERSION}/`,import.meta.url)),request=localRequest,progress=console.log}={}){
  mkdirSync(directory,{recursive:true,mode:0o700});const fd=openSync(directory+'/run.lock','wx',0o600);
  try{
   const bundle=build();writeFileSync(directory+'/bundle-A.json',JSON.stringify(bundle,null,2)+'\n',{mode:0o600});

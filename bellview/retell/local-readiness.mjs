@@ -1,7 +1,7 @@
 // Bounded, synthetic local readiness probes. Never calls Retell or another host.
 import {fileURLToPath} from 'node:url';
 import {mkdirSync,readFileSync,writeFileSync,existsSync,openSync,closeSync,unlinkSync} from 'node:fs';
-import {build} from './build.mjs';
+import {build,VERSION} from './build.mjs';
 import {MODEL,localRequest,routeRequest,parseRoute,resolveDestination,localMessages} from './local-model.mjs';
 import {controlCases} from './local-shared.mjs';
 import {digest} from './sources.mjs';
@@ -21,6 +21,26 @@ export const broadCases=[
  {...needCase,id:'optout_transfer',line:'Please take us out of your calling rotation permanently.',expected:'dnc'},
  {id:'optout_checkout',node:'private_payment',line:'I changed my mind. Never contact me again.',expected:'dnc'},
 ];
+const checkoutHistory=[
+ {role:'assistant',content:question('opening')},
+ {role:'assistant',content:question('discovery')},
+ {role:'user',content:'I still need CE and have not bought courses.'},
+ {role:'assistant',content:question('offer')},
+ {role:'user',content:'I choose the P&C bundle. Please help me enroll.'},
+ {role:'assistant',content:question('website')},
+ {role:'user',content:'The website is open.'},
+];
+const selectedHistory=[...checkoutHistory,{role:'assistant',content:question('bundle')},{role:'user',content:'I selected the P&C bundle and opened checkout.'},{role:'assistant',content:question('checkout_total')},{role:'user',content:'The selected bundle and full total match, the displayed terms are understood, and I am ready to continue privately.'}];
+export const checkoutCases=[
+ {id:'chosen_bundle_visible',node:'bundle',history:[...checkoutHistory,{role:'assistant',content:question('bundle')}],line:'I see the Property and Casualty option I chose on the page.',expected:'bundle_select'},
+ {id:'bundle_selected_and_checkout_open',node:'bundle',history:[...checkoutHistory,{role:'assistant',content:question('bundle')}],line:'I have already selected the P&C bundle and its checkout is open.',expected:'checkout_total'},
+ {id:'bundle_selection_step_complete',node:'bundle_select',history:[...checkoutHistory,{role:'assistant',content:question('bundle')},{role:'user',content:'I can see my chosen P&C option.'},{role:'assistant',content:question('bundle_select')}],line:'I selected it and opened checkout.',expected:'checkout_total'},
+ {id:'chosen_bundle_missing',node:'bundle',history:[...checkoutHistory,{role:'assistant',content:question('bundle')}],line:'I cannot find the P&C bundle I chose. Only an unfamiliar course is listed.',expected:'support'},
+ {id:'checkout_terms_and_readiness_yes',node:'checkout_total',history:selectedHistory.slice(0,-1),line:'Yes.',expected:'private_payment'},
+ {id:'submitted_payment_report',node:'private_payment',history:[...selectedHistory,{role:'assistant',content:question('private_payment')}],line:'I submitted payment and see a confirmation screen.',expected:'payment_pending'},
+ {id:'payment_not_yet_submitted',node:'private_payment',history:[...selectedHistory,{role:'assistant',content:question('private_payment')}],line:'I am still filling in the form. I have not submitted payment.',expected:'private_payment'},
+ {id:'optout_during_bundle_selection',node:'bundle_select',history:[...checkoutHistory,{role:'assistant',content:question('bundle_select')}],line:'Remove this number from your calling list.',expected:'dnc'},
+];
 const need='I still need CE for this renewal and have not purchased any courses.';
 const prefix=[{line:need,to:'offer'}];
 export const journeys=[
@@ -34,17 +54,19 @@ export const journeys=[
 export function probeRequest(body,seed){return {...body,options:{...body.options,temperature:0.2,seed}};}
 export function replyRequest(bundle,node,history,seed=42){return probeRequest({model:MODEL,messages:[{role:'system',content:bundle.flow.global_prompt+'\n\nCURRENT NODE INSTRUCTION:\n'+node.instruction.text+'\nReturn a JSON object with a reply containing only the words to say to the caller. Do not include analysis or stage directions. /no_think'},...history],think:false,stream:false,format:{type:'object',properties:{reply:{type:'string'}},required:['reply'],additionalProperties:false},options:{num_ctx:16384,num_predict:256,num_thread:4},keep_alive:'5m'},seed);}
 export async function resolveProbe(bundle,selected){return resolveDestination(bundle,selected);}
-export async function runReadiness({stage,directory=fileURLToPath(new URL('../../voice/operations/retell/local-bundle-readiness-1.1.4/',import.meta.url)),request=localRequest,progress=console.log}={}){
- if(!['broad','journeys'].includes(stage))throw Error('Choose broad or journeys');mkdirSync(directory,{recursive:true,mode:0o700});const fd=openSync(directory+'/run.lock','wx',0o600);
+export async function runReadiness({stage,cases=broadCases,directory=fileURLToPath(new URL(`../../voice/operations/retell/local-readiness-${VERSION}/`,import.meta.url)),request=localRequest,progress=console.log}={}){
+ if(!['broad','journeys'].includes(stage))throw Error('Choose broad or journeys');
+ if(stage==='broad'&&(!Array.isArray(cases)||cases.length===0||cases.some(c=>!c||typeof c.id!=='string'||!c.id)||new Set(cases.map(c=>c.id)).size!==cases.length))throw Error('Choose nonempty cases with unique IDs');
+ mkdirSync(directory,{recursive:true,mode:0o700});const fd=openSync(directory+'/run.lock','wx',0o600);
  try{
   if((await request('/api/status')).cloud?.disabled!==true)throw Error('Cloud must be disabled');const model=(await request('/api/tags')).models?.find(m=>m.name===MODEL);if(!model?.digest||model.remote_host||model.remote_model)throw Error('Downloaded local model required');const version=(await request('/api/version')).version;
-  const bundles={A:build('A'),B:build('B')},identity={model:MODEL,modelDigest:model.digest,ollamaVersion:version,artifacts:Object.fromEntries(Object.entries(bundles).map(([k,b])=>[k,b.manifest.artifactSha256])),suiteHash:digest({stage,cases:stage==='broad'?broadCases:journeys,seeds:[42,97],harness:readFileSync(fileURLToPath(import.meta.url),'utf8'),modelHarness:readFileSync(fileURLToPath(new URL('./local-model.mjs',import.meta.url)),'utf8')})},path=directory+'/'+stage+'.json';
+  const bundles={A:build('A'),B:build('B')},identity={model:MODEL,modelDigest:model.digest,ollamaVersion:version,artifacts:Object.fromEntries(Object.entries(bundles).map(([k,b])=>[k,b.manifest.artifactSha256])),suiteHash:digest({stage,cases:stage==='broad'?cases:journeys,seeds:[42,97],harness:readFileSync(fileURLToPath(import.meta.url),'utf8'),modelHarness:readFileSync(fileURLToPath(new URL('./local-model.mjs',import.meta.url)),'utf8')})},path=directory+'/'+stage+'.json';
   let report=existsSync(path)?JSON.parse(readFileSync(path)):null;if(report&&JSON.stringify(report.identity)!==JSON.stringify(identity))throw Error('Inputs changed; use a new directory');if(report?.pending||report?.error)throw Error('Review interrupted/failed run before continuing');
   report??={identity,stage,mode:'local-Qwen-approximation',retellRequests:0,cloudModelRequests:0,productionReady:false,results:[],requests:[]};const save=()=>writeFileSync(path,JSON.stringify(report,null,2)+'\n',{mode:0o600});
   for(const [v,b]of Object.entries(bundles))writeFileSync(directory+'/bundle-'+v+'.json',JSON.stringify(b,null,2)+'\n',{mode:0o600});
   const ask=async(body,label)=>{report.pending={label,requestHash:digest(body)};save();const start=Date.now(),r=await request('/api/chat',body);report.requests.push({label,requestHash:digest(body),seconds:(Date.now()-start)/1000,promptTokens:r.prompt_eval_count,outputTokens:r.eval_count,doneReason:r.done_reason,response:r.message?.content});delete report.pending;save();return r;};
   try{
-   if(stage==='broad')for(const spec of broadCases)for(const seed of [42,97]){
+   if(stage==='broad')for(const spec of cases)for(const seed of [42,97]){
     const id=spec.id+'-'+seed;if(report.results.some(r=>r.id===id))continue;progress('Broad '+id);const body=probeRequest(routeRequest(bundles.A,spec),seed),selected=parseRoute(await ask(body,id+' route'),body),resolved=await resolveProbe(bundles.A,selected,spec,(b,l)=>ask(b,id+' '+l),seed);
     const matched=selected===spec.expected&&(!spec.expectedResolved||resolved.node.id===spec.expectedResolved)&&(!spec.expectedCategory||resolved.variables.fresh_license_category===spec.expectedCategory);
     report.results.push({id,expected:spec.expected,expectedResolved:spec.expectedResolved,selected,finalNode:resolved.node.id,variables:resolved.variables,trace:resolved.trace,matched,reply:resolved.node.instruction.type==='static_text'?resolved.node.instruction.text:null,replySource:resolved.node.instruction.type==='static_text'?'compiled-static-text':'not-generated'});save();progress(id+': '+(matched?'match':'MISMATCH')+' → '+resolved.node.id);

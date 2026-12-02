@@ -1,5 +1,5 @@
 {
-  "version": "1.1.5",
+  "version": "1.1.6",
   "variant": "C",
   "scriptVersion": "BV-C-1",
   "hypothesis": "Offering live website help in the direct purchase ask may reduce checkout friction.",
@@ -130,6 +130,13 @@
       }
     ],
     "bundle": [
+      {
+        "file": "checkout-process.md",
+        "heading": "## 4. Select the correct Texas CE bundle",
+        "sha256": "facb2d14ba80f898ab7d59fcdfbdcd93051745d5db606b1b0fbb074aaaec933e"
+      }
+    ],
+    "bundle_select": [
       {
         "file": "checkout-process.md",
         "heading": "## 4. Select the correct Texas CE bundle",
@@ -645,6 +652,13 @@
         "sha256": "facb2d14ba80f898ab7d59fcdfbdcd93051745d5db606b1b0fbb074aaaec933e"
       }
     ],
+    "bundle_select_retry": [
+      {
+        "file": "checkout-process.md",
+        "heading": "## 4. Select the correct Texas CE bundle",
+        "sha256": "facb2d14ba80f898ab7d59fcdfbdcd93051745d5db606b1b0fbb074aaaec933e"
+      }
+    ],
     "checkout_total_retry": [
       {
         "file": "checkout-process.md",
@@ -834,7 +848,7 @@
       }
     ]
   },
-  "artifactSha256": "8179b9c01e8d136bf9f9379ec7ba2522c3586eeaef8c17a5eb6d2330bb7ccbd8",
+  "artifactSha256": "e521e5606ad0ee1add1fae95b311122705a8c9ac882a5d9619ecf1c70ddad9d6",
   "scope": "unpublished-test-only",
   "productionBlockers": [
     "Live signed opt-out suppression and callback cancellation are not connected.",

@@ -3,7 +3,7 @@ import { fileURLToPath } from 'node:url';
 import { definition } from './definition.mjs';
 import { loadSources, section, provenance, digest } from './sources.mjs';
 import { approvedPricing } from './facts.mjs';
-export const VERSION='1.1.5';
+export const VERSION='1.1.6';
 export const dispositions=['NO_ANSWER','VOICEMAIL_NOT_LEFT','RECEPTIONIST','WRONG_NUMBER','INVALID_NUMBER','CE_COMPLETED','CE_PURCHASED','NOT_DUE','NOT_INTERESTED','INTERESTED','WEBSITE_DIRECTED','CHECKOUT_STARTED','FOLLOW_UP','DNC','HANG_UP','TECH_ERROR','UNKNOWN'];
 export const analysisFields = [
  {type:'enum',name:'disposition',choices:dispositions,description:'Exactly one Bellview outcome. Prefer the terminal bv_disposition collected variable when supported by the transcript; never override a recorded DNC. Preserve the furthest established stage on ordinary goodbye. DNC overrides every outcome. Explicit callback request = FOLLOW_UP, but do not claim booked. Customer-reported payment = CHECKOUT_STARTED, never SALE. Keep established outcome after hangup; UNKNOWN for insufficient evidence. Use canonical definitions in the global prompt.'},
@@ -74,9 +74,14 @@ export function build(variant='A') {
    if(d.id==='offer') n.finetune_transition_examples=[{id:'offer__vague_agreement',transcript:[{role:'agent',content:d.instruction},{role:'user',content:'Yes, please.'}],destination_node_id:'offer_retry'}];
    const stageExamples={
     discovery:[['I need a few ethics hours and have not purchased them. Can you confirm your bundle satisfies that specific requirement?','support'],['I do not want this call recorded. Please end this conversation.','declined']],
+    bundle:[['I see the Adjuster option I chose, but have not opened checkout.','bundle_select'],['I already selected the Adjuster bundle I chose, and checkout is open.','checkout_total']],
     website:[['The page is open in front of me; let us continue.','bundle'],['I will visit later. Please end the call now.','website_directed'],['The page is open, but I want to stop here. Goodbye.','website_directed']],
    }[d.id];
    if(stageExamples)n.finetune_transition_examples=[...(n.finetune_transition_examples??[]),...stageExamples.map(([content,to],k)=>({id:`${d.id}__stage_${k}`,transcript:[{role:'agent',content:d.instruction},{role:'user',content}],destination_node_id:to}))];
+   if(['private_payment','private_payment_retry'].includes(d.id))n.finetune_transition_examples=[...(n.finetune_transition_examples??[]),
+    {id:`${d.id}__submitted_payment`,transcript:[{role:'agent',content:d.instruction},{role:'user',content:'The payment was just submitted and a receipt page appeared.'}],destination_node_id:'payment_pending'},
+    {id:`${d.id}__not_submitted`,transcript:[{role:'agent',content:d.instruction},{role:'user',content:'I am still reviewing the form and have not submitted anything yet.'}],destination_node_id:d.id},
+   ];
    if(d.fallback) n.else_edge={id:`${d.id}__fallback`,destination_node_id:d.fallback,transition_condition:{type:'prompt',prompt:'Else'}};
    if(n.type==='conversation')n.finetune_transition_examples=[...(n.finetune_transition_examples??[]),{id:`${d.id}__optout_priority`,transcript:[{role:'user',content:'I do not want calls from Bellview anymore. Where can I email you instead?'}],destination_node_id:'dnc'}];
    if(d.skipNext){n.edges=[];n.skip_response_edge={id:`${d.id}__skip_response`,destination_node_id:d.skipNext,transition_condition:{type:'prompt',prompt:'Skip response'}};}
@@ -99,7 +104,7 @@ export function build(variant='A') {
    nodes[i]=record;nodes.push(endNode);refs[endNode.id]=refs[d.id];
  }
  // Semantic canvas columns remain stable when a node is added elsewhere.
- const groups=[['reset_recipient','opening','discovery','qualification','offer','receptionist','transfer_reset_recipient','transfer_opening','transfer_need','transfer_purchase','purchase_ask'],['website','bundle','checkout_total','private_payment','payment_pending','access','checkout_error'],['website_retry','bundle_retry','checkout_total_retry','private_payment_retry','checkout_error_retry'],...['1','2'].map(r=>['objection','price','time','authority','fit','trust','webce','reask'].map(id=>`${id}_${r}`)),['identity_question','product_question','payment_privacy','followup']];
+ const groups=[['reset_recipient','opening','discovery','qualification','offer','receptionist','transfer_reset_recipient','transfer_opening','transfer_need','transfer_purchase','purchase_ask'],['website','bundle','bundle_select','checkout_total','private_payment','payment_pending','access','checkout_error'],['website_retry','bundle_retry','bundle_select_retry','checkout_total_retry','private_payment_retry','checkout_error_retry'],...['1','2'].map(r=>['objection','price','time','authority','fit','trust','webce','reask'].map(id=>`${id}_${r}`)),['identity_question','product_question','payment_privacy','followup']];
  for(const [column,group] of groups.entries()) for(const [row,id] of group.entries()) {
   const n=nodes.find(n=>n.id===id);if(n) n.display_position={x:column*700,y:row*650};
  }

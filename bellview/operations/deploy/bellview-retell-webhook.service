@@ -1,0 +1,28 @@
+[Unit]
+Description=Bellview Retell signed webhook receiver
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=bellview
+Group=bellview
+WorkingDirectory=/opt/bellview/current
+Environment=NODE_ENV=production
+Environment=BELLVIEW_WEBHOOK_CONFIG=/etc/bellview/retell-webhook.json
+EnvironmentFile=/etc/bellview/retell-webhook.env
+ExecStart=@NODE@ /opt/bellview/current/bellview/operations/retell-webhook.mjs serve
+Restart=on-failure
+RestartSec=3
+TimeoutStopSec=15
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/bellview/operations
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+LimitNOFILE=4096
+
+[Install]
+WantedBy=multi-user.target

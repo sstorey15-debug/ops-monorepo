@@ -2,7 +2,8 @@
 // model or natural-language condition evaluator is used here. The fixtures
 // supply choices; a passing trace does not prove Retell will make those choices.
 import {build} from './build.mjs';
-export function replay({start='reset_consent',choices=[],variables={}},bundle=build()) {
+import {equationMatches} from './local-model.mjs';
+export function replay({start='reset_consent',choices=[],variables={},extractions={}},bundle=build()) {
  const by=new Map(bundle.flow.nodes.map(n=>[n.id,n]));
  let id=start,index=0;const state={...bundle.flow.default_dynamic_variables,...variables},trace=[];
  for(let count=0;count<100;count++) {
@@ -12,9 +13,10 @@ export function replay({start='reset_consent',choices=[],variables={}},bundle=bu
    return {trace,variables:state,end:id,closing:n.instruction};
   }
   if(n.type==='extract_dynamic_variables') {
-   for(const v of n.variables) {if(v.choices?.length!==1) throw new Error('Ambiguous control value');state[v.name]=v.choices[0];}
+   for(const v of n.variables) {const value=v.choices?.length===1?v.choices[0]:extractions[n.id]?.[v.name];if(!v.choices?.includes(value))throw new Error('Ambiguous control value');state[v.name]=value;}
    id=n.else_edge.destination_node_id;continue;
   }
+  if(n.type==='branch'){id=n.edges.find(e=>equationMatches(e.transition_condition,state))?.destination_node_id??n.else_edge.destination_node_id;continue;}
   const choice=choices[index++];if(!choice) throw new Error(`No explicit choice for ${id}`);
   if(choice.global) {
    const target=by.get(choice.global),setting=target?.global_node_setting;
@@ -29,6 +31,9 @@ export function replay({start='reset_consent',choices=[],variables={}},bundle=bu
     }
    }
    id=choice.global;
+  } else if(choice.fallback) {
+   if(!n.else_edge) throw new Error('Missing native fallback');
+   id=n.else_edge.destination_node_id;
   } else {
    const matches=n.edges.filter(e=>e.destination_node_id===choice.to&&(!choice.edgeId||e.id===choice.edgeId));
    if(matches.length!==1) throw new Error(`Missing or ambiguous edge ${id} -> ${choice.to}`);
@@ -41,7 +46,7 @@ const to=(...ids)=>ids.map(to=>({to}));
 export const regressionRoutes=[
  {name:'consent and completed CE',choices:to('grant_consent','completed'),outcome:'CE_COMPLETED'},
  {name:'decline processing',choices:to('declined'),outcome:'NOT_INTERESTED'},
- {name:'staff transfer repeats disclosure',choices:to('receptionist','transfer_reset_consent','grant_consent','completed'),outcome:'CE_COMPLETED',visits:['transfer_opening']},
+ {name:'staff transfer repeats disclosure',choices:[...to('receptionist','transfer_reset_consent','grant_transfer_consent'),{global:'completed'}],outcome:'CE_COMPLETED',visits:['transfer_opening']},
  {name:'second staff recipient ends',choices:to('receptionist','transfer_reset_consent','staff_end'),outcome:'RECEPTIONIST'},
  {name:'identity interrupt retains supplied consent',choices:[{global:'identity_before_consent'},...to('grant_consent','completed')],outcome:'CE_COMPLETED',visits:['identity_before_consent']},
  {name:'identity question does not turn staff into prospect',choices:[{global:'identity_before_consent'},...to('receptionist','staff_end')],outcome:'RECEPTIONIST'},

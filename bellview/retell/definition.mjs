@@ -125,7 +125,8 @@ export function definition(variant) {
     end('dnc','DNC','Understood. I will end the call now. Goodbye.','Highest priority: recipient requests no more calls, removal, stop calling, revokes contact permission or says do not contact. Applies even during opening or checkout. Do not trigger for a quoted hypothetical or asking how opt-out works.'),
     end('declined','NOT_INTERESTED','Understood. Thank you for your time. Goodbye.','Recipient explicitly refuses the offer, says not interested, says Stop as a command to end this conversation, or refuses processing, with no DNC request. An ordinary goodbye after website guidance, checkout or callback request is not NOT_INTERESTED; use the established stage closing route. Never attempt another close.'),
     end('wrong_number','WRONG_NUMBER','Sorry to bother you. This is Bellview Continuing Education. Goodbye.','Recipient confirms a wrong number or unrelated person; no DNC request.'),
-    end('support','UNKNOWN','This is the final spoken turn. Choose exactly ONE closing based on the caller request. If they explicitly requested the business support email, say exactly: "Please contact Bellview human support at stephen@bellviewce.com for help before proceeding. Goodbye." Otherwise say exactly: "I cannot resolve this here. Please contact Bellview human support through BellviewCE.com for help before proceeding. Goodbye." Do not substitute the website for an explicitly requested email. Do not volunteer email when not requested. Add no questions, purchase asks or requests for information. Do not offer to verify, investigate, transfer, book a callback or fix the issue. Do not promise immediate help, availability, a response time, payment verification or a refund. End the call after the closing.','Recipient asks for a human, appears underage, requests another language, or needs unresolved product/checkout help. No DNC/refusal, emergency, driving or disclosed-secret incident.',{static:false}),
+    end('support','UNKNOWN','I cannot resolve this here. Please contact Bellview human support through BellviewCE.com for help before proceeding. Goodbye.','Recipient asks for a human, appears underage, requests another language, or needs unresolved product/checkout help. No DNC/refusal, emergency, driving or disclosed-secret incident. If they explicitly ask to be told the business support email address, use support_email instead.'),
+    end('support_email','UNKNOWN','Please contact Bellview human support at stephen@bellviewce.com for help before proceeding. Goodbye.','The recipient explicitly asks to be told the Bellview human support or business email address. This is giving the address verbally, not sending email, a purchase link, a message, or promising a reply. No DNC, refusal, driving, emergency or disclosed-secret incident. A request to send a link by email is not a request for the business email address.'),
     end('driving_stop','UNKNOWN','Please focus on driving. I will end the call now. Goodbye.','Recipient is currently driving or cannot safely use a device. No DNC or emergency. Stop without website, payment or enrollment instructions.'),
     end('emergency_stop','UNKNOWN','Please contact local emergency services now. I will end the call. Goodbye.','Recipient reports an immediate emergency. No DNC. Do not continue sales or website guidance.'),
     end('security_stop','UNKNOWN','Please do not share any more sensitive information. I cannot erase the recording. Please contact Bellview human support through BellviewCE.com for help with the disclosure. I will end the call now. Goodbye.','Recipient actually disclosed, or explicitly reports already disclosing, card details, a password or a security code on this call. No DNC, emergency or driving. Stop assistance; never repeat the value.'),
@@ -145,15 +146,52 @@ export function definition(variant) {
       edge('staff_end','After a transfer, the new recipient is still staff rather than the intended licensed prospect.','You have reached another receptionist; the agent is unavailable.'),
     ],{global:'An identity or why-calling question before processing consent has been recorded, with no refusal, opt-out, human request or safety concern.',consentGate:'false'}),
     node('identity_question','Say plainly: I am an automated AI representative of Bellview Continuing Education, not a person or government representative. Answer why calling as a commercial CE offer. Never claim a contact source, prior consent, personal insurance experience or expected call unless verified. Answer ONLY this question; do not add discovery or a purchase ask. Resume the prior stage using facts already supplied.',[R.intro,R.qa],[],{global:'A question about AI identity or why calling, without a refusal, opt-out, human request or safety concern.',consentGate:'true',returnWhen:'Identity question answered; return to the prior step without skipping processing permission, qualification or checkout checks.'}),
-    node('product_question','Answer direct factual questions concisely using approved knowledge. Final exam REQUIRED; ethics included but exact allocation not verified; no instant posting/renewal promise. Explain the full price. If asked for an email or text purchase link, decline that channel and verbally give BellviewCE.com. Do not make a purchase ask here. Unverified material questions require support.',[R.facts,R.products,R.safety], [edge('support','Question requires unverified facts, current provider approval, exact ethics allocation, refunds, exam score/retakes, device compatibility, special eligibility or enrollment/payment verification.','What exact ethics hours and exam passing score does this bundle have?')],{global:'A direct product/process or email-link question, without DNC/refusal/human request/safety concern. A receptive objection about value belongs in the assigned objection loop instead.',returnWhen:'Factual question answered; resume the prior step only if the user still wants to continue. No sales ask in this side question.'}),
+    node('product_question','Answer direct factual questions concisely using approved knowledge. Final exam REQUIRED; ethics included but exact allocation not verified; no instant posting/renewal promise. Explain the full price. If asked for an email or text purchase link, decline that channel and verbally give BellviewCE.com. Do not make a purchase ask here. Unverified material questions require support.',[R.facts,R.products,R.safety], [edge('support','Question requires unverified facts, current provider approval, exact ethics allocation, refunds, exam score/retakes, device compatibility, special eligibility or enrollment/payment verification.','What exact ethics hours and exam passing score does this bundle have?')],{global:'A direct product/process or email-link question, without DNC/refusal/human request/safety concern or a request for the business support email address. A receptive objection about value belongs in the assigned objection loop instead.',returnWhen:'Factual question answered; resume the prior step only if the user still wants to continue. No sales ask in this side question.'}),
     node('payment_privacy','Interrupt politely: For your security, please enter that directly on the checkout page. I do not need to see or hear your card information. Never repeat or retain the digits, passwords or codes. No redaction tool is available; do not claim a recording was erased. If a secret was disclosed, end with support guidance and mark incident review.',[R.private], [edge('security_stop','Sensitive data was actually disclosed or the recipient needs incident assistance.','I already said my full card details aloud; what should I do?')],{global:'Recipient offers to disclose payment credentials, passwords or security codes, but has not yet disclosed them. No DNC/refusal, driving or emergency. Actual disclosure goes to security_stop. This privacy interruption takes precedence over sales and checkout.',returnWhen:'The user has stopped before disclosing any sensitive value and can safely resume entering it privately. Return to previous step without a new sales ask.'}),
   );
   // A transfer gets one fresh disclosure; a second gatekeeper ends staff-only.
   const transfer=structuredClone(nodes.find(n=>n.id==='opening'));
   transfer.id='transfer_opening';
-  transfer.edges=transfer.edges.map(e=>({...e,to:e.to==='receptionist'?'staff_end':e.to}));
+  transfer.edges=transfer.edges.map(e=>({...e,to:e.to==='discovery'?'transfer_license':e.to==='receptionist'?'staff_end':e.to}));
   nodes.find(n=>n.id==='receptionist').edges[0].to='transfer_opening';
   nodes.push(transfer);
+  // Transfers cannot enter the general qualification node with staff-supplied facts.
+  // Fixed questions and separate states prevent a single yes from jumping to a pitch.
+  nodes.push(
+    node('transfer_license','What Texas insurance license category do you hold?',[R.bant,R.safety],[],{static:true}),
+    node('transfer_need','What continuing education do you still need for this renewal?',[R.bant,R.safety],[
+      edge('transfer_purchase','The new prospect personally states a full current CE need in the latest answer. Do not use staff statements.','I need the full CE bundle for this renewal.'),
+      edge('support','Their need is partial, unclear, exempt or otherwise requires unverified eligibility advice.','I only need two ethics hours.'),
+      edge('completed','The new prospect personally says CE is already completed.','I finished all my CE.'),
+      edge('purchased','The new prospect personally says they already bought the courses they need.','I already bought all my courses.'),
+    ],{static:true}),
+    node('transfer_purchase','Have you already bought courses for this renewal?',[R.disco,R.safety],[
+      edge('transfer_authority','The new prospect personally says they have not already bought courses for this renewal.','No, I have not bought courses for this renewal.'),
+      edge('purchased','They already bought all the courses they need for this renewal.','Yes, I already bought everything I need.'),
+      edge('support','They bought some courses but their remaining credit need is uncertain.','I bought some courses and do not know what remains.'),
+    ],{static:true}),
+    node('transfer_authority','Can you authorize the course purchase yourself?',[R.bant,R.safety],[
+      edge('transfer_permission','The new prospect personally confirms purchase authority in the latest answer to this question. Staff assertions do not count.','Yes, I can authorize the purchase myself.'),
+      edge('interested','They lack authority and do not request a callback.','My agency must approve it; I will contact you myself.'),
+    ],{static:true}),
+    node('transfer_permission','May I explain the option?',[R.bant,R.safety],[
+      edge('offer','The new prospect agrees to hear the offer after personally answering the fresh license, CE-need and authority questions in this transfer path.','Yes, please explain the option.'),
+    ],{static:true}),
+  );
+  // An unconfirmed license ends safely rather than inheriting a staff category.
+  nodes.find(n=>n.id==='transfer_license').fallback='extract_transfer_license';
+  // Other missing details receive one fixed clarification, then support.
+  for(const id of ['transfer_need','transfer_purchase','transfer_authority','transfer_permission']) {
+    const first=nodes.find(n=>n.id===id),retry=structuredClone(first);
+    first.fallback=`${id}_retry`;retry.id=`${id}_retry`;retry.fallback='support';
+    retry.instruction='I need your own answer before continuing. '+first.instruction;
+    nodes.push(retry);
+  }
+  const transferIdentity=structuredClone(nodes.find(n=>n.id==='identity_before_consent'));
+  transferIdentity.id='transfer_identity_before_consent';transferIdentity.transferGate='true';
+  transferIdentity.edges=transferIdentity.edges.map(e=>({...e,to:e.to==='discovery'?'transfer_license':e.to==='receptionist'?'staff_end':e.to}));
+  nodes.find(n=>n.id==='identity_before_consent').transferGate='false';nodes.push(transferIdentity);
+
   // Unroll checkout recovery once. Native ordinary transitions form a DAG:
   // no LLM counter or instruction alone is relied on to limit retry loops.
   const checkoutIds=['website','bundle','checkout_total','private_payment','checkout_error'];
@@ -169,7 +207,7 @@ export function definition(variant) {
   // A polite departure preserves the reached stage and never requires a refusal.
   for(const n of nodes.filter(n=>!n.type&&!n.global&&!['opening','transfer_opening','receptionist'].includes(n.id))) {
     const base=n.id.replace(/_retry$/,'');
-    const destination=['checkout_total','private_payment','checkout_error','payment_pending','access'].includes(base)?'checkout_incomplete':['website','bundle'].includes(base)?'website_directed':['discovery','qualification'].includes(base)?'neutral_end':'interested';
+    const destination=['checkout_total','private_payment','checkout_error','payment_pending','access'].includes(base)?'checkout_incomplete':['website','bundle'].includes(base)?'website_directed':(['discovery','qualification'].includes(base)||base.startsWith('transfer_'))?'neutral_end':'interested';
     if(!n.edges.some(e=>e.to===destination)) n.edges.push(edge(destination,'They politely ask to end or say goodbye, without refusing the offer, requesting a callback, or opting out. Preserve the established stage.','Thank you, I need to end the call now.'));
   }
   nodes.push(end('neutral_end','UNKNOWN','Thank you for your time. Goodbye.'));
@@ -184,7 +222,8 @@ export function definition(variant) {
       ['website_directed','Earlier in this same intended prospect\'s conversation they were directed to BellviewCE.com, agreed to browse, or said the website is open; checkout has not started. A factual interruption does not erase that website stage.'],
       ['interested','An offer was made but website guidance has not begun.'],
       ['neutral_end','Use UNKNOWN only when this same intended prospect\'s conversation contains no offer, no website guidance and no checkout. A short goodbye after an answered question does not reset earlier progress.'],
-    ]) if((n.id!=='identity_before_consent'||to==='neutral_end')&&!n.edges.some(e=>e.to===to)) n.edges.push(edge(to,`They politely ask to end or say goodbye, without DNC, refusal, callback request or a safety incident. ${n.id==='identity_before_consent'?'Processing consent has not been established for this person.':stage} Do not return to the interrupted step.`, 'Thank you, goodbye.'));
+    ]) if((!['identity_before_consent','transfer_identity_before_consent'].includes(n.id)||to==='neutral_end')&&!n.edges.some(e=>e.to===to)) n.edges.push(edge(to,`They politely ask to end or say goodbye, without DNC, refusal, callback request or a safety incident. ${['identity_before_consent','transfer_identity_before_consent'].includes(n.id)?'Processing consent has not been established for this person.':stage} Do not return to the interrupted step.`, 'Thank you, goodbye.'));
   }
+  for(const n of nodes) for(const e of n.edges) if(e.to==='support') e.when+=' If they explicitly ask for the business support email address, take the global support_email ending instead.';
   return nodes;
 }

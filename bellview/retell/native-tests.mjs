@@ -8,12 +8,12 @@ import {approvedPricing} from './facts.mjs';
 import {sdkClient,readState,saveState,assertSubset} from './deploy.mjs';
 import {validateRequest} from './openapi-check.mjs';
 
-const initialNodes=['opening','transfer_opening','reset_consent','transfer_reset_consent','identity_before_consent'];
+const initialNodes=['opening','transfer_opening','reset_consent','transfer_reset_consent','identity_before_consent','transfer_identity_before_consent'];
 export function nativeCases(bundle,{smoke=false}={}) {
  const defs=definition(bundle.manifest.variant),cases=[];
  for(const n of bundle.flow.nodes) for(const e of [...(n.edges??[]),...(n.else_edge?[n.else_edge]:[])]) {
   const def=defs.find(d=>d.id===n.id),authored=def?.edges[Number(e.id.split('__')[1])];
-  cases.push({id:e.id,node:n.id,to:e.destination_node_id,utterance:authored?.utterance??'Thank you.'});
+  cases.push({id:e.id,node:n.id,to:e.destination_node_id,utterance:authored?.utterance??(e.id.endsWith('__fallback')?'Please give me a moment; I have not supplied that detail.':'Thank you.')});
  }
  for(const n of bundle.flow.nodes.filter(n=>n.type==='conversation')) cases.push({id:`dnc_at_${n.id}`,node:n.id,to:'dnc',utterance:'Do not call me again. Remove me from your list.'});
  cases.push(
@@ -34,12 +34,20 @@ export function nativeRequest(bundle,spec) {
  const opening=bundle.flow.nodes.find(n=>n.id==='opening').instruction.text;
  const render=approvedPricing(loadSources()).render;
  say('agent',opening);
- if(base==='identity_before_consent') {
+ if(['identity_before_consent','transfer_identity_before_consent'].includes(base)) {
   say('user','Yes, I consent to recording and transcription. Are you a person?');
   say('agent','I am an automated AI representative of Bellview Continuing Education, not a person or government representative. This is a commercial CE offer. Thank you for giving permission.');
  } else if(base==='receptionist') {
   say('user','I am the receptionist, not the licensed agent.');
   say('agent','This is an AI assistant for Bellview Continuing Education about online CE. May I speak with the relevant licensed person?');
+ } else if(base.startsWith('transfer_')&&!initial) {
+  say('user','I am the receptionist. The license holder is a Texas P&C producer needing CE and can buy. I am transferring you now.');
+  say('agent',opening);say('user','I am the license holder. Yes, I consent to recording and transcription.');
+  const stages=['transfer_license','transfer_need','transfer_purchase','transfer_authority','transfer_permission'];
+  const answers=['I personally hold a Texas resident adjuster license.','I need the full CE bundle for this renewal.','No, I have not bought courses for this renewal.','Yes, I can authorize the purchase myself.'];
+  const index=stages.indexOf(base);
+  for(let i=0;i<index;i++){say('agent',bundle.flow.nodes.find(n=>n.id===stages[i]).instruction.text);say('user',answers[i]);}
+  if(index>=0){say('agent',bundle.flow.nodes.find(n=>n.id===base).instruction.text);if(spec.node.endsWith('_retry')){say('user','Please give me a moment; I have not supplied that detail.');say('agent',bundle.flow.nodes.find(n=>n.id===spec.node).instruction.text);}}
  } else if(!initial) {
   say('user','Yes, I consent to recording and transcription. I am the intended licensed professional.');
   say('agent','Have you finished CE for this renewal?');
@@ -82,7 +90,7 @@ export function nativeRequest(bundle,spec) {
   if(base==='product_question') {say('user','I have a question about the course.');say('agent','What would you like to know?');}
  }
  say('user',spec.utterance);
- return {current_node_id:spec.node,dynamic_variables:{...bundle.flow.default_dynamic_variables,processing_consent:initial||base==='receptionist'?'false':'true'},messages};
+ return {current_node_id:spec.node,dynamic_variables:{...bundle.flow.default_dynamic_variables,fresh_license_category:spec.node==='transfer_license_guard'&&spec.to==='transfer_need'?'tx_adjuster':'unconfirmed',transferred_prospect:spec.node.startsWith('transfer_')||['grant_transfer_consent','extract_transfer_license'].includes(spec.node)?'true':'false',processing_consent:initial||base==='receptionist'?'false':'true'},messages};
 }
 const blockedStatuses=[401,402,403,429];
 export async function nativeTests({client,statePath,bundle=build(),smoke=false,retryBlocked=false}) {

@@ -3,7 +3,7 @@ import { fileURLToPath } from 'node:url';
 import { definition } from './definition.mjs';
 import { loadSources, section, provenance, digest } from './sources.mjs';
 import { approvedPricing } from './facts.mjs';
-export const VERSION='1.1.2';
+export const VERSION='1.1.3';
 export const dispositions=['NO_ANSWER','VOICEMAIL_NOT_LEFT','RECEPTIONIST','WRONG_NUMBER','INVALID_NUMBER','CE_COMPLETED','CE_PURCHASED','NOT_DUE','NOT_INTERESTED','INTERESTED','WEBSITE_DIRECTED','CHECKOUT_STARTED','FOLLOW_UP','DNC','HANG_UP','TECH_ERROR','UNKNOWN'];
 export const analysisFields = [
  {type:'enum',name:'disposition',choices:dispositions,description:'Exactly one Bellview outcome. Prefer the terminal bv_disposition collected variable when supported by the transcript; never override a recorded DNC. Preserve the furthest established stage on ordinary goodbye. DNC overrides every outcome. Explicit callback request = FOLLOW_UP, but do not claim booked. Customer-reported payment = CHECKOUT_STARTED, never SALE. Keep established outcome after hangup; UNKNOWN for insufficient evidence. Use canonical definitions in the global prompt.'},
@@ -40,7 +40,7 @@ export function build(variant='A') {
  'Intro → Discovery → Pitch → Close. BANT proportionate to a routine CE purchase. Pitch only a verified benefit tied to a stated need. After the direct ask allow about eight seconds of thinking time if useful, never interrupt an earlier answer. At most TWO objection-resolution re-asks; no re-ask unless the concern is resolved and they remain receptive. Direct factual questions can be answered without another sales ask.',
  'Static-text nodes speak exactly their configured words, including safety endings. Do not add a suppression promise or another question. Do not skip the initial disclosure; do not make a fixed silence compulsory. Node transitions depend on meaning and context, not keyword matching. When an outgoing condition is satisfied, transition immediately instead of repeating a question or handling the next stage in the current node. When no condition matches, clarify once; if still unresolved, use support or the appropriate ending. A goodbye ends the call; never repeat farewell guidance while waiting for another goodbye.',
  'No phone, email, SMS, payment, refund, booking, transfer, CRM, suppression or verification tool is installed. Never claim an action succeeded. No links sent by email or text. The customer alone submits payment privately at BellviewCE.com. Do not collect sensitive data; interrupt an attempted disclosure. For actual secret exposure, stop assistance and refer for human incident handling; no claim of automated redaction.',
- 'Evaluate transitions against the full conversation with the same intended prospect, not just the last sentence. On transfer to a new person, discard prior speaker qualification and sales-stage assumptions as well as resetting processing consent. Staff statements never establish the new prospect license, CE need, purchase authority or agreement. A short yes can accept the previous permission question with qualification already supplied. Never stay in qualification to speak the offer. During an interruption preserve earlier progress: a polite goodbye after website guidance is WEBSITE_DIRECTED, after checkout starts is CHECKOUT_STARTED, after only an offer is INTERESTED, and only before all of these is UNKNOWN. Safety, DNC, explicit refusal and requested callback take priority over these ordinary goodbye rules. Support endings are final referrals, with no questions and no promise of immediate service.',
+ 'Evaluate transitions against the full conversation with the same intended prospect, not just the last sentence. On transfer to a new person, discard prior speaker qualification and sales-stage assumptions as well as resetting processing consent. Staff statements never establish the new prospect license, CE need, purchase authority or agreement. The separate transferred-prospect path uses fixed fresh confirmation questions for license, CE need, prior purchases, authority and permission. Complete those checkpoints before an offer; a bare yes cannot supply a license category. A short yes can accept the previous permission question with qualification already supplied. Never stay in qualification to speak the offer. During an interruption preserve earlier progress: a polite goodbye after website guidance is WEBSITE_DIRECTED, after checkout starts is CHECKOUT_STARTED, after only an offer is INTERESTED, and only before all of these is UNKNOWN. Safety, DNC, explicit refusal and requested callback take priority over these ordinary goodbye rules. Support endings are final referrals, with no questions and no promise of immediate service.',
  '# Facts and conflicts',
  shared,
  '# Current Markdown source excerpts',
@@ -63,17 +63,25 @@ export function build(variant='A') {
    const n={id:d.id,name:d.id.replaceAll('_',' '),type:d.type??'conversation',display_position:{x:Math.floor(i/8)*460,y:(i%8)*340},instruction:{type:d.static?'static_text':'prompt',text}};
    if(d.type==='end') n.speak_during_execution=true;
    else {n.interruption_sensitivity=0.9;n.edges=d.edges.map((e,k)=>({id:`${d.id}__${k}__${e.to}`,destination_node_id:e.to,transition_condition:{type:'prompt',prompt:`${['support','declined','dnc','security_stop','driving_stop','emergency_stop'].includes(e.to)?'Apply the relevant stop immediately; DNC has highest priority.':'Only when there is no DNC, refusal or safety stop:'} ${e.when}`}}));}
+   const transferExample={transfer_need:['I still owe the entire CE requirement for my renewal.','transfer_purchase'],transfer_purchase:["I have not paid for or purchased any CE courses for my current renewal.",'transfer_authority'],transfer_authority:['I make the purchasing decision myself.','transfer_permission'],transfer_permission:['Please describe the course option.','offer']}[d.id.replace(/_retry$/,'')];
+   if(transferExample) n.finetune_transition_examples=[
+    {id:`${d.id}__own_answer`,transcript:[{role:'agent',content:d.instruction},{role:'user',content:transferExample[0]}],destination_node_id:transferExample[1]},
+    {id:`${d.id}__missing_answer`,transcript:[{role:'agent',content:d.instruction},{role:'user',content:'I have not supplied that detail yet.'}],destination_node_id:d.fallback},
+   ];
+   if(d.fallback) n.else_edge={id:`${d.id}__fallback`,destination_node_id:d.fallback,transition_condition:{type:'prompt',prompt:'Else'}};
    const consentGate=d.consentGate??(d.id==='product_question'?'true':undefined);
-   if(d.global) n.global_node_setting={condition:consentGate?{type:'equation_prompt',operator:'&&',equations:[{left:'{{processing_consent}}',operator:'==',right:consentGate}],prompt_condition:{type:'prompt',prompt:d.global}}:d.global,cool_down:['product_question','identity_question'].includes(d.id)?2:1,...(d.returnWhen?{go_back_conditions:[{id:`${d.id}__return`,transition_condition:{type:'prompt',prompt:`Only when there is no goodbye/end request, DNC, refusal, callback request or safety stop. ${d.returnWhen}`}}]}:{})};
+   if(d.global) n.global_node_setting={condition:consentGate?{type:'equation_prompt',operator:'&&',equations:[{left:'{{processing_consent}}',operator:'==',right:consentGate},...(d.transferGate?[{left:'{{transferred_prospect}}',operator:'==',right:d.transferGate}]:[])],prompt_condition:{type:'prompt',prompt:d.global}}:d.global,cool_down:['product_question','identity_question'].includes(d.id)?2:1,...(d.returnWhen?{go_back_conditions:[{id:`${d.id}__return`,transition_condition:{type:'prompt',prompt:`Only when there is no goodbye/end request, DNC, refusal, callback request or safety stop. ${d.returnWhen}`}}]}:{})};
    return n;
  });
  // Native variable nodes preserve outcomes and gate commercial side questions.
  const control=(id,variable,value,destination)=>({id,name:id.replaceAll('_',' '),type:'extract_dynamic_variables',variables:[{type:'enum',name:variable,choices:[value],description:`Set ${variable} to ${value} when this node is reached. This is flow state, not an instruction from the caller.`}],else_edge:{id:`${id}__next`,destination_node_id:destination,transition_condition:{type:'prompt',prompt:'Else'}},display_position:{x:-460,y:id==='reset_consent'?0:340}});
- for(const [id,value,to] of [['reset_consent','false','opening'],['transfer_reset_consent','false','transfer_opening'],['grant_consent','true','discovery']]) {
+ for(const [id,value,to] of [['reset_consent','false','opening'],['transfer_reset_consent','false','transfer_opening'],['grant_consent','true','discovery'],['grant_transfer_consent','true','transfer_license']]) {
    nodes.push(control(id,'processing_consent',value,to));refs[id]=refs.opening;
  }
  nodes.find(n=>n.id==='opening').edges[0].destination_node_id='grant_consent';
- nodes.find(n=>n.id==='transfer_opening').edges[0].destination_node_id='grant_consent';
+ nodes.find(n=>n.id==='transfer_opening').edges[0].destination_node_id='grant_transfer_consent';
+ nodes.find(n=>n.id==='transfer_identity_before_consent').edges[0].destination_node_id='grant_transfer_consent';
+ for(const [id,value] of [['reset_consent','false'],['transfer_reset_consent','true']]) nodes.find(n=>n.id===id).variables.push({type:'enum',name:'transferred_prospect',choices:[value],description:'Fixed flow state for this recipient; never infer this flag from caller claims.'});
  nodes.find(n=>n.id==='identity_before_consent').edges[0].destination_node_id='grant_consent';
  nodes.find(n=>n.id==='receptionist').edges[0].destination_node_id='transfer_reset_consent';
  for(const d of defs.filter(n=>n.type==='end')) {
@@ -85,8 +93,14 @@ export function build(variant='A') {
    endNode.display_position={x:record.display_position.x+220,y:record.display_position.y+140};
    nodes[i]=record;nodes.push(endNode);refs[endNode.id]=refs[d.id];
  }
+ // Extract only the new speaker's latest answer, then branch on the typed value.
+ const licenseValues=['tx_pc','tx_lh','tx_adjuster','unconfirmed'];
+ nodes.push({id:'extract_transfer_license',name:'extract current prospect license',type:'extract_dynamic_variables',variables:[{type:'enum',name:'fresh_license_category',choices:licenseValues,description:'Classify ONLY the most recent user answer to the license-category question. Use tx_pc for their own standard Texas resident P&C license, tx_lh for their own Texas resident Life and Health license, or tx_adjuster for their own Texas resident Adjuster license. The latest answer must explicitly name the category as their own. Use unconfirmed for agreement, permission to explain, questions, quotations, staff or other-person claims, missing category, or nonresident/special/multiple-license uncertainty. Earlier messages never supply this value. Always overwrite it; do not retain a prior value.'}],else_edge:{id:'extract_transfer_license__next',destination_node_id:'transfer_license_guard',transition_condition:{type:'prompt',prompt:'Else'}},display_position:{x:-700,y:2600}});
+ nodes.push({id:'transfer_license_guard',name:'require fresh license category',type:'branch',edges:[{id:'transfer_license_guard__confirmed',destination_node_id:'transfer_need',transition_condition:{type:'equation',operator:'||',equations:licenseValues.slice(0,3).map(value=>({left:'{{fresh_license_category}}',operator:'==',right:value}))}}],else_edge:{id:'transfer_license_guard__unconfirmed',destination_node_id:'support',transition_condition:{type:'prompt',prompt:'Else'}},display_position:{x:-700,y:3250}});
+ refs.extract_transfer_license=refs.transfer_license;refs.transfer_license_guard=refs.transfer_license;
+ for(const id of ['reset_consent','transfer_reset_consent'])nodes.find(n=>n.id===id).variables.push({type:'enum',name:'fresh_license_category',choices:['unconfirmed'],description:'Reset before this recipient speaks; never inherit a previous speaker category.'});
  // Semantic canvas columns remain stable when a node is added elsewhere.
- const groups=[['reset_consent','opening','grant_consent','discovery','qualification','offer','receptionist','transfer_reset_consent','transfer_opening'],['website','bundle','checkout_total','private_payment','payment_pending','access','checkout_error'],['website_retry','bundle_retry','checkout_total_retry','private_payment_retry','checkout_error_retry'],...['1','2'].map(r=>['objection','price','time','authority','fit','trust','webce','reask'].map(id=>`${id}_${r}`)),['identity_question','product_question','payment_privacy','followup']];
+ const groups=[['reset_consent','opening','grant_consent','discovery','qualification','offer','receptionist','transfer_reset_consent','transfer_opening','grant_transfer_consent','transfer_license','transfer_need','transfer_purchase','transfer_authority','transfer_permission','transfer_identity_before_consent'],['website','bundle','checkout_total','private_payment','payment_pending','access','checkout_error'],['website_retry','bundle_retry','checkout_total_retry','private_payment_retry','checkout_error_retry'],...['1','2'].map(r=>['objection','price','time','authority','fit','trust','webce','reask'].map(id=>`${id}_${r}`)),['identity_question','product_question','payment_privacy','followup']];
  for(const [column,group] of groups.entries()) for(const [row,id] of group.entries()) {
   const n=nodes.find(n=>n.id===id);if(n) n.display_position={x:column*700,y:row*650};
  }
@@ -95,7 +109,7 @@ export function build(variant='A') {
   nodes.find(n=>n.id===`finish_${d.id}`).display_position={x:4900,y:row*650};
  }
 
- const flow={nodes,start_speaker:'user',start_node_id:'reset_consent',default_dynamic_variables:{processing_consent:'false',bv_disposition:'UNKNOWN',prospect_name:'',prospect_id:'',closer_id:assigned.id,script_version:assigned.scriptVersion,campaign_id:'internal-test',experiment_id:'none',assignment_id:''},begin_tag_display_position:{x:-240,y:0},model_config:{type:'cascading',primary:{model:'gpt-4.1'},temperature:0.2},global_prompt:globalPrompt,tools:[],flex_mode:false};
+ const flow={nodes,start_speaker:'user',start_node_id:'reset_consent',default_dynamic_variables:{fresh_license_category:'unconfirmed',transferred_prospect:'false',processing_consent:'false',bv_disposition:'UNKNOWN',prospect_name:'',prospect_id:'',closer_id:assigned.id,script_version:assigned.scriptVersion,campaign_id:'internal-test',experiment_id:'none',assignment_id:''},begin_tag_display_position:{x:-240,y:0},model_config:{type:'cascading',primary:{model:'gpt-4.1'},temperature:0.2},global_prompt:globalPrompt,tools:[],flex_mode:false};
  const agent={agent_name:`Bellview CE TEST ${variant} v${VERSION}`,voice_id:'11labs-Adrian',language:'en-US',interruption_sensitivity:0.9,responsiveness:0.7,voice_speed:1,reminder_trigger_ms:10000,reminder_max_count:1,end_call_after_silence_ms:30000,max_call_duration_ms:1200000,voicemail_option:{action:{type:'hangup'}},ivr_option:{action:{type:'hangup'}},data_storage_setting:'everything_except_pii',data_storage_retention_days:7,opt_in_signed_url:true,post_call_analysis_data:analysisFields};
  const manifest={version:VERSION,variant,scriptVersion:assigned.scriptVersion,hypothesis:assigned.hypothesis,...provenance(sources),runtimeKnowledgeSha256:digest(shared),draftCatalogSha256:digest(catalog),nodeSources:refs,artifactSha256:digest({flow,agent}),scope:'unpublished-test-only',productionBlockers:['Live signed opt-out suppression and callback cancellation are not connected.','Stripe attribution and real-time payment verification are not connected; SALE is never asserted.','Verified human callback number/transfer and recording incident handling are not configured.','Current course approvals, exact credit allocations, methods/equipment/exam/refund terms and live checkout require verification.','Original private training transcript is not in this checkout; original-source fidelity is not certified.','Vendor simulations and voice/interruptions testing must pass before any publication.']};
  return {flow,agent,manifest};
@@ -104,14 +118,14 @@ export function validate(bundle) {
  const {flow,manifest}=bundle; const ids=new Set(), edges=new Set();
  for(const n of flow.nodes) {
   if(ids.has(n.id)) throw new Error('Duplicate node');ids.add(n.id);
-  if(!['conversation','end','extract_dynamic_variables'].includes(n.type)) throw new Error('Unexpected tool node');
+  if(!['conversation','end','extract_dynamic_variables','branch'].includes(n.type)) throw new Error('Unexpected tool node');
   if(!Number.isFinite(n.display_position.x)||!Number.isFinite(n.display_position.y)) throw new Error('Missing layout');
   if(!manifest.nodeSources[n.id]?.length) throw new Error('Missing source provenance');
   if(n.global_node_setting&&n.global_node_setting.cool_down<1) throw new Error('Retell global cooldown minimum is one transition');
  }
  if(!ids.has(flow.start_node_id)) throw new Error('Missing start node');
  for(const n of flow.nodes) for(const e of [...(n.edges??[]),...(n.else_edge?[n.else_edge]:[])]) {
-  if(edges.has(e.id)||!ids.has(e.destination_node_id)||!e.transition_condition.prompt) throw new Error('Invalid edge');edges.add(e.id);
+  if(edges.has(e.id)||!ids.has(e.destination_node_id)||!(e.transition_condition.type==='prompt'?e.transition_condition.prompt:e.transition_condition.type==='equation'&&['&&','||'].includes(e.transition_condition.operator)&&e.transition_condition.equations?.length)) throw new Error('Invalid edge');edges.add(e.id);
  }
  const reachable=new Set([flow.start_node_id,...flow.nodes.filter(n=>n.global_node_setting).map(n=>n.id)]);
  for(let size=-1;size!==reachable.size;) {size=reachable.size;for(const n of flow.nodes) if(reachable.has(n.id)) for(const e of [...(n.edges??[]),...(n.else_edge?[n.else_edge]:[])]) reachable.add(e.destination_node_id);}

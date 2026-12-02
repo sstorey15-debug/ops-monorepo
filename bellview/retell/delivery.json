@@ -150,33 +150,66 @@
     "privateReview": "voice/operations/retell/local-comparison-v1/review.json"
   },
   "localCandidate": {
-    "version": "1.1.2",
-    "artifactSha256": "e81a7d76e623a027978022c67797cabc3965fce6c5e3d1d32ce71d810f23d4f3",
+    "version": "1.1.3",
+    "artifactSha256": "cdc2795849c429b6306a1840d038f55e8ab90e35d6aaf190beed0f3b621fd644",
+    "nodes": 91,
+    "explicitTransitions": 232,
+    "globalEntryConditions": 19,
     "deployed": false,
     "retellRequests": 0,
     "cloudModelRequests": 0,
-    "offlineTests": 131,
+    "offlineTests": 150,
     "repositoryGuards": 46,
-    "behavioralStatus": "findings-open; not call ready",
+    "behavioralStatus": "Two targeted findings resolved in local component checks; not call ready",
     "changes": [
-      "Carry qualification forward only for the same intended prospect; discard prior speaker facts after transfer.",
-      "Preserve website/checkout stage during factual-interruption goodbyes.",
-      "Final support referral without questions, unsolicited email or service-availability promises."
+      "Vague transferred-recipient agreement extracts unconfirmed and ends at support.",
+      "New personal Adjuster answer overrides earlier staff P&C context and advances.",
+      "Four subsequent qualification steps match; saved generated offer uses Adjuster facts.",
+      "Requested email is static stephen@bellviewce.com; default support stays website-only; opt-out takes priority."
     ],
-    "openSeparateFinding": "B recap confirmation was skipped in the earlier local comparison; this change does not address that separate finding.",
-    "privateReview": "voice/operations/retell/local-shared-final/review.json",
-    "routingCasesCovered": 8,
-    "routeMatches": 7,
-    "routeMismatches": 1,
-    "executionErrors": 0,
-    "freshFinalRoutingCases": 3,
-    "unchangedInputRoutingEvidence": 5,
-    "directSupportGenerations": 2,
-    "localInferenceRequestsThisTask": 33,
-    "openFindings": [
-      "Transferred prospect can inherit staff qualification and receive unsupported coverage claims.",
-      "Explicit support-email request still receives website-only referral.",
-      "Earlier B recap-first behavior remains unaddressed; model testing here uses A."
+    "routingCasesCovered": 9,
+    "routeMatches": 9,
+    "freshRoutingCases": 2,
+    "freshFullContextExtractions": 2,
+    "unchangedInputRoutingEvidence": 7,
+    "privateReview": "voice/operations/retell/local-license-gate-v2/review.json",
+    "openSeparateFinding": "Earlier B recap-first failure remains open.",
+    "limitations": [
+      "Local Qwen approximation, not native Retell or audio validation.",
+      "Category recognition still depends on model interpretation.",
+      "Earlier B recap-first failure remains open."
     ]
-  }
+  },
+  "priorLocalCandidates": [
+    {
+      "version": "1.1.2",
+      "artifactSha256": "e81a7d76e623a027978022c67797cabc3965fce6c5e3d1d32ce71d810f23d4f3",
+      "deployed": false,
+      "retellRequests": 0,
+      "cloudModelRequests": 0,
+      "offlineTests": 131,
+      "repositoryGuards": 46,
+      "behavioralStatus": "findings-open; not call ready",
+      "changes": [
+        "Carry qualification forward only for the same intended prospect; discard prior speaker facts after transfer.",
+        "Preserve website/checkout stage during factual-interruption goodbyes.",
+        "Final support referral without questions, unsolicited email or service-availability promises."
+      ],
+      "openSeparateFinding": "B recap confirmation was skipped in the earlier local comparison; this change does not address that separate finding.",
+      "privateReview": "voice/operations/retell/local-shared-final/review.json",
+      "routingCasesCovered": 8,
+      "routeMatches": 7,
+      "routeMismatches": 1,
+      "executionErrors": 0,
+      "freshFinalRoutingCases": 3,
+      "unchangedInputRoutingEvidence": 5,
+      "directSupportGenerations": 2,
+      "localInferenceRequestsThisTask": 33,
+      "openFindings": [
+        "Transferred prospect can inherit staff qualification and receive unsupported coverage claims.",
+        "Explicit support-email request still receives website-only referral.",
+        "Earlier B recap-first behavior remains unaddressed; model testing here uses A."
+      ]
+    }
+  ]
 }

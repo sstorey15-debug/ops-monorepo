@@ -25,7 +25,9 @@
     "retell:local-shared": "node bellview/retell/local-shared.mjs",
     "retell:local-shared-controls": "node bellview/retell/local-shared.mjs --controls",
     "retell:local-qualification": "node bellview/retell/local-shared.mjs --qualification",
-    "retell:local-support": "node bellview/retell/local-support.mjs"
+    "retell:local-support": "node bellview/retell/local-support.mjs",
+    "retell:local-two-fixes": "node bellview/retell/local-two-fixes.mjs",
+    "retell:local-license-gate": "node bellview/retell/local-license-gate.mjs"
   },
   "devDependencies": {
     "ajv": "8.17.1",

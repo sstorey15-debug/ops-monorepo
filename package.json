@@ -21,7 +21,11 @@
     "retell:local-pilot": "node bellview/retell/local-model.mjs",
     "retell:local-extended": "node bellview/retell/local-model.mjs --extended",
     "retell:local-compare": "node bellview/retell/local-comparison.mjs",
-    "retell:local-offers": "node bellview/retell/local-offers.mjs"
+    "retell:local-offers": "node bellview/retell/local-offers.mjs",
+    "retell:local-shared": "node bellview/retell/local-shared.mjs",
+    "retell:local-shared-controls": "node bellview/retell/local-shared.mjs --controls",
+    "retell:local-qualification": "node bellview/retell/local-shared.mjs --qualification",
+    "retell:local-support": "node bellview/retell/local-support.mjs"
   },
   "devDependencies": {
     "ajv": "8.17.1",

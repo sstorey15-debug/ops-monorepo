@@ -1,5 +1,5 @@
 {
-  "version": "1.1.1",
+  "version": "1.1.2",
   "variant": "A",
   "scriptVersion": "BV-A-1",
   "hypothesis": "Founder-derived control with the kit's fixed disclosure before discovery.",
@@ -770,7 +770,7 @@
       }
     ]
   },
-  "artifactSha256": "744bed4c8938e61a31f3a40033edf7dbfe8934807b28a3680334ea6541e3d3ae",
+  "artifactSha256": "e81a7d76e623a027978022c67797cabc3965fce6c5e3d1d32ce71d810f23d4f3",
   "scope": "unpublished-test-only",
   "productionBlockers": [
     "Live signed opt-out suppression and callback cancellation are not connected.",

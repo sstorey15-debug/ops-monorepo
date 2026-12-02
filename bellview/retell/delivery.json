@@ -27,7 +27,7 @@
   ],
   "originalTranscript": "missing in this checkout; no original-source fidelity certification",
   "localTests": {
-    "flow": 130,
+    "flow": 131,
     "repositoryGuards": 46,
     "operationsIncludingPaymentVerification": 14,
     "appServer": 33,
@@ -92,14 +92,15 @@
   "offlineValidation": {
     "command": "npm run retell:offline",
     "originalTests": 33,
-    "additionalTests": 97,
+    "additionalTests": 98,
     "selectedRoutes": 44,
     "forcedDncDestinations": 39,
     "retellRequests": 0,
     "modelRequests": 0,
     "behavioralRetestPerformed": false,
     "privateReview": "voice/operations/retell/offline-review.json",
-    "localModelHarnessTests": 10
+    "localModelHarnessTests": 11,
+    "artifactSha256": "e81a7d76e623a027978022c67797cabc3965fce6c5e3d1d32ce71d810f23d4f3"
   },
   "localModelValidation": {
     "model": "qwen3:4b",
@@ -147,5 +148,35 @@
       "All three direct offers included $110.20 total, required final exam and the renewal-deadline caveat."
     ],
     "privateReview": "voice/operations/retell/local-comparison-v1/review.json"
+  },
+  "localCandidate": {
+    "version": "1.1.2",
+    "artifactSha256": "e81a7d76e623a027978022c67797cabc3965fce6c5e3d1d32ce71d810f23d4f3",
+    "deployed": false,
+    "retellRequests": 0,
+    "cloudModelRequests": 0,
+    "offlineTests": 131,
+    "repositoryGuards": 46,
+    "behavioralStatus": "findings-open; not call ready",
+    "changes": [
+      "Carry qualification forward only for the same intended prospect; discard prior speaker facts after transfer.",
+      "Preserve website/checkout stage during factual-interruption goodbyes.",
+      "Final support referral without questions, unsolicited email or service-availability promises."
+    ],
+    "openSeparateFinding": "B recap confirmation was skipped in the earlier local comparison; this change does not address that separate finding.",
+    "privateReview": "voice/operations/retell/local-shared-final/review.json",
+    "routingCasesCovered": 8,
+    "routeMatches": 7,
+    "routeMismatches": 1,
+    "executionErrors": 0,
+    "freshFinalRoutingCases": 3,
+    "unchangedInputRoutingEvidence": 5,
+    "directSupportGenerations": 2,
+    "localInferenceRequestsThisTask": 33,
+    "openFindings": [
+      "Transferred prospect can inherit staff qualification and receive unsupported coverage claims.",
+      "Explicit support-email request still receives website-only referral.",
+      "Earlier B recap-first behavior remains unaddressed; model testing here uses A."
+    ]
   }
 }

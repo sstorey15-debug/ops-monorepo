@@ -150,29 +150,27 @@
     "privateReview": "voice/operations/retell/local-comparison-v1/review.json"
   },
   "localCandidate": {
-    "version": "1.1.4",
-    "artifactSha256": "f09c412a7d9be3af58a506b896142ae25f4273c2f6e8e3492940f2f377a1e20a",
+    "version": "1.1.5",
+    "artifactSha256": "d9f60fb7bdd45719aee62b0e0389e89b68e100d4a5a46f4e8907349541a6605d",
     "nodes": 83,
+    "explicitTransitions": 218,
     "deployed": false,
-    "retellInferenceRequests": 0,
+    "retellRequests": 0,
     "cloudModelRequests": 0,
-    "offlineTests": 154,
+    "offlineTests": 157,
     "repositoryGuards": 46,
-    "operationsAndKitTests": 133,
-    "behavioralStatus": "Fresh local retest in progress: first 6/24 routing probes match, including both vague-agreement cases; journeys pending",
+    "operationsTests": 17,
+    "kitTests": 124,
+    "behavioralStatus": "Fresh full journeys then broad regression in progress; no current model pass certification",
+    "privateReview": "voice/operations/retell/local-journey-fix-1.1.5/",
     "changes": [
-      "Stephen Storey introduction; no opening AI identification or conversation/recording consent question; direct AI questions answered truthfully.",
-      "Explain three bundles and let current prospect choose without asking license category.",
-      "Vague agreement asks choice or questions; general questions have a continuation.",
-      "Explicit individual eligibility verification goes to support, including combined need/purchase statements.",
-      "DNC overrides support/email, records request note and ends call.",
-      "Requested contact email is stephen@bellviewce.com."
+      "Static discovery and first website question prevent generated introductions and invented navigation.",
+      "Curated node speech excludes appended raw methodology while retaining provenance.",
+      "Eligibility, loaded-page continuation, departure and recording-only refusal have distinct routing."
     ],
-    "privateReview": "voice/operations/retell/local-lead-readiness-1.1.4/",
     "limitations": [
-      "Local Qwen approximation, not native Retell/audio validation.",
-      "Historical broad 20/24 routing result predates these fixes and remains preserved.",
-      "Live Sites webhook receipt verified separately; suppression/callback cancellation not yet established."
+      "Local surrogate model, not Retell/audio certification.",
+      "Actual owner calling path and production binding remain unconfigured."
     ]
   },
   "priorLocalCandidates": [
@@ -236,6 +234,38 @@
         "Category recognition still depends on model interpretation.",
         "Earlier B recap-first failure remains open."
       ]
+    },
+    {
+      "version": "1.1.4",
+      "artifactSha256": "f09c412a7d9be3af58a506b896142ae25f4273c2f6e8e3492940f2f377a1e20a",
+      "nodes": 83,
+      "deployed": false,
+      "retellInferenceRequests": 0,
+      "cloudModelRequests": 0,
+      "offlineTests": 154,
+      "repositoryGuards": 46,
+      "operationsAndKitTests": 133,
+      "behavioralStatus": "24/24 broad routes; 3/6 journey/checkpoint routes; generated wording failures remain",
+      "changes": [
+        "Stephen Storey introduction; no opening AI identification or conversation/recording consent question; direct AI questions answered truthfully.",
+        "Explain three bundles and let current prospect choose without asking license category.",
+        "Vague agreement asks choice or questions; general questions have a continuation.",
+        "Explicit individual eligibility verification goes to support, including combined need/purchase statements.",
+        "DNC overrides support/email, records request note and ends call.",
+        "Requested contact email is stephen@bellviewce.com."
+      ],
+      "privateReview": "voice/operations/retell/local-lead-readiness-1.1.4/review.json",
+      "limitations": [
+        "Local Qwen approximation, not native Retell/audio validation.",
+        "Historical broad 20/24 routing result predates these fixes and remains preserved.",
+        "Live Sites webhook receipt verified separately; suppression/callback cancellation not yet established."
+      ],
+      "routingCasesCovered": 24,
+      "routeMatches": 24,
+      "journeyCases": 6,
+      "journeyRouteMatches": 3,
+      "wordingPassesCertified": 0,
+      "localInferenceRequests": 47
     }
   ],
   "webhookVerification": {
@@ -256,7 +286,22 @@
     "productionCallingIntegration": "not-connected",
     "configuredAgentScope": "existing Bellview unpublished test agent only",
     "productionSuppressionsEnabled": false,
-    "candidateDeployment": "blocked-by-automatic-approval-review",
-    "liveSiteVersionAtInspection": 2
+    "candidateDeployment": "succeeded",
+    "liveSiteVersionAtInspection": 3,
+    "deploymentId": "appgdep_6b1092086e6c8191a88b32474903085c",
+    "liveMigrationVerified": true,
+    "liveSuppressionRowsAtInspection": 0,
+    "liveRevisionRowsAtInspection": 0
+  },
+  "suppressionConsumer": {
+    "status": "implemented-and-synthetically-tested; not configured on actual owner calling host",
+    "kitTests": 124,
+    "newConsumerTests": 8,
+    "sitesTests": 15,
+    "liveSiteVersionAtInspection": 3,
+    "newEndpointPublication": "pending",
+    "retellRequests": 0,
+    "callingAdapterLoadsInCrossComponentCheck": 0,
+    "productionBindingEnabled": false
   }
 }

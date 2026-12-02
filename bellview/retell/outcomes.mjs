@@ -11,7 +11,7 @@ export function reviewFromRetell(call) {
  if(objections.some(t=>!tags.has(t))) throw new Error('Unknown Retell objection tag; review required');
  let liveInsuranceAgent=typeof a.target_agent_reached==='boolean'?a.target_agent_reached:null;
  if(['RECEPTIONIST','WRONG_NUMBER','VOICEMAIL_NOT_LEFT','INVALID_NUMBER','NO_ANSWER'].includes(disposition)) liveInsuranceAgent=false;
- const context={};
+ const context=disposition==='DNC'?{do_not_call:true,dnc_request_note:typeof a.dnc_request_note==='string'&&a.dnc_request_note.trim()?a.dnc_request_note.trim():'Recipient requested no further calls.'}:{};
  for(const key of ['checkout_status','callback_request','security_incident','license_type','current_ce_status','renewal_timing','current_provider','selected_bundle','sales_stage','offer_made','direct_purchase_ask','resolution_technique']) if(a[key]!==undefined) context[key]=a[key];
  // Supplemental context accompanies the existing review contract for QA/export.
  // The existing financial importer continues to establish payment independently.

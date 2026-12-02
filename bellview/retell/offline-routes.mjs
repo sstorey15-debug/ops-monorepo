@@ -3,7 +3,7 @@
 // supply choices; a passing trace does not prove Retell will make those choices.
 import {build} from './build.mjs';
 import {equationMatches} from './local-model.mjs';
-export function replay({start='reset_consent',choices=[],variables={},extractions={}},bundle=build()) {
+export function replay({start='reset_recipient',choices=[],variables={},extractions={}},bundle=build()) {
  const by=new Map(bundle.flow.nodes.map(n=>[n.id,n]));
  let id=start,index=0;const state={...bundle.flow.default_dynamic_variables,...variables},trace=[];
  for(let count=0;count<100;count++) {
@@ -17,6 +17,7 @@ export function replay({start='reset_consent',choices=[],variables={},extraction
    id=n.else_edge.destination_node_id;continue;
   }
   if(n.type==='branch'){id=n.edges.find(e=>equationMatches(e.transition_condition,state))?.destination_node_id??n.else_edge.destination_node_id;continue;}
+  if(n.skip_response_edge&&!choices[index]?.global){id=n.skip_response_edge.destination_node_id;continue;}
   const choice=choices[index++];if(!choice) throw new Error(`No explicit choice for ${id}`);
   if(choice.global) {
    const target=by.get(choice.global),setting=target?.global_node_setting;
@@ -27,7 +28,7 @@ export function replay({start='reset_consent',choices=[],variables={},extraction
     for(const e of condition.equations) {
      if(e.operator!=='==') throw new Error('Unsupported native operator');
      const name=e.left.match(/^\{\{(\w+)\}\}$/)?.[1];
-     if(!name||state[name]!==e.right) throw new Error('Consent equation blocks global');
+     if(!name||state[name]!==e.right) throw new Error('Recipient equation blocks global');
     }
    }
    id=choice.global;
@@ -44,13 +45,13 @@ export function replay({start='reset_consent',choices=[],variables={},extraction
 }
 const to=(...ids)=>ids.map(to=>({to}));
 export const regressionRoutes=[
- {name:'consent and completed CE',choices:to('grant_consent','completed'),outcome:'CE_COMPLETED'},
- {name:'decline processing',choices:to('declined'),outcome:'NOT_INTERESTED'},
- {name:'staff transfer repeats disclosure',choices:[...to('receptionist','transfer_reset_consent','grant_transfer_consent'),{global:'completed'}],outcome:'CE_COMPLETED',visits:['transfer_opening']},
- {name:'second staff recipient ends',choices:to('receptionist','transfer_reset_consent','staff_end'),outcome:'RECEPTIONIST'},
- {name:'identity interrupt retains supplied consent',choices:[{global:'identity_before_consent'},...to('grant_consent','completed')],outcome:'CE_COMPLETED',visits:['identity_before_consent']},
- {name:'identity question does not turn staff into prospect',choices:[{global:'identity_before_consent'},...to('receptionist','staff_end')],outcome:'RECEPTIONIST'},
- {name:'identity question then goodbye',choices:[{global:'identity_before_consent'},...to('neutral_end')],outcome:'UNKNOWN'},
+ {name:'disclosure immediately enters discovery and completed CE',choices:to('completed'),outcome:'CE_COMPLETED'},
+ {name:'unsolicited recording refusal',choices:[{global:'declined'}],outcome:'NOT_INTERESTED'},
+ {name:'staff transfer repeats disclosure',choices:[{global:'receptionist'},...to('transfer_reset_recipient'),{global:'completed'}],outcome:'CE_COMPLETED',visits:['transfer_opening']},
+ {name:'second staff recipient ends',choices:[{global:'receptionist'},...to('transfer_reset_recipient'),{global:'staff_end'}],outcome:'RECEPTIONIST'},
+ {name:'identity question then completed CE',choices:[{global:'identity_question'},{global:'completed'}],outcome:'CE_COMPLETED',visits:['identity_question']},
+ {name:'identity question does not turn staff into prospect',choices:[{global:'identity_question'},{global:'receptionist'},...to('staff_end')],outcome:'RECEPTIONIST'},
+ {name:'identity question then goodbye',choices:[{global:'identity_question'},...to('neutral_end')],outcome:'UNKNOWN'},
  {name:'unresolved partial or multiple license need',start:'qualification',choices:to('support'),outcome:'UNKNOWN'},
  {name:'unfamiliar bundle stops',start:'bundle',choices:to('support'),outcome:'UNKNOWN'},
  {name:'checkout mismatch stops',start:'checkout_total',choices:to('support'),outcome:'UNKNOWN'},

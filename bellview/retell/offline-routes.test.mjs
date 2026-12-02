@@ -17,9 +17,8 @@ for(const n of build().flow.nodes.filter(n=>n.type==='conversation')) test(`forc
  assert.deepEqual(r.trace,[n.id,'dnc','finish_dnc']);assert.equal(r.variables.bv_disposition,'DNC');
  assert.deepEqual(r.closing,{type:'static_text',text:'Understood. I will end the call now. Goodbye.'});
 });
-test('native consent equations exclude commercial FAQ and post-consent identity route',()=>{
- for(const global of ['product_question','identity_question']) assert.throws(()=>replay({start:'opening',choices:[{global}]}),/Consent equation/);
- assert.throws(()=>replay({start:'offer',variables:{processing_consent:'true'},choices:[{global:'identity_before_consent'}]}),/Consent equation/);
+test('identity and FAQ interruptions do not require a conversation consent variable',()=>{
+ for(const global of ['product_question','identity_question'])assert.equal(replay({start:'opening',choices:[{global},{global:'dnc'}]}).variables.bv_disposition,'DNC');
 });
 test('route regressions detect deleted exits, wrong disposition and continued conversation',()=>{
  const goodbye=regressionRoutes.find(r=>r.name==='product_question goodbye preserves CHECKOUT_STARTED');
@@ -31,8 +30,8 @@ test('route regressions detect deleted exits, wrong disposition and continued co
 });
 test('every ordinary path has at most two reasks and no recovery restart',()=>{
  const by=new Map(build().flow.nodes.map(n=>[n.id,n]));
- const max=(id,stack=new Set())=>{assert.ok(!stack.has(id),'cycle');const next=new Set(stack).add(id),n=by.get(id);return Number(/^reask_[12]$/.test(id))+Math.max(0,...[...(n.edges??[]),...(n.else_edge?[n.else_edge]:[])].map(e=>max(e.destination_node_id,next)));};
- assert.equal(max('reset_consent'),2);
+ const max=(id,stack=new Set())=>{assert.ok(!stack.has(id),'cycle');const next=new Set(stack).add(id),n=by.get(id);return Number(/^reask_[12]$/.test(id))+Math.max(0,...[...(n.edges??[]),...(n.else_edge?[n.else_edge]:[]),...(n.skip_response_edge?[n.skip_response_edge]:[])].map(e=>max(e.destination_node_id,next)));};
+ assert.equal(max('reset_recipient'),2);
  assert.ok(by.get('checkout_error_retry').edges.every(e=>!['website','website_retry','private_payment','private_payment_retry'].includes(e.destination_node_id)));
  assert.ok(by.get('checkout_total_retry').edges.every(e=>!['bundle','bundle_retry'].includes(e.destination_node_id)));
 });

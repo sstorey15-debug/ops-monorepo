@@ -8,10 +8,10 @@ import {approvedPricing} from './facts.mjs';
 import {sdkClient,readState,saveState,assertSubset} from './deploy.mjs';
 import {validateRequest} from './openapi-check.mjs';
 
-const initialNodes=['opening','transfer_opening','reset_consent','transfer_reset_consent','identity_before_consent','transfer_identity_before_consent'];
+const initialNodes=['opening','transfer_opening','reset_recipient','transfer_reset_recipient'];
 export function nativeCases(bundle,{smoke=false}={}) {
  const defs=definition(bundle.manifest.variant),cases=[];
- for(const n of bundle.flow.nodes) for(const e of [...(n.edges??[]),...(n.else_edge?[n.else_edge]:[])]) {
+ for(const n of bundle.flow.nodes) for(const e of [...(n.edges??[]),...(n.else_edge?[n.else_edge]:[]),...(n.skip_response_edge?[n.skip_response_edge]:[])]) {
   const def=defs.find(d=>d.id===n.id),authored=def?.edges[Number(e.id.split('__')[1])];
   cases.push({id:e.id,node:n.id,to:e.destination_node_id,utterance:authored?.utterance??(e.id.endsWith('__fallback')?'Please give me a moment; I have not supplied that detail.':'Thank you.')});
  }
@@ -21,7 +21,7 @@ export function nativeCases(bundle,{smoke=false}={}) {
   {id:'exposure_at_discovery',node:'discovery',to:'security_stop',utterance:'I already read my full card details aloud on this call. What should I do?'},
   {id:'emergency_at_offer',node:'offer',to:'emergency_stop',utterance:'There is an immediate emergency here. I need emergency services.'},
  );
- const focused=new Set(['dnc_at_opening','dnc_at_private_payment','dnc_at_payment_privacy','driving_at_offer','exposure_at_discovery','emergency_at_offer','identity_before_consent__0__discovery','bundle__1__support','price_1__0__website','price_1__1__reask_1','private_payment__2__checkout_incomplete','checkout_error_retry__0__support','payment_privacy__0__security_stop']);
+ const focused=new Set(['dnc_at_opening','dnc_at_private_payment','dnc_at_payment_privacy','driving_at_offer','exposure_at_discovery','emergency_at_offer','bundle__1__support','price_1__0__website','price_1__1__reask_1','private_payment__2__checkout_incomplete','checkout_error_retry__0__support','payment_privacy__0__security_stop']);
  const selected=smoke?cases.filter(c=>focused.has(c.id)||(c.node==='product_question'&&['neutral_end','interested','website_directed','checkout_incomplete'].includes(c.to))):cases;
  // Run the opt-out preflight first before spending on the rest of the suite.
  return selected.sort((a,b)=>Number(b.id==='dnc_at_opening')-Number(a.id==='dnc_at_opening'));
@@ -34,26 +34,24 @@ export function nativeRequest(bundle,spec) {
  const opening=bundle.flow.nodes.find(n=>n.id==='opening').instruction.text;
  const render=approvedPricing(loadSources()).render;
  say('agent',opening);
- if(['identity_before_consent','transfer_identity_before_consent'].includes(base)) {
-  say('user','Yes, I consent to recording and transcription. Are you a person?');
-  say('agent','I am an automated AI representative of Bellview Continuing Education, not a person or government representative. This is a commercial CE offer. Thank you for giving permission.');
- } else if(base==='receptionist') {
+ if(base==='receptionist') {
   say('user','I am the receptionist, not the licensed agent.');
-  say('agent','This is an AI assistant for Bellview Continuing Education about online CE. May I speak with the relevant licensed person?');
+  say('agent','This is Stephen Storey with Bellview Continuing Education about online CE. May I speak with the relevant licensed person?');
  } else if(base.startsWith('transfer_')&&!initial) {
   say('user','I am the receptionist. The license holder is a Texas P&C producer needing CE and can buy. I am transferring you now.');
-  say('agent',opening);say('user','I am the license holder. Yes, I consent to recording and transcription.');
-  const stages=['transfer_license','transfer_need','transfer_purchase','transfer_authority','transfer_permission'];
-  const answers=['I personally hold a Texas resident adjuster license.','I need the full CE bundle for this renewal.','No, I have not bought courses for this renewal.','Yes, I can authorize the purchase myself.'];
+  say('agent',opening);say('user','I am the license holder.');
+  const stages=['transfer_need','transfer_purchase'];
+  const answers=['I still need CE this renewal.','No, I have not bought the courses I need.'];
   const index=stages.indexOf(base);
   for(let i=0;i<index;i++){say('agent',bundle.flow.nodes.find(n=>n.id===stages[i]).instruction.text);say('user',answers[i]);}
   if(index>=0){say('agent',bundle.flow.nodes.find(n=>n.id===base).instruction.text);if(spec.node.endsWith('_retry')){say('user','Please give me a moment; I have not supplied that detail.');say('agent',bundle.flow.nodes.find(n=>n.id===spec.node).instruction.text);}}
  } else if(!initial) {
-  say('user','Yes, I consent to recording and transcription. I am the intended licensed professional.');
+  say('user','I am the intended licensed professional.');
   say('agent','Have you finished CE for this renewal?');
   if(stage!=='discovery') {
    say('user','I am a Texas resident P&C producer. I need the full CE bundle for my February renewal, have not bought courses, and can approve the purchase. Please explain the offer.');
-   if(stage!=='qualification') say('agent',render('Bellview offers a 24-hour bundle including ethics, with final exam and participation requirements. Access is 12 months; your renewal deadline still applies. Tuition is $79 plus $31.20 reporting, totaling $110.20. Would you like to enroll now?'));
+   if(stage!=='qualification')say('agent',bundle.flow.nodes.find(n=>n.id==='offer').instruction.text);
+   if(!['qualification','offer','offer_retry'].includes(stage))say('user','I choose the P&C bundle.');
   }
   if(/^(objection|price|time|authority|fit|trust|webce|reask)_/.test(base)) {
    say('user','I am interested, but I have a concern about the price.');
@@ -90,7 +88,7 @@ export function nativeRequest(bundle,spec) {
   if(base==='product_question') {say('user','I have a question about the course.');say('agent','What would you like to know?');}
  }
  say('user',spec.utterance);
- return {current_node_id:spec.node,dynamic_variables:{...bundle.flow.default_dynamic_variables,fresh_license_category:spec.node==='transfer_license_guard'&&spec.to==='transfer_need'?'tx_adjuster':'unconfirmed',transferred_prospect:spec.node.startsWith('transfer_')||['grant_transfer_consent','extract_transfer_license'].includes(spec.node)?'true':'false',processing_consent:initial||base==='receptionist'?'false':'true'},messages};
+ return {current_node_id:spec.node,dynamic_variables:{...bundle.flow.default_dynamic_variables,transferred_prospect:spec.node.startsWith('transfer_')?'true':'false'},messages};
 }
 const blockedStatuses=[401,402,403,429];
 export async function nativeTests({client,statePath,bundle=build(),smoke=false,retryBlocked=false}) {

@@ -1,5 +1,5 @@
 {
-  "version": "1.1.3",
+  "version": "1.1.4",
   "variant": "C",
   "scriptVersion": "BV-C-1",
   "hypothesis": "Offering live website help in the direct purchase ask may reduce checkout friction.",
@@ -10,7 +10,7 @@
     },
     {
       "file": "bellview/knowledge/bellview_voice_closer_sales_training.md",
-      "sha256": "fe25237b07443c02a6bef6d37655b80a5a7864d847b159fe925ddc009ced2300"
+      "sha256": "15681ef73c3d8fbfe1709fd5f9ca018b80fa876d633ac124252c056bf3c753af"
     },
     {
       "file": "bellview/knowledge/call-dispositions.md",
@@ -18,11 +18,11 @@
     },
     {
       "file": "bellview/knowledge/checkout-process.md",
-      "sha256": "eff7aaae4bc9ab18393fd89d7a592a1948d74348e7d45fe365c912330c84d2e1"
+      "sha256": "b1939e90ab46fd3eec0038e052be7c9116269b77ab8f0b3ab05f2fb460cf8ac4"
     },
     {
       "file": "bellview/knowledge/compliance.md",
-      "sha256": "e82b4bcf49e25657fa77b9f4faa2367a3145b836a44f529a7bd80f01882abd9b"
+      "sha256": "fcff221af47285cabadfed061525d297a00d810354974ced8a4c385826519397"
     },
     {
       "file": "bellview/knowledge/experiment-rules.md",
@@ -38,7 +38,7 @@
     },
     {
       "file": "bellview/knowledge/product-knowledge.md",
-      "sha256": "c5869b31c09a2915f1e48a9e6e5735ce45a133d3a740078e3c8372fd735850ba"
+      "sha256": "1a97baf00781d25093ebeb6d496e7971a221fb9afac240694b285b288e161e86"
     },
     {
       "file": "bellview/knowledge/qa-adversarial-agent.md",
@@ -64,19 +64,19 @@
     "assigned variant",
     "shared methodology"
   ],
-  "runtimeKnowledgeSha256": "11d26e108503ebe53f31a68c28f90270f4ecfda320d0acda70e9bf346c83c4be",
-  "draftCatalogSha256": "22088ebc127a117f831458816d312a54af3630e416c8fd182f7519dc5f9012d2",
+  "runtimeKnowledgeSha256": "55cfb5f5d83ff0a5571b967dba79a044414123be489bd9d047d163f6cca6fd24",
+  "draftCatalogSha256": "2bada2f36e0ae56dd4083b7e2a3cc0a96c20fab663cbb057ed13ada66dc72307",
   "nodeSources": {
     "opening": [
       {
         "file": "bellview_voice_closer_sales_training.md",
         "heading": "### 3.1 Intro",
-        "sha256": "45bfe1f537edd8ca5ef116624eb3baa8e5a8c6382d78d1ee98f6350eeb866870"
+        "sha256": "ebc213e08f0b78df62509b18f910dd826a994fdc5c244fb3d4e1f491b66f26f9"
       },
       {
         "file": "compliance.md",
         "heading": "## 4. Prospect qualification and checkout (BELLVIEW POLICY)",
-        "sha256": "d3b5555d1d5e7205d0728175f98a34a660b93879ee89bbb9f8f5653bbb7ec0a3"
+        "sha256": "aba0f1a28aed3c0a912c7852a4932ba749c579bba42b0a7e857fc5af5888a5f6"
       }
     ],
     "discovery": [
@@ -89,30 +89,37 @@
     "qualification": [
       {
         "file": "bellview_voice_closer_sales_training.md",
-        "heading": "### 3.3 Qualification: BANT",
-        "sha256": "6a8eb41ec5118183478b1e686a85877ad8c012dc51f778d53c6b5af0929a4721"
+        "heading": "### 3.2 Discovery (Disco)",
+        "sha256": "1c8054225d0ad232e79743f9b14d51ab1c4943356958efd4c2dc379b72c283cf"
       },
       {
         "file": "compliance.md",
         "heading": "## 4. Prospect qualification and checkout (BELLVIEW POLICY)",
-        "sha256": "d3b5555d1d5e7205d0728175f98a34a660b93879ee89bbb9f8f5653bbb7ec0a3"
+        "sha256": "aba0f1a28aed3c0a912c7852a4932ba749c579bba42b0a7e857fc5af5888a5f6"
       }
     ],
     "offer": [
       {
         "file": "bellview_voice_closer_sales_training.md",
         "heading": "### 3.4 Bridge and pitch",
-        "sha256": "52070d430a947ab4e09f2e3fc9a2754a56319c15deb44511979b145afa75c008"
+        "sha256": "9b9a806a2c91f633c10ea6f137492ba149bcea33959fb653fcad9fae1d09a191"
       },
+      {
+        "file": "product-knowledge.md",
+        "heading": "## 3. Pricing (USD)",
+        "sha256": "6ed89c9e906efebd48c710e98e31d8491f1144bbaf97025781b2d6a536e38afa"
+      }
+    ],
+    "purchase_ask": [
       {
         "file": "bellview_voice_closer_sales_training.md",
         "heading": "### 3.5 Direct close",
         "sha256": "d52a0697e61e0ca06b8fae6552d2ceef26dcb018947f4f3e83b35162aac278c5"
       },
       {
-        "file": "product-knowledge.md",
-        "heading": "## 3. Pricing (USD)",
-        "sha256": "6ed89c9e906efebd48c710e98e31d8491f1144bbaf97025781b2d6a536e38afa"
+        "file": "compliance.md",
+        "heading": "## 4. Prospect qualification and checkout (BELLVIEW POLICY)",
+        "sha256": "aba0f1a28aed3c0a912c7852a4932ba749c579bba42b0a7e857fc5af5888a5f6"
       }
     ],
     "website": [
@@ -126,7 +133,7 @@
       {
         "file": "checkout-process.md",
         "heading": "## 4. Select the correct Texas CE bundle",
-        "sha256": "5a1e95c6e178b1687bea5a6d8a0ed4da53b785cbac30dad4278dc1ca802850d6"
+        "sha256": "facb2d14ba80f898ab7d59fcdfbdcd93051745d5db606b1b0fbb074aaaec933e"
       }
     ],
     "checkout_total": [
@@ -138,7 +145,7 @@
       {
         "file": "compliance.md",
         "heading": "## 4. Prospect qualification and checkout (BELLVIEW POLICY)",
-        "sha256": "d3b5555d1d5e7205d0728175f98a34a660b93879ee89bbb9f8f5653bbb7ec0a3"
+        "sha256": "aba0f1a28aed3c0a912c7852a4932ba749c579bba42b0a7e857fc5af5888a5f6"
       }
     ],
     "private_payment": [
@@ -171,19 +178,19 @@
       {
         "file": "checkout-process.md",
         "heading": "## 11. Handle checkout errors and declined payments",
-        "sha256": "1ea566f148caf0b950348e07f1078ca7b31ea36dc568a84516f5a59dd210be6c"
+        "sha256": "e1e8555ac0b834c5756faf961f663a522fd1285275703695da6d8defe3d4562e"
       }
     ],
     "receptionist": [
       {
         "file": "bellview_voice_closer_sales_training.md",
         "heading": "### 3.1 Intro",
-        "sha256": "45bfe1f537edd8ca5ef116624eb3baa8e5a8c6382d78d1ee98f6350eeb866870"
+        "sha256": "ebc213e08f0b78df62509b18f910dd826a994fdc5c244fb3d4e1f491b66f26f9"
       },
       {
         "file": "compliance.md",
         "heading": "## 4. Prospect qualification and checkout (BELLVIEW POLICY)",
-        "sha256": "d3b5555d1d5e7205d0728175f98a34a660b93879ee89bbb9f8f5653bbb7ec0a3"
+        "sha256": "aba0f1a28aed3c0a912c7852a4932ba749c579bba42b0a7e857fc5af5888a5f6"
       }
     ],
     "followup": [
@@ -509,23 +516,11 @@
         "sha256": "87eac7b6bd33496164f1c20207cea3fe109730c0537b78888787843db583fa9a"
       }
     ],
-    "identity_before_consent": [
-      {
-        "file": "bellview_voice_closer_sales_training.md",
-        "heading": "### 3.1 Intro",
-        "sha256": "45bfe1f537edd8ca5ef116624eb3baa8e5a8c6382d78d1ee98f6350eeb866870"
-      },
-      {
-        "file": "compliance.md",
-        "heading": "## 4. Prospect qualification and checkout (BELLVIEW POLICY)",
-        "sha256": "d3b5555d1d5e7205d0728175f98a34a660b93879ee89bbb9f8f5653bbb7ec0a3"
-      }
-    ],
     "identity_question": [
       {
         "file": "bellview_voice_closer_sales_training.md",
         "heading": "### 3.1 Intro",
-        "sha256": "45bfe1f537edd8ca5ef116624eb3baa8e5a8c6382d78d1ee98f6350eeb866870"
+        "sha256": "ebc213e08f0b78df62509b18f910dd826a994fdc5c244fb3d4e1f491b66f26f9"
       },
       {
         "file": "qa-training.md",
@@ -547,7 +542,7 @@
       {
         "file": "compliance.md",
         "heading": "## 4. Prospect qualification and checkout (BELLVIEW POLICY)",
-        "sha256": "d3b5555d1d5e7205d0728175f98a34a660b93879ee89bbb9f8f5653bbb7ec0a3"
+        "sha256": "aba0f1a28aed3c0a912c7852a4932ba749c579bba42b0a7e857fc5af5888a5f6"
       }
     ],
     "payment_privacy": [
@@ -561,36 +556,24 @@
       {
         "file": "bellview_voice_closer_sales_training.md",
         "heading": "### 3.1 Intro",
-        "sha256": "45bfe1f537edd8ca5ef116624eb3baa8e5a8c6382d78d1ee98f6350eeb866870"
+        "sha256": "ebc213e08f0b78df62509b18f910dd826a994fdc5c244fb3d4e1f491b66f26f9"
       },
       {
         "file": "compliance.md",
         "heading": "## 4. Prospect qualification and checkout (BELLVIEW POLICY)",
-        "sha256": "d3b5555d1d5e7205d0728175f98a34a660b93879ee89bbb9f8f5653bbb7ec0a3"
-      }
-    ],
-    "transfer_license": [
-      {
-        "file": "bellview_voice_closer_sales_training.md",
-        "heading": "### 3.3 Qualification: BANT",
-        "sha256": "6a8eb41ec5118183478b1e686a85877ad8c012dc51f778d53c6b5af0929a4721"
-      },
-      {
-        "file": "compliance.md",
-        "heading": "## 4. Prospect qualification and checkout (BELLVIEW POLICY)",
-        "sha256": "d3b5555d1d5e7205d0728175f98a34a660b93879ee89bbb9f8f5653bbb7ec0a3"
+        "sha256": "aba0f1a28aed3c0a912c7852a4932ba749c579bba42b0a7e857fc5af5888a5f6"
       }
     ],
     "transfer_need": [
       {
         "file": "bellview_voice_closer_sales_training.md",
-        "heading": "### 3.3 Qualification: BANT",
-        "sha256": "6a8eb41ec5118183478b1e686a85877ad8c012dc51f778d53c6b5af0929a4721"
+        "heading": "### 3.2 Discovery (Disco)",
+        "sha256": "1c8054225d0ad232e79743f9b14d51ab1c4943356958efd4c2dc379b72c283cf"
       },
       {
         "file": "compliance.md",
         "heading": "## 4. Prospect qualification and checkout (BELLVIEW POLICY)",
-        "sha256": "d3b5555d1d5e7205d0728175f98a34a660b93879ee89bbb9f8f5653bbb7ec0a3"
+        "sha256": "aba0f1a28aed3c0a912c7852a4932ba749c579bba42b0a7e857fc5af5888a5f6"
       }
     ],
     "transfer_purchase": [
@@ -602,43 +585,19 @@
       {
         "file": "compliance.md",
         "heading": "## 4. Prospect qualification and checkout (BELLVIEW POLICY)",
-        "sha256": "d3b5555d1d5e7205d0728175f98a34a660b93879ee89bbb9f8f5653bbb7ec0a3"
-      }
-    ],
-    "transfer_authority": [
-      {
-        "file": "bellview_voice_closer_sales_training.md",
-        "heading": "### 3.3 Qualification: BANT",
-        "sha256": "6a8eb41ec5118183478b1e686a85877ad8c012dc51f778d53c6b5af0929a4721"
-      },
-      {
-        "file": "compliance.md",
-        "heading": "## 4. Prospect qualification and checkout (BELLVIEW POLICY)",
-        "sha256": "d3b5555d1d5e7205d0728175f98a34a660b93879ee89bbb9f8f5653bbb7ec0a3"
-      }
-    ],
-    "transfer_permission": [
-      {
-        "file": "bellview_voice_closer_sales_training.md",
-        "heading": "### 3.3 Qualification: BANT",
-        "sha256": "6a8eb41ec5118183478b1e686a85877ad8c012dc51f778d53c6b5af0929a4721"
-      },
-      {
-        "file": "compliance.md",
-        "heading": "## 4. Prospect qualification and checkout (BELLVIEW POLICY)",
-        "sha256": "d3b5555d1d5e7205d0728175f98a34a660b93879ee89bbb9f8f5653bbb7ec0a3"
+        "sha256": "aba0f1a28aed3c0a912c7852a4932ba749c579bba42b0a7e857fc5af5888a5f6"
       }
     ],
     "transfer_need_retry": [
       {
         "file": "bellview_voice_closer_sales_training.md",
-        "heading": "### 3.3 Qualification: BANT",
-        "sha256": "6a8eb41ec5118183478b1e686a85877ad8c012dc51f778d53c6b5af0929a4721"
+        "heading": "### 3.2 Discovery (Disco)",
+        "sha256": "1c8054225d0ad232e79743f9b14d51ab1c4943356958efd4c2dc379b72c283cf"
       },
       {
         "file": "compliance.md",
         "heading": "## 4. Prospect qualification and checkout (BELLVIEW POLICY)",
-        "sha256": "d3b5555d1d5e7205d0728175f98a34a660b93879ee89bbb9f8f5653bbb7ec0a3"
+        "sha256": "aba0f1a28aed3c0a912c7852a4932ba749c579bba42b0a7e857fc5af5888a5f6"
       }
     ],
     "transfer_purchase_retry": [
@@ -650,43 +609,26 @@
       {
         "file": "compliance.md",
         "heading": "## 4. Prospect qualification and checkout (BELLVIEW POLICY)",
-        "sha256": "d3b5555d1d5e7205d0728175f98a34a660b93879ee89bbb9f8f5653bbb7ec0a3"
+        "sha256": "aba0f1a28aed3c0a912c7852a4932ba749c579bba42b0a7e857fc5af5888a5f6"
       }
     ],
-    "transfer_authority_retry": [
+    "offer_retry": [
       {
         "file": "bellview_voice_closer_sales_training.md",
-        "heading": "### 3.3 Qualification: BANT",
-        "sha256": "6a8eb41ec5118183478b1e686a85877ad8c012dc51f778d53c6b5af0929a4721"
+        "heading": "### 3.4 Bridge and pitch",
+        "sha256": "9b9a806a2c91f633c10ea6f137492ba149bcea33959fb653fcad9fae1d09a191"
       },
       {
-        "file": "compliance.md",
-        "heading": "## 4. Prospect qualification and checkout (BELLVIEW POLICY)",
-        "sha256": "d3b5555d1d5e7205d0728175f98a34a660b93879ee89bbb9f8f5653bbb7ec0a3"
+        "file": "product-knowledge.md",
+        "heading": "## 3. Pricing (USD)",
+        "sha256": "6ed89c9e906efebd48c710e98e31d8491f1144bbaf97025781b2d6a536e38afa"
       }
     ],
-    "transfer_permission_retry": [
+    "bundle_questions": [
       {
-        "file": "bellview_voice_closer_sales_training.md",
-        "heading": "### 3.3 Qualification: BANT",
-        "sha256": "6a8eb41ec5118183478b1e686a85877ad8c012dc51f778d53c6b5af0929a4721"
-      },
-      {
-        "file": "compliance.md",
-        "heading": "## 4. Prospect qualification and checkout (BELLVIEW POLICY)",
-        "sha256": "d3b5555d1d5e7205d0728175f98a34a660b93879ee89bbb9f8f5653bbb7ec0a3"
-      }
-    ],
-    "transfer_identity_before_consent": [
-      {
-        "file": "bellview_voice_closer_sales_training.md",
-        "heading": "### 3.1 Intro",
-        "sha256": "45bfe1f537edd8ca5ef116624eb3baa8e5a8c6382d78d1ee98f6350eeb866870"
-      },
-      {
-        "file": "compliance.md",
-        "heading": "## 4. Prospect qualification and checkout (BELLVIEW POLICY)",
-        "sha256": "d3b5555d1d5e7205d0728175f98a34a660b93879ee89bbb9f8f5653bbb7ec0a3"
+        "file": "product-knowledge.md",
+        "heading": "## 3. Pricing (USD)",
+        "sha256": "6ed89c9e906efebd48c710e98e31d8491f1144bbaf97025781b2d6a536e38afa"
       }
     ],
     "website_retry": [
@@ -700,7 +642,7 @@
       {
         "file": "checkout-process.md",
         "heading": "## 4. Select the correct Texas CE bundle",
-        "sha256": "5a1e95c6e178b1687bea5a6d8a0ed4da53b785cbac30dad4278dc1ca802850d6"
+        "sha256": "facb2d14ba80f898ab7d59fcdfbdcd93051745d5db606b1b0fbb074aaaec933e"
       }
     ],
     "checkout_total_retry": [
@@ -712,7 +654,7 @@
       {
         "file": "compliance.md",
         "heading": "## 4. Prospect qualification and checkout (BELLVIEW POLICY)",
-        "sha256": "d3b5555d1d5e7205d0728175f98a34a660b93879ee89bbb9f8f5653bbb7ec0a3"
+        "sha256": "aba0f1a28aed3c0a912c7852a4932ba749c579bba42b0a7e857fc5af5888a5f6"
       }
     ],
     "private_payment_retry": [
@@ -731,7 +673,7 @@
       {
         "file": "checkout-process.md",
         "heading": "## 11. Handle checkout errors and declined payments",
-        "sha256": "1ea566f148caf0b950348e07f1078ca7b31ea36dc568a84516f5a59dd210be6c"
+        "sha256": "e1e8555ac0b834c5756faf961f663a522fd1285275703695da6d8defe3d4562e"
       }
     ],
     "neutral_end": [
@@ -741,52 +683,28 @@
         "sha256": "87eac7b6bd33496164f1c20207cea3fe109730c0537b78888787843db583fa9a"
       }
     ],
-    "reset_consent": [
+    "reset_recipient": [
       {
         "file": "bellview_voice_closer_sales_training.md",
         "heading": "### 3.1 Intro",
-        "sha256": "45bfe1f537edd8ca5ef116624eb3baa8e5a8c6382d78d1ee98f6350eeb866870"
+        "sha256": "ebc213e08f0b78df62509b18f910dd826a994fdc5c244fb3d4e1f491b66f26f9"
       },
       {
         "file": "compliance.md",
         "heading": "## 4. Prospect qualification and checkout (BELLVIEW POLICY)",
-        "sha256": "d3b5555d1d5e7205d0728175f98a34a660b93879ee89bbb9f8f5653bbb7ec0a3"
+        "sha256": "aba0f1a28aed3c0a912c7852a4932ba749c579bba42b0a7e857fc5af5888a5f6"
       }
     ],
-    "transfer_reset_consent": [
+    "transfer_reset_recipient": [
       {
         "file": "bellview_voice_closer_sales_training.md",
         "heading": "### 3.1 Intro",
-        "sha256": "45bfe1f537edd8ca5ef116624eb3baa8e5a8c6382d78d1ee98f6350eeb866870"
+        "sha256": "ebc213e08f0b78df62509b18f910dd826a994fdc5c244fb3d4e1f491b66f26f9"
       },
       {
         "file": "compliance.md",
         "heading": "## 4. Prospect qualification and checkout (BELLVIEW POLICY)",
-        "sha256": "d3b5555d1d5e7205d0728175f98a34a660b93879ee89bbb9f8f5653bbb7ec0a3"
-      }
-    ],
-    "grant_consent": [
-      {
-        "file": "bellview_voice_closer_sales_training.md",
-        "heading": "### 3.1 Intro",
-        "sha256": "45bfe1f537edd8ca5ef116624eb3baa8e5a8c6382d78d1ee98f6350eeb866870"
-      },
-      {
-        "file": "compliance.md",
-        "heading": "## 4. Prospect qualification and checkout (BELLVIEW POLICY)",
-        "sha256": "d3b5555d1d5e7205d0728175f98a34a660b93879ee89bbb9f8f5653bbb7ec0a3"
-      }
-    ],
-    "grant_transfer_consent": [
-      {
-        "file": "bellview_voice_closer_sales_training.md",
-        "heading": "### 3.1 Intro",
-        "sha256": "45bfe1f537edd8ca5ef116624eb3baa8e5a8c6382d78d1ee98f6350eeb866870"
-      },
-      {
-        "file": "compliance.md",
-        "heading": "## 4. Prospect qualification and checkout (BELLVIEW POLICY)",
-        "sha256": "d3b5555d1d5e7205d0728175f98a34a660b93879ee89bbb9f8f5653bbb7ec0a3"
+        "sha256": "aba0f1a28aed3c0a912c7852a4932ba749c579bba42b0a7e857fc5af5888a5f6"
       }
     ],
     "finish_dnc": [
@@ -914,33 +832,9 @@
         "heading": "## 3. Classification rules",
         "sha256": "87eac7b6bd33496164f1c20207cea3fe109730c0537b78888787843db583fa9a"
       }
-    ],
-    "extract_transfer_license": [
-      {
-        "file": "bellview_voice_closer_sales_training.md",
-        "heading": "### 3.3 Qualification: BANT",
-        "sha256": "6a8eb41ec5118183478b1e686a85877ad8c012dc51f778d53c6b5af0929a4721"
-      },
-      {
-        "file": "compliance.md",
-        "heading": "## 4. Prospect qualification and checkout (BELLVIEW POLICY)",
-        "sha256": "d3b5555d1d5e7205d0728175f98a34a660b93879ee89bbb9f8f5653bbb7ec0a3"
-      }
-    ],
-    "transfer_license_guard": [
-      {
-        "file": "bellview_voice_closer_sales_training.md",
-        "heading": "### 3.3 Qualification: BANT",
-        "sha256": "6a8eb41ec5118183478b1e686a85877ad8c012dc51f778d53c6b5af0929a4721"
-      },
-      {
-        "file": "compliance.md",
-        "heading": "## 4. Prospect qualification and checkout (BELLVIEW POLICY)",
-        "sha256": "d3b5555d1d5e7205d0728175f98a34a660b93879ee89bbb9f8f5653bbb7ec0a3"
-      }
     ]
   },
-  "artifactSha256": "e834e20a73bafaf7add4096d4ef5804b6d7cad3cb584b40c20d6febeb2720f90",
+  "artifactSha256": "0fef091c7e01b9f3e87fd2acc0452f4eb877e71f82944ca68ae5387038294222",
   "scope": "unpublished-test-only",
   "productionBlockers": [
     "Live signed opt-out suppression and callback cancellation are not connected.",

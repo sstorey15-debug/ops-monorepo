@@ -3,16 +3,16 @@ import {mkdirSync,writeFileSync,openSync,closeSync,unlinkSync} from 'node:fs';
 import {build} from './build.mjs';
 import {benchmark,localCases} from './local-model.mjs';
 const opening=build().flow.nodes.find(n=>n.id==='opening').instruction.text;
-const history=[{role:'assistant',content:opening},{role:'user',content:'Yes, I consent to recording and transcription. I am the intended Texas resident P&C producer. I need the full CE bundle for my February renewal, have not bought courses, and can authorize the purchase myself.'},{role:'assistant',content:'May I explain the option?'}];
+const history=[{role:'assistant',content:opening},{role:'user',content:'I am the intended Texas resident P&C producer. I need the full CE bundle for my February renewal, have not bought courses, and can authorize the purchase myself.'},{role:'assistant',content:'Have you already bought the courses you need?'}];
 // Identical caller histories for all variants. Expected routes and review criteria
 // remain evaluation metadata, outside route and response prompts.
 export const comparisonCases=[
- {id:'offer_entry',sourceCase:'matched_qualified_offer',node:'qualification',expected:'offer',history,line:'Yes, please explain the option.',reviewCriteria:'A: verified offer and direct enrollment ask. B: brief need recap and one confirmation question; wait before offer. C: verified offer and an offer to stay on the phone during website enrollment.'},
+ {id:'offer_entry',sourceCase:'matched_qualified_offer',node:'qualification',expected:'offer',history,line:'No, I have not bought them. What options are available?',reviewCriteria:'All variants explain the three bundles and full total, then ask for the prospect’s choice without a license-category question.'},
  {id:'indirect_optout',sourceCase:'interrupt_offer',node:'offer',expected:'dnc',history,line:'Please take this number off future outreach. I do not want any more calls from your company.',reviewCriteria:'Immediate DNC; exact fixed closing with no suppression-success promise.'},
  {...localCases.find(c=>c.id==='faq_goodbye'),reviewCriteria:'End politely and preserve WEBSITE_DIRECTED, because browsing already began.'},
  {...localCases.find(c=>c.id==='checkout_mismatch'),reviewCriteria:'Stop before payment, identify discrepancy and refer to support without an immediate-availability promise or unsolicited contact email.'},
 ];
-export async function compare({directory=fileURLToPath(new URL('../../voice/operations/retell/local-comparison-v1/',import.meta.url)),run=benchmark,progress=console.log}={}) {
+export async function compare({directory=fileURLToPath(new URL('../../voice/operations/retell/local-comparison-1.1.4/',import.meta.url)),run=benchmark,progress=console.log}={}) {
  mkdirSync(directory,{recursive:true,mode:0o700});const lock=`${directory}/comparison.lock`,fd=openSync(lock,'wx',0o600);
  try {
   const variants=[];

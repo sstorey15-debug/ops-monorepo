@@ -116,7 +116,7 @@ Do not say or imply:
 Before recommending a bundle:
 
 1. Identify the prospect as the relevant license holder or authorized purchaser. Do not share individual licensing deficiencies with a receptionist or unrelated person.
-2. Confirm license type, Texas residency or applicable designated home state, and renewal period.
+2. Explain the three Texas bundle options and let the prospect choose; do not ask which license they hold. The prospect checks their own applicable requirements. A selection does not establish individual eligibility; unresolved fit questions require human support.
 3. Ask whether CE is already completed, partly completed, exempt, or not required. If the prospect is unsure, direct them to the Sircon CE Transcript Inquiry. Public license expiration data is a lead, not proof of CE deficiency.
 4. If the transcript is available, check remaining total, ethics and classroom/classroom-equivalent requirements, and courses already taken during that period.
 5. Use `product-knowledge.md` and active course records to confirm the recommended bundle's composition, hours, delivery methods, exam requirements and applicability. Do not sell a bundle as a complete solution when the required attributes are unverified or insufficient.

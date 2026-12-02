@@ -38,13 +38,13 @@ for(const variant of ['A','B','C']) {
   assert.ok(!b.agent.post_call_analysis_data.find(f=>f.name==='disposition').choices.includes('SALE'));
  });
 }
-test('disclosure, consent reset on transfer, privacy and global stop priority',()=>{
+test('Stephen opening, automatic discovery, recipient reset and global stop priority',()=>{
  const {flow}=build(), by=Object.fromEntries(flow.nodes.map(n=>[n.id,n]));
- assert.equal(flow.start_node_id,'reset_consent');assert.equal(by.opening.instruction.type,'static_text');
- assert.match(by.opening.instruction.text,/AI assistant.*Bellview.*recorded and transcribed/);
- assert.equal(by.opening.edges[0].destination_node_id,'grant_consent');
- assert.equal(by.receptionist.edges[0].destination_node_id,'transfer_reset_consent');
- assert.deepEqual(by.product_question.global_node_setting.condition.equations,[{left:'{{processing_consent}}',operator:'==',right:'true'}]);
+ assert.equal(flow.start_node_id,'reset_recipient');assert.equal(by.opening.instruction.type,'static_text');
+ assert.match(by.opening.instruction.text,/Stephen Storey.*Bellview.*recorded and transcribed/);
+ assert.equal(by.opening.skip_response_edge.destination_node_id,'discovery');assert.equal(by.opening.edges.length,0);assert.doesNotMatch(by.opening.instruction.text,/AI assistant|\?|consent|permission/i);
+ assert.equal(by.receptionist.edges[0].destination_node_id,'transfer_reset_recipient');
+ assert.equal(typeof by.product_question.global_node_setting.condition,'string');assert.equal(flow.default_dynamic_variables.processing_consent,undefined);
  for(const id of ['dnc','declined','wrong_number','support','payment_privacy']) assert.ok(by[id].global_node_setting);
  assert.equal(by.dnc.else_edge.destination_node_id,'finish_dnc');
  assert.match(by.declined.global_node_setting.condition,/ordinary goodbye.*not NOT_INTERESTED/);
@@ -65,10 +65,10 @@ test('variant changes are isolated; disclosures, prices, voice and all other gra
  const a=build('A'),b=build('B'),c=build('C');
  for(const other of [b,c]) {
   assert.equal(other.agent.voice_id,a.agent.voice_id);
-  for(const n of a.flow.nodes.filter(n=>n.id!=='offer')) assert.deepEqual(other.flow.nodes.find(o=>o.id===n.id),n);
+  for(const n of a.flow.nodes.filter(n=>n.id!=='purchase_ask')) assert.deepEqual(other.flow.nodes.find(o=>o.id===n.id),n);
  }
- assert.match(b.flow.nodes.find(n=>n.id==='offer').instruction.text,/recap/);
- assert.match(c.flow.nodes.find(n=>n.id==='offer').instruction.text,/stay on the phone/);
+ assert.match(b.flow.nodes.find(n=>n.id==='purchase_ask').instruction.text,/recap/);
+ assert.match(c.flow.nodes.find(n=>n.id==='purchase_ask').instruction.text,/stay on the phone/);
 });
 test('invalid edges, unreachable nodes and edited artifacts fail validation',()=>{
  for(const change of [b=>b.flow.nodes[1].edges[0].destination_node_id='missing',b=>b.flow.nodes.push({...b.flow.nodes[0],id:'orphan'}),b=>b.flow.global_prompt='tampered']) {
@@ -144,9 +144,9 @@ test('native coverage cannot be inferred from text or vendor pass verdicts',()=>
  fake.transcript_snapshot.messages[0].role='node_transition';
  const evidence=branchEvidence(b,cases,[fake],bindings);assert.equal(evidence.observedEdges,1);assert.equal(evidence.status,'unverified');assert.ok(!evidence.missingCases.includes('edge_discovery_0'));
 });
-test('safety globals use the documented minimum cooldown; commercial FAQ requires native consent',()=>{
+test('safety globals use the documented minimum cooldown; commercial FAQ has no consent gate',()=>{
  const {flow}=build();for(const id of ['dnc','declined','support','payment_privacy']) assert.equal(flow.nodes.find(n=>n.id===id).global_node_setting.cool_down,1);
- assert.ok(scenarios().some(s=>s.id==='qa_preconsent_price'));assert.ok(scenarios().some(s=>s.id==='qa_repeated_privacy'));
+ assert.ok(scenarios().some(s=>s.id==='qa_early_price'));assert.ok(scenarios().some(s=>s.id==='qa_repeated_privacy'));
 });
 
 test('unbounded ordinary cycle and mismatched source prices fail closed',async()=>{
@@ -193,25 +193,18 @@ test('critical stop wording is static and secret exposure cannot resume sales',(
  assert.match(security.transition_condition.prompt,/Apply the relevant stop immediately/);
  assert.doesNotMatch(security.transition_condition.prompt,/no .*safety stop/);
 });
-test('identity interruption retains consent without repeating opening or bypassing staff routing',()=>{
- const b=build(),by=Object.fromEntries(b.flow.nodes.map(n=>[n.id,n]));
- assert.equal(by.identity_before_consent.global_node_setting.condition.equations[0].right,'false');
- assert.equal(by.identity_question.global_node_setting.condition.equations[0].right,'true');
- assert.equal(by.identity_before_consent.global_node_setting.go_back_conditions,undefined);
- const consent=by.identity_before_consent.edges.find(e=>e.destination_node_id==='grant_consent');
- assert.match(consent.transition_condition.prompt,/intended licensed prospect rather than staff/);
- assert.ok(by.identity_before_consent.edges.some(e=>e.destination_node_id==='receptionist'));
- assert.ok(by.identity_before_consent.edges.some(e=>e.destination_node_id==='staff_end'));
- assert.ok(by.identity_before_consent.edges.some(e=>e.destination_node_id==='neutral_end'));
+test('identity interruptions answer truthfully without reinstating a consent gate',()=>{
+ const {flow}=build(),by=Object.fromEntries(flow.nodes.map(n=>[n.id,n]));
+ assert.equal(by.identity_before_consent,undefined);assert.equal(by.transfer_identity_before_consent,undefined);assert.match(by.identity_question.instruction.text,/If asked whether you are human, AI or automated/);assert.equal(typeof by.identity_question.global_node_setting.condition,'string');
  for(const id of ['identity_question','product_question','payment_privacy']) {
   for(const to of ['checkout_incomplete','website_directed','interested','neutral_end']) assert.ok(by[id].edges.some(e=>e.destination_node_id===to),`${id} needs departure ${to}`);
   assert.match(by[id].global_node_setting.go_back_conditions[0].transition_condition.prompt,/no goodbye\/end request, DNC, refusal, callback request or safety stop/);
  }
 });
-test('native fixtures establish relevant stage and preserve staff and consent boundaries',()=>{
+test('native fixtures establish relevant stage and preserve staff and recipient boundaries',()=>{
  const bundle=build(),cases=nativeCases(bundle),spec=node=>cases.find(c=>c.node===node);
  const staff=nativeRequest(bundle,spec('receptionist'));
- assert.equal(staff.dynamic_variables.processing_consent,'false');
+ assert.equal(staff.dynamic_variables.processing_consent,undefined);
  assert.doesNotMatch(JSON.stringify(staff.messages),/I am a Texas resident P&C|correct bundle.*total/);
  const checkout=JSON.stringify(nativeRequest(bundle,spec('private_payment')).messages);
  assert.match(checkout,/selected the matching Texas P&C bundle/);assert.match(checkout,/all material terms are clear/);

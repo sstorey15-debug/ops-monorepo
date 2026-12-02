@@ -1,5 +1,5 @@
 {
-  "agent_name": "Bellview CE TEST A v1.1.3",
+  "agent_name": "Bellview CE TEST A v1.1.4",
   "voice_id": "11labs-Adrian",
   "language": "en-US",
   "interruption_sensitivity": 0.9,
@@ -48,9 +48,14 @@
       "description": "Exactly one Bellview outcome. Prefer the terminal bv_disposition collected variable when supported by the transcript; never override a recorded DNC. Preserve the furthest established stage on ordinary goodbye. DNC overrides every outcome. Explicit callback request = FOLLOW_UP, but do not claim booked. Customer-reported payment = CHECKOUT_STARTED, never SALE. Keep established outcome after hangup; UNKNOWN for insufficient evidence. Use canonical definitions in the global prompt."
     },
     {
+      "type": "string",
+      "name": "dnc_request_note",
+      "description": "For a real do-not-call request, provide a short factual note recording the request. Do not claim external suppression was completed. Otherwise return an empty string."
+    },
+    {
       "type": "boolean",
       "name": "do_not_call",
-      "description": "True only for an actual request for no future calls/removal/revoked contact permission, not a quoted hypothetical. DNC overrides every outcome."
+      "description": "True when the native bv_disposition is DNC or the recipient actually requests no future calls/removal/revokes contact permission. Never for a quoted hypothetical. DNC overrides every outcome."
     },
     {
       "type": "boolean",
@@ -98,7 +103,7 @@
         "other",
         "unknown"
       ],
-      "description": "License category stated by the prospect; unknown when absent. Do not infer from the lead list."
+      "description": "License category voluntarily stated by the current prospect; unknown when absent. Never infer it from bundle choice, staff statements or the lead list. Do not ask for it."
     },
     {
       "type": "enum",
@@ -133,7 +138,7 @@
         "TX_LH",
         "unknown"
       ],
-      "description": "Bundle actually selected, not merely mentioned or suggested."
+      "description": "Bundle personally chosen by the current prospect after any transfer, not staff’s choice and not merely mentioned or suggested. Never derive choice from license category."
     },
     {
       "type": "enum",

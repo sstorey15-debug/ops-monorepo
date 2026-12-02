@@ -150,34 +150,29 @@
     "privateReview": "voice/operations/retell/local-comparison-v1/review.json"
   },
   "localCandidate": {
-    "version": "1.1.3",
-    "artifactSha256": "cdc2795849c429b6306a1840d038f55e8ab90e35d6aaf190beed0f3b621fd644",
-    "nodes": 91,
-    "explicitTransitions": 232,
-    "globalEntryConditions": 19,
+    "version": "1.1.4",
+    "artifactSha256": "f09c412a7d9be3af58a506b896142ae25f4273c2f6e8e3492940f2f377a1e20a",
+    "nodes": 83,
     "deployed": false,
-    "retellRequests": 0,
+    "retellInferenceRequests": 0,
     "cloudModelRequests": 0,
-    "offlineTests": 150,
+    "offlineTests": 154,
     "repositoryGuards": 46,
-    "behavioralStatus": "Two targeted findings resolved in local component checks; not call ready",
+    "operationsAndKitTests": 133,
+    "behavioralStatus": "Fresh local broad and journey retest in progress; no current pass certification",
     "changes": [
-      "Vague transferred-recipient agreement extracts unconfirmed and ends at support.",
-      "New personal Adjuster answer overrides earlier staff P&C context and advances.",
-      "Four subsequent qualification steps match; saved generated offer uses Adjuster facts.",
-      "Requested email is static stephen@bellviewce.com; default support stays website-only; opt-out takes priority."
+      "Stephen Storey introduction; no opening AI identification or conversation/recording consent question; direct AI questions answered truthfully.",
+      "Explain three bundles and let current prospect choose without asking license category.",
+      "Vague agreement asks choice or questions; general questions have a continuation.",
+      "Explicit individual eligibility verification goes to support, including combined need/purchase statements.",
+      "DNC overrides support/email, records request note and ends call.",
+      "Requested contact email is stephen@bellviewce.com."
     ],
-    "routingCasesCovered": 9,
-    "routeMatches": 9,
-    "freshRoutingCases": 2,
-    "freshFullContextExtractions": 2,
-    "unchangedInputRoutingEvidence": 7,
-    "privateReview": "voice/operations/retell/local-license-gate-v2/review.json",
-    "openSeparateFinding": "Earlier B recap-first failure remains open.",
+    "privateReview": "voice/operations/retell/local-lead-readiness-1.1.4/",
     "limitations": [
-      "Local Qwen approximation, not native Retell or audio validation.",
-      "Category recognition still depends on model interpretation.",
-      "Earlier B recap-first failure remains open."
+      "Local Qwen approximation, not native Retell/audio validation.",
+      "Historical broad 20/24 routing result predates these fixes and remains preserved.",
+      "Live Sites webhook receipt verified separately; suppression/callback cancellation not yet established."
     ]
   },
   "priorLocalCandidates": [
@@ -210,6 +205,48 @@
         "Explicit support-email request still receives website-only referral.",
         "Earlier B recap-first behavior remains unaddressed; model testing here uses A."
       ]
+    },
+    {
+      "version": "1.1.3",
+      "artifactSha256": "cdc2795849c429b6306a1840d038f55e8ab90e35d6aaf190beed0f3b621fd644",
+      "nodes": 91,
+      "explicitTransitions": 232,
+      "globalEntryConditions": 19,
+      "deployed": false,
+      "retellRequests": 0,
+      "cloudModelRequests": 0,
+      "offlineTests": 150,
+      "repositoryGuards": 46,
+      "behavioralStatus": "Two targeted findings resolved in local component checks; not call ready",
+      "changes": [
+        "Vague transferred-recipient agreement extracts unconfirmed and ends at support.",
+        "New personal Adjuster answer overrides earlier staff P&C context and advances.",
+        "Four subsequent qualification steps match; saved generated offer uses Adjuster facts.",
+        "Requested email is static stephen@bellviewce.com; default support stays website-only; opt-out takes priority."
+      ],
+      "routingCasesCovered": 9,
+      "routeMatches": 9,
+      "freshRoutingCases": 2,
+      "freshFullContextExtractions": 2,
+      "unchangedInputRoutingEvidence": 7,
+      "privateReview": "voice/operations/retell/local-license-gate-v2/review.json",
+      "openSeparateFinding": "Earlier B recap-first failure remains open.",
+      "limitations": [
+        "Local Qwen approximation, not native Retell or audio validation.",
+        "Category recognition still depends on model interpretation.",
+        "Earlier B recap-first failure remains open."
+      ]
     }
-  ]
+  ],
+  "webhookVerification": {
+    "status": "live-receipt-and-unauthenticated-rejection-verified; suppression-unverified",
+    "source": "Sites version 2, distinct from Node receiver branch",
+    "endpoint": "https://bellview-ce-operations.sstorey15.chatgpt.site/api/webhooks/retell",
+    "observedEventType": "call_started",
+    "observedTestEventCount": 1,
+    "observedDeliveries": 6,
+    "nodeReceiverTests": 23,
+    "nodeReceiverTestsApplyToLiveSite": false,
+    "retellCreditsUsed": false
+  }
 }

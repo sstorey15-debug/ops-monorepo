@@ -38,9 +38,9 @@ The objective is a successfully paid order, not a website visit, verbal commitme
 
 **Suggested dialogue:**
 
-> You're renewing your Texas [license type], correct? Select the [bundle name] option.
+> You chose the [bundle name] option. Please select that bundle on the page.
 
-Confirm the state and license type before the prospect proceeds. If the prospect holds multiple licenses or has unusual CE requirements, use the approved product and compliance references. Do not assume multiple bundles are necessary or that one bundle satisfies every requirement. Escalate unresolved eligibility questions.
+Confirm that the page displays the bundle the prospect chose, without asking their license category. If the prospect holds multiple licenses or has unusual CE requirements, use the approved product and compliance references. Do not assume multiple bundles are necessary or that one bundle satisfies every requirement. Escalate unresolved eligibility questions.
 
 ## 5. Explain the price and reporting fee
 
@@ -145,7 +145,7 @@ Transactional receipts and enrollment emails sent by the platform are separate f
 | Situation | Required response |
 | --- | --- |
 | Website will not load | Confirm the domain; suggest refreshing or using another browser if convenient. |
-| Incorrect bundle | Stop before payment; return to bundle selection and confirm license type. |
+| Incorrect bundle | Stop before payment; return to bundle selection and confirm their chosen product. |
 | Incorrect total | Stop and verify approved pricing; escalate unresolved discrepancies. |
 | Required field error | Ask the prospect to review the field and its instructions without reading sensitive information aloud. |
 | Card declined | Explain that payment was not accepted if confirmed; allow the prospect to contact their bank or choose another available payment method voluntarily. |

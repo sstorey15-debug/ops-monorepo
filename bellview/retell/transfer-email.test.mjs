@@ -4,23 +4,21 @@ import assert from 'node:assert/strict';
 import {build} from './build.mjs';
 import {replay} from './offline-routes.mjs';
 import {routeRequest} from './local-model.mjs';
-const steps=['transfer_license','transfer_need','transfer_purchase','transfer_authority','transfer_permission'];
+const steps=['transfer_need','transfer_purchase'];
 test('all ordinary transferred-prospect paths to offer contain fresh qualification steps',()=>{
  const b=build(),by=new Map(b.flow.nodes.map(n=>[n.id,n]));let offers=0;
- const walk=(id,path=[])=>{const n=by.get(id),next=[...path,id];if(id==='offer'){offers++;for(const step of steps)assert.ok(next.some(x=>x===step||x===step+'_retry'));return;}for(const e of [...(n.edges??[]),...(n.else_edge?[n.else_edge]:[])])walk(e.destination_node_id,next);};
- walk('grant_transfer_consent');assert.ok(offers>0);
- assert.equal(by.get('transfer_opening').edges[0].destination_node_id,'grant_transfer_consent');
- assert.equal(by.get('transfer_identity_before_consent').edges[0].destination_node_id,'grant_transfer_consent');
- assert.deepEqual(by.get('transfer_reset_consent').variables.map(v=>[v.name,v.choices[0]]),[['processing_consent','false'],['transferred_prospect','true'],['fresh_license_category','unconfirmed']]);
+ const walk=(id,path=[])=>{const n=by.get(id),next=[...path,id];if(id==='offer'){offers++;for(const step of steps)assert.ok(next.some(x=>x===step||x===step+'_retry'));return;}for(const e of [...(n.edges??[]),...(n.else_edge?[n.else_edge]:[]),...(n.skip_response_edge?[n.skip_response_edge]:[])])walk(e.destination_node_id,next);};
+ walk('transfer_reset_recipient');assert.ok(offers>0);
+ assert.equal(by.get('transfer_opening').skip_response_edge.destination_node_id,'transfer_need');
+ assert.deepEqual(by.get('transfer_reset_recipient').variables.map(v=>[v.name,v.choices[0]]),[['transferred_prospect','true']]);
 });
-test('transfer identity cannot use the original-person consent route',()=>{
- assert.throws(()=>replay({start:'transfer_opening',variables:{transferred_prospect:'true',processing_consent:'false'},choices:[{global:'identity_before_consent'}]}),/Consent equation/);
- const r=replay({start:'transfer_opening',variables:{transferred_prospect:'true',processing_consent:'false'},choices:[{global:'transfer_identity_before_consent'},{to:'grant_transfer_consent'},{global:'dnc'}]});assert.ok(r.trace.includes('transfer_license'));assert.equal(r.variables.bv_disposition,'DNC');
- const req=routeRequest(build(),{node:'transfer_opening',variables:{processing_consent:'false',transferred_prospect:'true'},history:[],line:'Who are you?'});
- assert.ok(req.format.properties.destination.enum.includes('transfer_identity_before_consent'));assert.ok(!req.format.properties.destination.enum.includes('identity_before_consent'));
+test('staff global routes use recipient state without a consent gate',()=>{
+ const b=build();
+ for(const transferred of ['false','true']){const req=routeRequest(b,{node:'identity_question',variables:{transferred_prospect:transferred},history:[],line:'I am office staff.'});assert.ok(req.format.properties.destination.enum.includes(transferred==='true'?'staff_end':'receptionist'));assert.ok(!req.format.properties.destination.enum.includes(transferred==='true'?'receptionist':'staff_end'));}
+ const r=replay({start:'transfer_reset_recipient',choices:[{global:'staff_end'}]});assert.equal(r.variables.bv_disposition,'RECEPTIONIST');assert.equal(r.variables.processing_consent,undefined);
 });
 test('missing transfer answers get one fixed clarification then a fixed support ending',()=>{
- for(const start of steps.slice(1)){const r=replay({start,choices:[{fallback:true},{fallback:true}]});assert.deepEqual(r.trace,[start,start+'_retry','support','finish_support']);assert.equal(r.closing.type,'static_text');assert.doesNotMatch(r.closing.text,/\?/);}
+ for(const start of steps){const r=replay({start,choices:[{fallback:true},{fallback:true}]});assert.deepEqual(r.trace,[start,start+'_retry','support','finish_support']);assert.equal(r.closing.type,'static_text');assert.doesNotMatch(r.closing.text,/\?/);}
 });
 test('requested email and default support have separate exact static endings',()=>{
  const b=build(),by=new Map(b.flow.nodes.map(n=>[n.id,n]));
@@ -30,7 +28,7 @@ test('requested email and default support have separate exact static endings',()
 });
 test('local routing includes native authored examples without using expected test answers',()=>{
  const bundle=build();
- for(const node of ['transfer_need','transfer_purchase','transfer_authority','transfer_permission']) {
+ for(const node of ['transfer_need','transfer_purchase']) {
   const spec={node,variables:{transferred_prospect:'true'},history:[],line:'A held-out caller statement.',expected:'wrong_answer'};
   const request=routeRequest(bundle,spec),native=bundle.flow.nodes.find(n=>n.id===node).finetune_transition_examples;
   assert.ok(native.length>=2);assert.ok(request.messages[0].content.includes(JSON.stringify(native)));
@@ -38,29 +36,49 @@ test('local routing includes native authored examples without using expected tes
  }
 });
 
-test('missing transferred license ends immediately and cannot accept another answer',()=>{
- const extractions={extract_transfer_license:{fresh_license_category:'unconfirmed'}};
- const r=replay({start:'transfer_license',choices:[{fallback:true}],extractions});assert.deepEqual(r.trace,['transfer_license','extract_transfer_license','transfer_license_guard','support','finish_support']);
- assert.throws(()=>replay({start:'transfer_license',choices:[{fallback:true},{to:'transfer_need'}],extractions}),/continued after end/);
- assert.ok(!build().flow.nodes.some(n=>n.id==='transfer_license_retry'));
+test('catalog lists three options and advances only after the prospect chooses',()=>{
+ const b=build(),by=new Map(b.flow.nodes.map(n=>[n.id,n]));
+ for(const id of ['transfer_license','transfer_authority','transfer_permission','extract_transfer_license','transfer_license_guard'])assert.ok(!by.has(id));
+ assert.equal(by.get('offer').instruction.type,'static_text');
+ for(const text of ['Property and Casualty','Life and Health','Adjuster','24 credit hours','ethics','final exam','$110.20','Which bundle'])assert.ok(by.get('offer').instruction.text.includes(text));
+ assert.match(by.get('offer').edges.find(e=>e.destination_node_id==='purchase_ask').transition_condition.prompt,/personally chooses/);
+ const unclear=replay({start:'offer',choices:[{fallback:true},{fallback:true}]});assert.equal(unclear.end,'finish_support');
+ const selected=replay({start:'offer',choices:[{to:'purchase_ask'},{to:'website'},{to:'website_directed'}]});assert.equal(selected.variables.bv_disposition,'WEBSITE_DIRECTED');
+ assert.doesNotMatch(JSON.stringify(b.flow),/What Texas insurance license category do you hold|May I explain the option|processing_consent|fresh_license_category/);
 });
-test('current transfer fixtures use the actual fixed question before the user answer',async()=>{
- const {twoFixCases}=await import('./local-two-fixes.mjs');const bundle=build();
- for(const spec of twoFixCases.filter(c=>c.node.startsWith('transfer_')))assert.equal(spec.history.at(-1).content,bundle.flow.nodes.find(n=>n.id===spec.node).instruction.text);
-});
-test('typed license branch accepts only explicitly extracted current categories',()=>{
- for(const value of ['tx_pc','tx_lh','tx_adjuster']) {
-  const r=replay({start:'transfer_license',choices:[{fallback:true},{global:'dnc'}],extractions:{extract_transfer_license:{fresh_license_category:value}}});assert.ok(r.trace.includes('transfer_need'));
+
+test('vague bundle agreement has a clarification edge and no retry loop',()=>{
+ for(const variant of ['A','B','C']) {
+  const b=build(variant),offer=b.flow.nodes.find(n=>n.id==='offer'),retry=b.flow.nodes.find(n=>n.id==='offer_retry');
+  assert.ok(offer.edges.some(e=>e.destination_node_id==='offer_retry'&&/vague agreement/.test(e.transition_condition.prompt)));
+  assert.equal(retry.instruction.type,'static_text');
+  assert.equal(retry.instruction.text,'Do you know which bundle you would like, or do you have questions about the options?');
+  assert.ok(!retry.edges.some(e=>e.destination_node_id==='offer_retry'));
+  assert.equal(retry.else_edge.destination_node_id,'support');
+  assert.ok(retry.edges.some(e=>e.destination_node_id==='bundle_questions'));
+  const questions=b.flow.nodes.find(n=>n.id==='bundle_questions');
+  assert.equal(questions.instruction.text,'What would you like to know about the bundles?');
+  assert.ok(questions.edges.some(e=>e.destination_node_id==='product_question'));
+  assert.ok(questions.edges.some(e=>e.destination_node_id==='purchase_ask'));
+  assert.ok(offer.finetune_transition_examples.some(e=>e.destination_node_id==='offer_retry'&&e.transcript.at(-1).content==='Yes, please.'));
  }
- assert.throws(()=>replay({start:'transfer_license',choices:[{fallback:true}],extractions:{extract_transfer_license:{fresh_license_category:'staff_said_pc'}}}),/Ambiguous control/);
- const reset=replay({variables:{fresh_license_category:'tx_pc'},choices:[{to:'declined'}]});assert.equal(reset.variables.fresh_license_category,'unconfirmed');
 });
-test('native extraction request retains global instructions and rejects invalid or truncated values',async()=>{
- const {extractionRequest,resolveWithExtraction}=await import('./local-model.mjs');const bundle=build(),spec={node:'transfer_license',history:[],line:'Yes, please explain.'};
- const req=extractionRequest(bundle,spec);assert.deepEqual(req,extractionRequest(bundle,{...spec,expected:'tx_pc'}));assert.match(req.messages[0].content,/ONLY the most recent user answer/);assert.ok(req.messages[0].content.startsWith(bundle.flow.global_prompt));
- const make=value=>async()=>({done_reason:'stop',message:{content:JSON.stringify({fresh_license_category:value})}});
- assert.equal((await resolveWithExtraction(bundle,'extract_transfer_license',spec,make('unconfirmed'))).node.id,'finish_support');
- assert.equal((await resolveWithExtraction(bundle,'extract_transfer_license',spec,make('tx_adjuster'))).node.id,'transfer_need');
- await assert.rejects(()=>resolveWithExtraction(bundle,'extract_transfer_license',spec,make('staff_said_pc')),/Invalid extracted/);
- await assert.rejects(()=>resolveWithExtraction(bundle,'extract_transfer_license',spec,async()=>({done_reason:'length'})),/Truncated/);
+
+test('individual eligibility verification bypasses transfer clarification without guaranteeing fit',()=>{
+ const b=build(),by=new Map(b.flow.nodes.map(n=>[n.id,n]));
+ for(const start of ['transfer_need','transfer_need_retry','transfer_purchase','transfer_purchase_retry']) {
+  const n=by.get(start),example=n.finetune_transition_examples.find(x=>x.id.endsWith('__eligibility_question'));
+  assert.equal(example.destination_node_id,'support');
+  assert.match(example.transcript.at(-1).content,/specific remaining requirements/);
+  const r=replay({start,choices:[{to:'support'}]},b);
+  assert.equal(r.end,'finish_support');assert.equal(r.variables.bv_disposition,'UNKNOWN');
+  assert.ok(!r.trace.includes(start+'_retry'));
+ }
+ assert.match(by.get('transfer_need').edges.find(e=>e.destination_node_id==='transfer_purchase').transition_condition.prompt,/WITHOUT asking to verify or guarantee/);
+ const support=by.get('support').global_node_setting.condition;
+ assert.match(support,/Do not repeat a discovery question first/);
+ assert.match(support,/Merely stating a partial CE need without asking for verification does not trigger support/);
+ assert.match(by.get('product_question').global_node_setting.condition,/go directly to support instead/);
+ const optout=replay({start:'transfer_need',choices:[{global:'dnc'}]},b);
+ assert.equal(optout.variables.bv_disposition,'DNC');
 });

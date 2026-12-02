@@ -26,11 +26,11 @@ test('comparison stops if the local model changes between scripts',async t=>{
  await assert.rejects(()=>compare({directory,progress:()=>{},run:async()=>({modelDigest:String(count++),ollamaVersion:'same',summary:{},results:[]})}),/changed during comparison/);assert.equal(count,2);
 });
 
-test('direct offer checks isolate script wording without supplying a target answer',async()=>{
+test('direct purchase-ask checks isolate script wording without supplying a target answer',async()=>{
  const {offerRequest}=await import('./local-offers.mjs');
  const requests=['A','B','C'].map(v=>offerRequest(build(v)));
  for(const request of requests.slice(1)) assert.deepEqual(request.messages.slice(1),requests[0].messages.slice(1));
- assert.match(requests[1].messages[0].content,/First recap.*wait for confirmation/);
+ assert.match(requests[1].messages[0].content,/First recap.*Wait for confirmation/);
  assert.match(requests[2].messages[0].content,/stay on the phone/);
  for(const request of requests) {assert.equal(request.format.properties.destination,undefined);assert.equal(request.options.num_predict,256);}
 });

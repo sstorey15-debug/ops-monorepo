@@ -36,7 +36,7 @@ Suggested answer: "The bundle is $79, and the Texas completion reporting fee is 
 
 All three bundles include ethics. The owner confirmed that ethics credit hours vary by bundle. Exact ethics and general credit allocations have not yet been supplied; do not quote a specific allocation or assume that all bundles have four ethics hours. Historical records show six 4-hour courses per bundle, but historical credit designations are not authoritative for current allocations. The owner confirmed that P&C course 149084 (Risk Analysis & Underwriting) is the sixth course, not Claims Process for Producers. The other course mappings are retained from the archived catalog pending live LMS reconciliation.
 
-Ask which Texas license the prospect holds and whether any CE has already been completed. Do not assume that a person with multiple licenses needs multiple bundles. Do not promise eligibility for specialty training, nonresident requirements, duplicate course credit, reinstatement or exemptions. Refer unusual situations to support.
+Explain the P&C, Life & Health and Adjuster bundle options, ask whether CE has already been completed or purchased, and let the prospect choose a bundle. Do not ask which license they hold or infer their license from their choice. Do not assume that a person with multiple licenses needs multiple bundles. Do not promise eligibility for specialty training, nonresident requirements, duplicate course credit, reinstatement or exemptions. Refer unusual situations to support.
 
 ## 5. Twelve-course reference catalog
 
@@ -71,10 +71,10 @@ The three historical bundle configurations contain 12 unique course IDs because 
 
 ## 7. Enrollment and live-call closing
 
-1. Confirm the prospect's license category and CE needs.
-2. Explain the matching bundle and full checkout price.
+1. Ask about CE status and prior purchase without asking license category.
+2. Explain the P&C, Life & Health and Adjuster options with verified common terms and full price, then let the prospect choose.
 3. Verbally direct the prospect to bellviewce.com while on the phone.
-4. Guide them to select the matching Texas CE bundle and complete secure checkout themselves.
+4. Guide them to select the Texas CE bundle they chose and complete secure checkout themselves.
 5. The prospect enters their own required enrollment and payment details. Do not request, record or repeat card numbers, passwords or security codes.
 6. Explain that they will use their student learning area to complete the courses. If access fails, direct them to support.
 7. Mark a sale as verified only when a corresponding successful payment is confirmed by the authorized payment system. Otherwise mark it as customer-reported or pending.

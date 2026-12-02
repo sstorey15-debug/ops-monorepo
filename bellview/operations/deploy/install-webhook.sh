@@ -76,7 +76,7 @@ for attempt in {1..20}; do
 done
 curl --silent --show-error --fail --max-time 5 http://127.0.0.1:3100/healthz >/dev/null
 systemctl reload caddy
-url="https://$host/webhooks/retell"
+url="https://$host/api/webhooks/retell"
 agent_id=agent_0c6dfa4f4ca8ff64505fd4ca70
 # TLS issuance may need a moment. No insecure TLS mode or preview tunnel is used.
 curl --silent --show-error --fail --retry 5 --retry-delay 2 --retry-all-errors --max-time 5 "https://$host/healthz" >/dev/null

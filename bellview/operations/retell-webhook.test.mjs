@@ -69,6 +69,26 @@ test('HTTP boundary rejects invalid JSON, unrelated agents, compression and meth
   assert.deepEqual(webhookStatus(f.db).events,{});
 });
 
+test('the supplied Sites path and original alias share signature verification and deduplication',async t=>{
+  const f=await fixture(t);
+  const raw=JSON.stringify(makeEvent());
+  for(const path of ['/api/webhooks/retell','/webhooks/retell']) {
+    assert.equal((await fetch(f.base+path,{method:'POST',headers:{'Content-Type':'application/json'},body:raw})).status,401);
+    assert.equal((await fetch(f.base+path,{method:'POST',headers:{'Content-Type':'application/json','X-Retell-Signature':signBody(raw,key)},body:raw})).status,202);
+  }
+  drainEvents(f.db);
+  assert.equal(webhookStatus(f.db).events.processed,1);
+  assert.equal(webhookUrl('https://bellview-ce-operations.sstorey15.chatgpt.site/api/webhooks/retell'),'https://bellview-ce-operations.sstorey15.chatgpt.site/api/webhooks/retell');
+  assert.equal((await fetch(`${f.base}/api/agents`)).status,404);
+});
+
+test('a login-gated endpoint cannot produce successful connection probe evidence',async()=>{
+  await assert.rejects(()=>probeWebhook({
+    url:'https://bellview-ce-operations.sstorey15.chatgpt.site/api/webhooks/retell',key,agentId,
+    fetcher:async()=>({status:401}),
+  }),/Signed probe rejected/);
+});
+
 test('oversized fixed-length and chunked requests are rejected without persistence',async t=>{
   const f=await fixture(t,{maxBytes:512});
   assert.equal((await f.post('x'.repeat(1024))).status,413);

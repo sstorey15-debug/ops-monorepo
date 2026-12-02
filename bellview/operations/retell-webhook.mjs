@@ -7,6 +7,8 @@ import { openStore } from './store.mjs';
 import { requireId } from './ingest.mjs';
 import { initializeWebhookStore, prepareEvent, acceptEvent, drainEvents, flushSuppressions, webhookStatus, exportReviewQueue, WebhookInputError } from './webhook-store.mjs';
 
+export const webhookPaths = Object.freeze(['/api/webhooks/retell', '/webhooks/retell']);
+
 export function loadConfig(path) {
   if (!path) throw new Error('Set BELLVIEW_WEBHOOK_CONFIG to an absolute JSON path');
   if (!isAbsolute(path)) throw new Error('Use an absolute configuration path');
@@ -82,7 +84,7 @@ export function createWebhookServer({ db, config, key, maxBytes = 2*1024*1024, l
         reply(res,healthy ? 200 : 503,{service:'bellview-retell-webhook',status:healthy ? 'ok' : 'attention_required'});
         return;
       }
-      if (req.url !== '/webhooks/retell') { reply(res,404); return; }
+      if (!webhookPaths.includes(req.url)) { reply(res,404); return; }
       if (req.method !== 'POST') { res.setHeader('Allow','POST'); reply(res,405); return; }
       if (!/^application\/json(?:\s*;|$)/i.test(req.headers['content-type'] ?? '') ||
           (req.headers['content-encoding'] && req.headers['content-encoding'] !== 'identity')) { reply(res,415); return; }

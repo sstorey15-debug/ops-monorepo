@@ -1,10 +1,21 @@
 # Bellview Retell webhook
 
-Status: implemented and locally tested; **not publicly deployed or connected to Retell**.
-The current Cloud session has SSH access only, no public backend hosting connection,
-and no ChatGPT Sites deployment tool. No public URL is claimed. The website being on
-Sites does not establish that this persistent Node receiver can run there. No new
-hosting provider, subscription, database service, or tunnel has been created.
+Status: implemented and locally tested; **public delivery remains blocked and this
+workflow has not connected Retell**. The owner supplied this endpoint:
+
+`https://bellview-ce-operations.sstorey15.chatgpt.site/api/webhooks/retell`
+
+Unauthenticated GET and POST checks on December 2, 2026 both returned HTTP 401,
+`text/html`, and a ChatGPT **Sign in required** page. That is a Sites access gate,
+not evidence of the receiver rejecting a Retell signature. The handler and storage
+behind that gate remain unverified. Retell does not have a ChatGPT browser session.
+
+The site owner needs to allow public machine access to the webhook route while
+retaining Retell signature verification and private dashboard access. If Sites only
+allows site-wide access changes, preserve the dashboard's application authentication
+or expose the receiver on a separate backend; do not publish private reports merely
+to reach this endpoint. This session has no Sites deployment/access-management tool,
+so no visibility setting was changed. No new hosting provider or service was added.
 
 ## Architecture
 
@@ -13,7 +24,7 @@ processor. It shares `openStore`, the SQLite database, the Retell outcome adapte
 and the reviewed import pipeline. The owner console remains read-only and receives
 only aggregate reports. The receiver has no dialing, messaging or payment API.
 
-- `POST /webhooks/retell`: bounded 2 MiB JSON; official `Retell.verify` over the
+- `POST /api/webhooks/retell` (also `/webhooks/retell`): bounded 2 MiB JSON; official `Retell.verify` over the
   **exact raw UTF-8 body**, including the SDK's five-minute timestamp check.
 - `GET /healthz`: readiness only; never exposes event bodies, keys, phone numbers or
   call identifiers. Failed processing and pending production suppressions return 503.
@@ -149,7 +160,7 @@ For a receiver hosted by another deployment process, run these **on that host** 
 its runtime key and database configuration, using unused private evidence paths:
 
 ```sh
-npm run webhook:probe -- https://YOUR_PUBLIC_HOSTNAME/webhooks/retell \
+npm run webhook:probe -- https://YOUR_PUBLIC_HOSTNAME/api/webhooks/retell \
   agent_0c6dfa4f4ca8ff64505fd4ca70 /private/probe.json
 npm run webhook:connect -- agent_0c6dfa4f4ca8ff64505fd4ca70 \
   /private/probe.json /private/retell-before.json
@@ -167,7 +178,7 @@ append-only DNC behavior/recovery, test isolation, privacy filtering, dead lette
 unreviewed-import refusal and the narrow mocked Retell settings update. Host
 installation and real Retell delivery remain unverified until hosting is connected.
 
-Local validation on December 2, 2026: 20 webhook tests, 14 existing operations tests,
+Local validation on December 2, 2026: 22 webhook tests, 14 existing operations tests,
 150 Retell offline tests, 46 repository guard tests, and 33 app server tests passed.
 The app build, TypeScript check, app-boundary and decisions checks, shell syntax,
 and a clean production-only SDK installation also passed. The service unit could

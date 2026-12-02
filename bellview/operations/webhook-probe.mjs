@@ -2,13 +2,13 @@ import { createHmac, randomUUID } from 'node:crypto';
 import { writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import Retell from 'retell-sdk';
-import { loadConfig, runtimeKey } from './retell-webhook.mjs';
+import { loadConfig, runtimeKey, webhookPaths } from './retell-webhook.mjs';
 import { openStore } from './store.mjs';
 import { initializeWebhookStore, drainEvents } from './webhook-store.mjs';
 
 export function webhookUrl(value) {
   const url = new URL(value);
-  if (url.protocol !== 'https:' || url.username || url.password || url.search || url.hash || url.pathname !== '/webhooks/retell') throw new Error('Use the public HTTPS /webhooks/retell URL');
+  if (url.protocol !== 'https:' || url.username || url.password || url.search || url.hash || !webhookPaths.includes(url.pathname)) throw new Error('Use the public HTTPS /api/webhooks/retell URL (or the /webhooks/retell alias)');
   if (url.port && url.port !== '443') throw new Error('Use standard public HTTPS');
   if (!/^[a-z0-9](?:[a-z0-9.-]*[a-z0-9])?$/i.test(url.hostname) || !url.hostname.includes('.') || /(?:^|\.)(?:localhost|local|internal|test|invalid|example)$/.test(url.hostname) || /^\d+(?:\.\d+){3}$/.test(url.hostname)) throw new Error('Use a public DNS hostname');
   return url.href;

@@ -19,7 +19,7 @@ host=${BELLVIEW_WEBHOOK_HOST:?Set BELLVIEW_WEBHOOK_HOST to the public DNS hostna
 [[ "$host" =~ ^[a-zA-Z0-9][a-zA-Z0-9.-]*[a-zA-Z0-9]$ ]] || { echo 'Invalid public hostname' >&2; exit 1; }
 node --input-type=module - "$host" <<'JS'
 import {webhookUrl} from './bellview/operations/webhook-probe.mjs';
-webhookUrl(`https://${process.argv[2]}/webhooks/retell`);
+webhookUrl(`https://${process.argv[2]}/api/webhooks/retell`);
 JS
 [[ -z $(git status --porcelain --untracked-files=normal) ]] || { echo 'Commit the reviewed changes before deployment; only committed files are packaged.' >&2; exit 1; }
 npm run webhook:check

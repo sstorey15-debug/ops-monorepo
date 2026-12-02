@@ -50,6 +50,18 @@ There is no deployment in CI, watcher, automatic promotion, publish command or c
 
 `RETELL_API_KEY` comes only from the environment's secure credential binding. Never put it in source, command arguments, checked-in files, browser code or logs. Read-only authentication and voice availability checks precede writes. Transport uses the fixed official HTTPS API, inherited proxy support, a 30-second timeout, and no automatic mutation retries.
 
+## Offline validation without Retell usage
+
+Paid testing is paused. Before any future billable Retell action, the owner must approve its purpose, estimated cost and spending cap. Restoring credits does not authorize spending.
+
+Run `npm run retell:offline` with existing dependencies installed. This runs 120 local tests and the official SDK/OpenAPI checks. The 87 additional checks cover 44 explicitly selected conversation routes, forced DNC exits at all 39 conversation nodes, native consent equations, bounded re-asks/recovery, deliberate graph regressions and the network tripwire. The test process removes Retell credentials and blocks fetch, HTTP, sockets and DNS. This is an in-process safeguard, not an OS security sandbox. No Retell or alternate model is used.
+
+`offline-routes.mjs` follows choices supplied by fixtures through the compiled graph, applies fixed native control values and checks the ending. It deliberately does not interpret caller language or execute prompt/global-return conditions. These passes establish structural properties; they are not new behavioral passes for the failed vendor conversations.
+
+When the private archive exists, `offline-review.mjs` writes `voice/operations/retell/offline-review.json`, with the artifact/archive fingerprints, route traces and a triage entry for every saved failure/error. It does not copy transcripts into the repository. On CI or a checkout without the private archive, historical triage is explicitly unavailable while the local checks still run.
+
+The saved 86 results break down into 33 opt-out wording failures, 9 acceptance/re-ask route issues, 2 dedicated safety-exit issues, 4 recovery/departure issues, 14 other prompt-behavior failures, 21 loop errors, and 3 disputed evaluations. These are diagnostic categories, not resolved/pass counts. The disputed evaluations expected a second re-ask despite refusal or treated approved pricing as unsupported. All original verdicts are retained. Model-generated wording, intent recognition, global-return behavior and audio remain unverified.
+
 ## Tests and evidence
 
 - Local tests cover graph reachability, acyclic ordinary transitions, one checkout recovery lane, the two objection loops, global stops, consent reset, source consistency, reproducibility, canonical outcomes, approval, drift, uncertain writes and rollback.

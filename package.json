@@ -16,7 +16,8 @@
     "retell:simulate": "npm run retell:check && node --use-env-proxy bellview/retell/simulate.mjs",
     "retell:plan": "node bellview/retell/plan.mjs",
     "retell:rollback": "npm run retell:check && node --use-env-proxy bellview/retell/rollback.mjs",
-    "retell:native-test": "node --use-env-proxy bellview/retell/native-tests.mjs"
+    "retell:native-test": "node --use-env-proxy bellview/retell/native-tests.mjs",
+    "retell:offline": "node --import ./bellview/retell/offline-network-guard.mjs --test bellview/retell/*.test.mjs && node bellview/retell/schema-check.mjs && node --import ./bellview/retell/offline-network-guard.mjs bellview/retell/openapi-check.mjs && node bellview/retell/offline-review.mjs"
   },
   "devDependencies": {
     "ajv": "8.17.1",

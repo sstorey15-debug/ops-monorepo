@@ -27,7 +27,7 @@
   ],
   "originalTranscript": "missing in this checkout; no original-source fidelity certification",
   "localTests": {
-    "flow": 33,
+    "flow": 120,
     "repositoryGuards": 46,
     "operationsIncludingPaymentVerification": 14,
     "appServer": 33,
@@ -88,5 +88,16 @@
     "Resolved objections advance; unfamiliar bundles and repeated checkout errors stop for support.",
     "Stage-specific native fixtures, resumable reports, shared lock, single-request billing stop and uncertain-request journal.",
     "Simulation billing/rate-limit rejection recovery preserves test definitions."
-  ]
+  ],
+  "offlineValidation": {
+    "command": "npm run retell:offline",
+    "originalTests": 33,
+    "additionalTests": 87,
+    "selectedRoutes": 44,
+    "forcedDncDestinations": 39,
+    "retellRequests": 0,
+    "modelRequests": 0,
+    "behavioralRetestPerformed": false,
+    "privateReview": "voice/operations/retell/offline-review.json"
+  }
 }

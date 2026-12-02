@@ -28,7 +28,7 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 24, cache: npm }
       - run: npm ci
-      - run: npm run retell:check
+      - run: npm run retell:offline
   kit:
     name: lane kit selftest and gate lint
     runs-on: ubuntu-latest

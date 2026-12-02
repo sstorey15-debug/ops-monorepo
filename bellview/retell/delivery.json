@@ -159,7 +159,7 @@
     "offlineTests": 154,
     "repositoryGuards": 46,
     "operationsAndKitTests": 133,
-    "behavioralStatus": "Fresh local broad and journey retest in progress; no current pass certification",
+    "behavioralStatus": "Fresh local retest in progress: first 6/24 routing probes match, including both vague-agreement cases; journeys pending",
     "changes": [
       "Stephen Storey introduction; no opening AI identification or conversation/recording consent question; direct AI questions answered truthfully.",
       "Explain three bundles and let current prospect choose without asking license category.",
@@ -247,6 +247,14 @@
     "observedDeliveries": 6,
     "nodeReceiverTests": 23,
     "nodeReceiverTestsApplyToLiveSite": false,
-    "retellCreditsUsed": false
+    "retellCreditsUsed": false,
+    "candidateSiteVersion": 3,
+    "candidateSourceCommit": "be594e904ddbe3558e64da3102ee39ffa452e9df",
+    "candidateTests": 10,
+    "candidateBuild": "passed",
+    "candidateSaved": true,
+    "productionCallingIntegration": "not-connected",
+    "configuredAgentScope": "existing Bellview unpublished test agent only",
+    "productionSuppressionsEnabled": false
   }
 }

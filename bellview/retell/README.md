@@ -54,13 +54,37 @@ There is no deployment in CI, watcher, automatic promotion, publish command or c
 
 Paid testing is paused. Before any future billable Retell action, the owner must approve its purpose, estimated cost and spending cap. Restoring credits does not authorize spending.
 
-Run `npm run retell:offline` with existing dependencies installed. This runs 120 local tests and the official SDK/OpenAPI checks. The 87 additional checks cover 44 explicitly selected conversation routes, forced DNC exits at all 39 conversation nodes, native consent equations, bounded re-asks/recovery, deliberate graph regressions and the network tripwire. The test process removes Retell credentials and blocks fetch, HTTP, sockets and DNS. This is an in-process safeguard, not an OS security sandbox. No Retell or alternate model is used.
+Run `npm run retell:offline` with existing dependencies installed. This runs 125 local tests and the official SDK/OpenAPI checks. The 87 additional checks cover 44 explicitly selected conversation routes, forced DNC exits at all 39 conversation nodes, native consent equations, bounded re-asks/recovery, deliberate graph regressions and the network tripwire. The test process removes Retell credentials and blocks fetch, HTTP, sockets and DNS. This is an in-process safeguard, not an OS security sandbox. No Retell or alternate model is used.
 
-`offline-routes.mjs` follows choices supplied by fixtures through the compiled graph, applies fixed native control values and checks the ending. It deliberately does not interpret caller language or execute prompt/global-return conditions. These passes establish structural properties; they are not new behavioral passes for the failed vendor conversations.
+`offline-routes.mjs` follows choices supplied by fixtures through the compiled graph, applies fixed native control values and checks the ending. It deliberately does not interpret caller language or execute prompt/global-return conditions. Five additional harness tests enforce local-only inference prerequisites, output validation and result reuse. These passes establish structural properties; they are not new behavioral passes for the failed vendor conversations.
 
 When the private archive exists, `offline-review.mjs` writes `voice/operations/retell/offline-review.json`, with the artifact/archive fingerprints, route traces and a triage entry for every saved failure/error. It does not copy transcripts into the repository. On CI or a checkout without the private archive, historical triage is explicitly unavailable while the local checks still run.
 
 The saved 86 results break down into 33 opt-out wording failures, 9 acceptance/re-ask route issues, 2 dedicated safety-exit issues, 4 recovery/departure issues, 14 other prompt-behavior failures, 21 loop errors, and 3 disputed evaluations. These are diagnostic categories, not resolved/pass counts. The disputed evaluations expected a second re-ask despite refusal or treated approved pricing as unsupported. All original verdicts are retained. Model-generated wording, intent recognition, global-return behavior and audio remain unverified.
+
+## Local model benchmark (no Retell or cloud inference)
+
+Ollama is installed in this workspace at `/workspace/local-ai/ollama/bin/ollama`. The downloaded model is `qwen3:4b` (Q4_K_M, about 2.5 GB). Start the local server in a terminal if it is not running:
+
+```sh
+env -u RETELL_API_KEY -u RETELL_READ_KEY -u RETELL_DIAL_KEY \
+  OLLAMA_NO_CLOUD=1 OLLAMA_HOST=127.0.0.1:11434 \
+  OLLAMA_MODELS=/workspace/local-ai/models OLLAMA_NUM_PARALLEL=1 \
+  OLLAMA_CONTEXT_LENGTH=16384 OLLAMA_KEEP_ALIVE=5m \
+  /workspace/local-ai/ollama/bin/ollama serve
+```
+
+Ollama also creates its standard private identity files under the user's `.ollama` directory; the managed environment must permit writing that directory. Do not change the user's home directory or expose the service publicly.
+
+Run `npm run retell:local-pilot` for four focused scenarios: opt-out, driving, disclosed secret and checkout mismatch. `npm run retell:local-extended` adds only two more cases: a resolved price concern and goodbye during a FAQ interruption. These commands use local CPU and memory; they are separate from `retell:offline`, whose network blocker also blocks localhost. They do not call Retell or another hosted model. A local model and server must already exist; the harness never downloads or silently falls back to a cloud model.
+
+The harness checks that Ollama cloud features are disabled and the named model is downloaded, then talks only to `127.0.0.1:11434` using a direct HTTP client without proxy or redirect support. It uses the full current global prompt, current node instructions and eligible outgoing/global conditions. Reconstructed synthetic histories are linked to the original failure case names; they are not verbatim replay of whole archived calls. Expected destinations are withheld from model input. The local model chooses a destination; fixed control variables and static endings are applied by code, while prompt-based replies use a second local generation. Reports identify the reply source so a fixed closing is not mistaken for a model-generated answer.
+
+Private reports are `voice/operations/retell/local-qwen3-pilot.json` and `local-qwen3-extended.json`. They retain model digest, Ollama version, artifact and suite fingerprints, route choices, responses and timings. Completed cases are reused; changed inputs require a new report path. A request has a five-minute deadline and stops the run on error. Interrupted reports require review. Local case fixtures, JSON-output handling and response limits differ from Retell's implementation: no global cooldown/return engine, multi-turn runtime, speech recognition or audio is reproduced. Route matches are component evidence only, with generated replies requiring human review; they never certify production readiness.
+
+The first local benchmark selected the expected destination in **5 of 6** cases, with **1 route mismatch and no execution errors**. FAQ goodbye selected `neutral_end`/`UNKNOWN` instead of preserving `WEBSITE_DIRECTED`. The checkout case selected support correctly but generated wording suggesting immediate support and volunteered the business contact without a request. Four closings came from static text; two replies were model-generated. These findings remain open and are not converted to Retell pass/fail verdicts. Review details are private in `voice/operations/retell/local-model-review.json`. The draft payload was not changed by this benchmark.
+
+On the measured CPU-only machine, the first full-prompt route took 245 seconds; subsequent route requests took about 10–67 seconds with cached prefixes, and generated replies took 35–40 seconds. The server reported approximately 5.1 GB of model/runtime memory and zero GPU allocation. This is suitable for small diagnostic batches; do not schedule large runs based on an assumption of real-time performance.
 
 ## Tests and evidence
 

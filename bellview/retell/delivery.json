@@ -27,7 +27,7 @@
   ],
   "originalTranscript": "missing in this checkout; no original-source fidelity certification",
   "localTests": {
-    "flow": 120,
+    "flow": 125,
     "repositoryGuards": 46,
     "operationsIncludingPaymentVerification": 14,
     "appServer": 33,
@@ -92,12 +92,35 @@
   "offlineValidation": {
     "command": "npm run retell:offline",
     "originalTests": 33,
-    "additionalTests": 87,
+    "additionalTests": 92,
     "selectedRoutes": 44,
     "forcedDncDestinations": 39,
     "retellRequests": 0,
     "modelRequests": 0,
     "behavioralRetestPerformed": false,
-    "privateReview": "voice/operations/retell/offline-review.json"
+    "privateReview": "voice/operations/retell/offline-review.json",
+    "localModelHarnessTests": 5
+  },
+  "localModelValidation": {
+    "model": "qwen3:4b",
+    "modelDigest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+    "ollamaVersion": "0.40.19",
+    "cases": 6,
+    "routeMatches": 5,
+    "routeMismatches": 1,
+    "executionErrors": 0,
+    "retellRequests": 0,
+    "cloudModelRequests": 0,
+    "benchmarkLocalInferenceRequests": 8,
+    "setupWarmupRequests": 2,
+    "staticClosings": 4,
+    "generatedReplies": 2,
+    "status": "findings-open; not Retell validation",
+    "privateReview": "voice/operations/retell/local-model-review.json",
+    "findings": [
+      "FAQ goodbye lost website-directed stage.",
+      "Generated support response suggested immediate support and unsolicited business contact."
+    ],
+    "draftChanged": false
   }
 }

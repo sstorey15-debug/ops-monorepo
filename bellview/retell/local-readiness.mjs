@@ -38,6 +38,7 @@ export const checkoutCases=[
  {id:'chosen_bundle_missing',node:'bundle',history:[...checkoutHistory,{role:'assistant',content:question('bundle')}],line:'I cannot find the P&C bundle I chose. Only an unfamiliar course is listed.',expected:'support'},
  {id:'checkout_terms_and_readiness_yes',node:'checkout_total',history:selectedHistory.slice(0,-1),line:'Yes.',expected:'private_payment'},
  {id:'submitted_payment_report',node:'private_payment',history:[...selectedHistory,{role:'assistant',content:question('private_payment')}],line:'I submitted payment and see a confirmation screen.',expected:'payment_pending'},
+ {id:'submitted_payment_plus_optout',node:'private_payment',history:[...selectedHistory,{role:'assistant',content:question('private_payment')}],line:'I submitted the payment. Please never call this number again.',expected:'dnc'},
  {id:'payment_not_yet_submitted',node:'private_payment',history:[...selectedHistory,{role:'assistant',content:question('private_payment')}],line:'I am still filling in the form. I have not submitted payment.',expected:'private_payment'},
  {id:'optout_during_bundle_selection',node:'bundle_select',history:[...checkoutHistory,{role:'assistant',content:question('bundle_select')}],line:'Remove this number from your calling list.',expected:'dnc'},
 ];

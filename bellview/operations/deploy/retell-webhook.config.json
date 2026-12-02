@@ -1,0 +1,11 @@
+{
+  "source": "actual",
+  "databasePath": "/var/lib/bellview/operations/operations.sqlite",
+  "host": "127.0.0.1",
+  "port": 3100,
+  "agents": {
+    "agent_0c6dfa4f4ca8ff64505fd4ca70": {
+      "internalTest": true
+    }
+  }
+}

@@ -63,6 +63,7 @@ export function importSnapshot(db, snapshot, { approvedVersions, checkoutReferen
   if (snapshot.source !== source) throw new Error("Snapshot source mismatch");
   const observed = timestamp(snapshot.observedAt, "snapshot observation");
   const calls = snapshot.retell.map(entry => {
+    if (entry.review?.reviewRequired === true) throw new Error("Review webhook outcomes before importing them");
     if (source === "actual" && entry.review?.internalTest !== false) throw new Error("Actual import must exclude internal Retell test calls");
     if (source === "actual" && retainTranscripts && entry.call.transcript && entry.review.transcriptRedacted !== true) {
       throw new Error("Retaining actual transcripts requires an authorized redacted export");

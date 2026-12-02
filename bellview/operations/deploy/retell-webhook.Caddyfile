@@ -1,0 +1,14 @@
+# Imported by the existing /etc/caddy/Caddyfile. This dedicated subdomain
+# exposes only the receiver and aggregate readiness, never the owner console.
+@HOST@ {
+  request_body {
+    max_size 2MB
+  }
+  @retell path /api/webhooks/retell /webhooks/retell /healthz
+  handle @retell {
+    reverse_proxy 127.0.0.1:3100
+  }
+  handle {
+    respond 404
+  }
+}

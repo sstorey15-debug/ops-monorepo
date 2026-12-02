@@ -27,11 +27,21 @@
     "retell:local-qualification": "node bellview/retell/local-shared.mjs --qualification",
     "retell:local-support": "node bellview/retell/local-support.mjs",
     "retell:local-two-fixes": "node bellview/retell/local-two-fixes.mjs",
-    "retell:local-license-gate": "node bellview/retell/local-license-gate.mjs"
+    "retell:local-license-gate": "node bellview/retell/local-license-gate.mjs",
+    "webhook:start": "node bellview/operations/retell-webhook.mjs serve",
+    "webhook:check": "node --test bellview/operations/*webhook*.test.mjs",
+    "webhook:status": "node bellview/operations/retell-webhook.mjs status",
+    "webhook:export": "node bellview/operations/retell-webhook.mjs export",
+    "webhook:retry": "node bellview/operations/retell-webhook.mjs retry",
+    "webhook:probe": "node --use-env-proxy bellview/operations/webhook-probe.mjs",
+    "webhook:connect": "node --use-env-proxy bellview/operations/webhook-connect.mjs",
+    "webhook:deploy": "bash bellview/operations/deploy/deploy-webhook.sh"
   },
   "devDependencies": {
     "ajv": "8.17.1",
-    "ajv-draft-04": "1.0.0",
+    "ajv-draft-04": "1.0.0"
+  },
+  "dependencies": {
     "retell-sdk": "6.2.25"
   }
 }

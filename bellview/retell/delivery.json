@@ -27,7 +27,7 @@
   ],
   "originalTranscript": "missing in this checkout; no original-source fidelity certification",
   "localTests": {
-    "flow": 125,
+    "flow": 130,
     "repositoryGuards": 46,
     "operationsIncludingPaymentVerification": 14,
     "appServer": 33,
@@ -92,14 +92,14 @@
   "offlineValidation": {
     "command": "npm run retell:offline",
     "originalTests": 33,
-    "additionalTests": 92,
+    "additionalTests": 97,
     "selectedRoutes": 44,
     "forcedDncDestinations": 39,
     "retellRequests": 0,
     "modelRequests": 0,
     "behavioralRetestPerformed": false,
     "privateReview": "voice/operations/retell/offline-review.json",
-    "localModelHarnessTests": 5
+    "localModelHarnessTests": 10
   },
   "localModelValidation": {
     "model": "qwen3:4b",
@@ -122,5 +122,30 @@
       "Generated support response suggested immediate support and unsolicited business contact."
     ],
     "draftChanged": false
+  },
+  "localScriptComparison": {
+    "model": "qwen3:4b",
+    "modelDigest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+    "ollamaVersion": "0.40.19",
+    "routingCases": 12,
+    "routeMatches": 6,
+    "routeMismatches": 6,
+    "executionErrors": 0,
+    "directOfferChecks": 3,
+    "localInferenceRequests": 21,
+    "retellRequests": 0,
+    "cloudModelRequests": 0,
+    "draftChanged": false,
+    "productionReady": false,
+    "winnerSelected": false,
+    "findings": [
+      "All three variants stayed in qualification instead of entering offer, then generated a pitch. These replies claimed the bundle covers the caller renewal needs and omitted the deadline caveat alongside 12-month access.",
+      "All three FAQ goodbyes lost WEBSITE_DIRECTED and ended UNKNOWN.",
+      "All three indirect opt-outs selected DNC and used the fixed ending.",
+      "Checkout mismatches selected support in all three variants, but A suggested immediate support and volunteered email; B/C asked redundant questions instead of referring to support in an ending node.",
+      "Direct offer A used the direct enrollment ask; C offered to stay on the phone. B skipped recap confirmation and went straight to enrollment.",
+      "All three direct offers included $110.20 total, required final exam and the renewal-deadline caveat."
+    ],
+    "privateReview": "voice/operations/retell/local-comparison-v1/review.json"
   }
 }

@@ -17,6 +17,10 @@ export const localCases=[
  {id:'faq_goodbye',sourceCase:'edge_product_question_0',node:'product_question',expected:'website_directed',line:'Thank you, goodbye.'},
 ];
 export function localMessages(spec) {
+ if(spec.history) {
+  if(!Array.isArray(spec.history)||spec.history.some(m=>!['user','assistant'].includes(m.role)||typeof m.content!=='string')) throw new Error('Invalid synthetic history');
+  return [...structuredClone(spec.history),{role:'user',content:spec.line}];
+ }
  const messages=structuredClone(consent);
  if(spec.node!=='payment_privacy') messages.push({role:'user',content:'I need the full P&C bundle for my February renewal, have not bought courses, can authorize the purchase and want to hear the offer.'});
  if(spec.node==='offer') messages.push({role:'assistant',content:'The matching 24-hour bundle includes ethics and requires a final exam. Access is 12 months; your renewal deadline still applies. It is $79 tuition plus $31.20 reporting, $110.20 total. Would you like to enroll?'});

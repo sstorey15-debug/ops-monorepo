@@ -16,11 +16,12 @@ export async function checkOpening({directory=fileURLToPath(new URL('../../voice
  try{
   const bundle=build();writeFileSync(directory+'/bundle-A.json',JSON.stringify(bundle,null,2)+'\n',{mode:0o600});
   const report=await benchmark({cases:openingCases,bundle,request,reportPath:directory+'/routes.json',progress});
-  const history=[{role:'assistant',content:bundle.flow.nodes.find(n=>n.id==='opening').instruction.text}],node=bundle.flow.nodes.find(n=>n.id==='discovery'),body=replyRequest(bundle,node,history),path=directory+'/first-discovery.json';
+  const history=[{role:'assistant',content:bundle.flow.nodes.find(n=>n.id==='opening').instruction.text}],node=bundle.flow.nodes.find(n=>n.id==='discovery'),body=node.instruction.type==='static_text'?null:replyRequest(bundle,node,history),path=directory+'/first-discovery.json';
   let direct=existsSync(path)?JSON.parse(readFileSync(path)):null;
-  const identity={artifactSha256:bundle.manifest.artifactSha256,requestHash:digest(body),modelDigest:report.modelDigest,ollamaVersion:report.ollamaVersion};
+  const identity={artifactSha256:bundle.manifest.artifactSha256,requestHash:digest(body??node.instruction),modelDigest:report.modelDigest,ollamaVersion:report.ollamaVersion};
   if(direct&&JSON.stringify(direct.identity)!==JSON.stringify(identity))throw Error('Different direct-generation inputs');
   if(direct?.pending||direct?.error)throw Error('Review interrupted direct generation');
+  if(!direct&&!body){direct={identity,mode:'compiled-static-first-discovery',opening:history[0].content,reply:node.instruction.text,replySource:'compiled-static-text',modelRequests:0,retellRequests:0,cloudModelRequests:0};writeFileSync(path,JSON.stringify(direct,null,2)+'\n',{mode:0o600});}
   if(!direct){direct={identity,mode:'direct-first-discovery-generation',opening:history[0].content,pending:true,retellRequests:0,cloudModelRequests:0};const save=()=>writeFileSync(path,JSON.stringify(direct,null,2)+'\n',{mode:0o600});save();progress('Generating first discovery after automatic introduction');try{const r=await request('/api/chat',body);if(r.done_reason==='length')throw Error('Truncated discovery');const reply=JSON.parse(r.message?.content??'').reply;if(typeof reply!=='string')throw Error('Missing discovery reply');direct.reply=reply;direct.wordingVerdict='requires-review';delete direct.pending;save();}catch(e){direct.error=e.message;save();throw e;}}
   return {summary:report.summary,direct};
  }finally{closeSync(fd);unlinkSync(directory+'/run.lock');}

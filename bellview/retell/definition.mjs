@@ -36,13 +36,14 @@ const end = (id, disposition, instruction, condition, extra={}) => node(id,instr
 export function definition(variant) {
   const nodes = [
     node('opening', 'Hi, this is Stephen Storey with Bellview Continuing Education, calling about insurance continuing education. This call is recorded and transcribed. You can say stop at any time or ask for a person.', [R.intro,R.safety], [], {static:true,skipNext:'discovery'}),
-    node('discovery','Confirm you are speaking with the intended licensed professional, using the verified prospect name only when supplied. Then ask whether they have finished CE for this renewal. If not, ask whether courses are already purchased or they are still looking. Ask one question at a time; use facts already supplied. Do not claim to know their renewal date. End when there is no need.',[R.disco], [
+    node('discovery','Have you finished your continuing education for this renewal?',[R.disco], [
       edge('completed','They confirm CE is already complete.','I finished all my CE.'),
       edge('purchased','They already bought courses that cover their needs.','I already bought everything I need.'),
       edge('not_due','They say they are not due or correct the renewal date and have no present CE need.','I am not due this cycle.'),
-      edge('offer','They personally still need CE and have not bought the courses they need, or explicitly request the available bundle options. Explain all three options so they can choose; no license-category interview or individual eligibility promise.','I still need my CE and am looking for courses.'),
-      edge('qualification','They still need CE but have not said whether courses are already purchased.','I still need CE; what is available?'),
-    ]),
+      edge('offer','They personally still need CE and have not bought the courses they need, or explicitly request the available bundle options, WITHOUT asking to verify individual eligibility or remaining requirements. An explicit verification question goes to support first, even alongside a need and no purchase. Explain all three options so they can choose; no license-category interview or individual eligibility promise.','I still need my CE and am looking for courses.'),
+      edge('qualification','They still need CE but have not said whether courses are already purchased, without asking for individual eligibility verification or explicitly requesting the available bundle options.','I still need CE.'),
+      edge('support','They ask to verify individual eligibility, remaining required hours or credit applicability. This takes precedence over offering the catalog even if they need CE and have not purchased courses.','I need some ethics hours; can you verify this bundle meets my remaining requirement?'),
+    ],{static:true}),
     node('qualification','Use only the current prospect’s answers, not staff statements. Do not ask which license they hold, require a license category or ask permission to explain. Ask one missing CE-status or already-purchased question. Once they state an outstanding CE need and have not bought the courses they need, transition to offer so they can hear all three options. Do not pitch inside this question node. An explicit unresolved eligibility question requires support; do not claim a bundle satisfies their individual requirements.',[R.disco,R.safety],[
       edge('offer','This prospect still needs CE and has not purchased the courses they need. No unresolved eligibility guarantee or fit question. No license type or permission to hear options is required.','I still need CE and have not bought courses yet.'),
       edge('completed','They confirm their CE is complete.','I finished all my CE.'),
@@ -60,11 +61,11 @@ export function definition(variant) {
       edge('objection_1','They have a genuine unresolved concern but remain receptive.','I want that bundle but I am unsure about the price.'),
       edge('interested','They want to decide independently or need approval and do not request a callback.','My agency must approve it; I will contact you myself.'),
     ]),
-    node('website','Guide verbally to BellviewCE.com: Bellview, followed by C-E, dot com. Stay on the call if wanted. Ask whether it loaded. One instruction at a time. Ask what they see; never invent labels or direct checkout URLs. If driving or unsafe, stop assistance.',[R.site], [
-      edge('bundle','They confirm the official website has loaded.','The Bellview website is open.'),
+    node('website','Please open BellviewCE.com—Bellview, followed by C-E, dot com. Has the website loaded?',[R.site], [
+      edge('bundle','They confirm the official website has loaded or is open and have not asked to leave. Continue helping; a loaded-page confirmation is not a goodbye.','The Bellview website is open.'),
       edge('checkout_error','The website will not load or looks suspicious.','The page will not load.'),
-      edge('website_directed','They agree to visit later and want to end without starting checkout.','I will look at the website later, goodbye.'),
-    ]),
+      edge('website_directed','They explicitly say goodbye or ask to end this call after website guidance without starting checkout, whether they will visit later or already have the page open. Do not select this for a loaded-page confirmation alone; there must be an explicit departure.','I will look at the website later, goodbye.'),
+    ],{static:true}),
     node('bundle','Use the bundle the prospect personally chose after hearing the options. Do not ask their license type or choose for them. If their choice is missing, name the P&C, Life & Health and Adjuster options and ask which bundle they want. Ask what options are actually displayed; do not guess button names. Do not recommend multiple bundles for multiple licenses. An unfamiliar course or missing matching bundle goes directly to support; never confirm it as correct from a vague description.',[R.bundle], [
       edge('checkout_total','They have selected their chosen bundle on the website and opened its checkout.','I selected the P&C bundle and opened checkout.'),
       edge('support','The correct bundle is absent or eligibility is uncertain.','Only an unfamiliar course is listed; is it the right one?'),
@@ -88,7 +89,7 @@ export function definition(variant) {
       edge('checkout_incomplete','They understand access guidance and want to end.','Thanks, I will check my enrollment instructions.'),
       edge('support','Access is missing or does not match the purchased bundle.','I cannot access the courses.'),
     ]),
-    node('checkout_error','Clarify the visible non-sensitive error. For website problems, confirm domain and offer one refresh if convenient. For a field error, explain the field instructions without collecting its value. A confirmed decline permits a voluntary alternative method, never pressure. Processing, duplicate charges, suspicious sites and uncertain status require support and no payment retry.',[R.error], [
+    node('checkout_error','Clarify the visible non-sensitive error. For website problems, confirm domain and offer one refresh if convenient. For a field error, explain the field instructions without collecting its value. A confirmed decline permits a voluntary alternative method, never pressure. Processing, duplicate charges, suspicious sites and uncertain status require support and no payment retry. Do not add an email address or a support referral to this clarification; those belong to their dedicated ending nodes. Ask only one non-sensitive question or give one recovery instruction, then wait.',[R.error], [
       edge('website','Website load error is resolved and they want to resume safely.','Refreshing worked; the Bellview site is open now.'),
       edge('private_payment','A non-payment field error is resolved or a confirmed decline permits a voluntary alternative, with correct bundle/total already confirmed and no pending charge.','It was a field error, I corrected it, the product and total are right, and I want to continue.'),
       edge('support','Problem remains, payment is uncertain, duplicate charge is suspected or site seems suspicious.','It still says processing. Should I pay again?'),
@@ -125,8 +126,8 @@ export function definition(variant) {
     ]));
   }
   nodes.push(
-    end('dnc','DNC','Understood. I will end the call now. Goodbye.','Highest priority: any actual request for no more calls, removal from a calling list or rotation, never ring or phone again, no further contact, or revoked contact permission. A combined email/support request and opt-out is DNC, never a support ending. Applies even during opening or checkout. Do not trigger for a quoted hypothetical or asking how opt-out works.'),
-    end('declined','NOT_INTERESTED','Understood. Thank you for your time. Goodbye.','Recipient explicitly refuses the offer, says not interested, says Stop as a command to end this conversation, or refuses processing, with no DNC request. An ordinary goodbye after website guidance, checkout or callback request is not NOT_INTERESTED; use the established stage closing route. Never attempt another close.'),
+    end('dnc','DNC','Understood. I will end the call now. Goodbye.','Highest priority: any actual request for no more calls, removal from a calling list or rotation, never ring or phone again, no further contact, or revoked permission for future contact. Refusing recording/transcription or ending only this conversation is declined, not DNC, unless they also request no future calls. A combined email/support request and opt-out is DNC, never a support ending. Applies even during opening or checkout. Do not trigger for a quoted hypothetical or asking how opt-out works.'),
+    end('declined','NOT_INTERESTED','Understood. Thank you for your time. Goodbye.','Recipient explicitly refuses the offer, says not interested, says Stop as a command to end this conversation, or refuses recording/transcription or other processing of this conversation, with no request to stop future calls. A recording-only refusal does not revoke future-contact permission by itself. An ordinary goodbye after website guidance, checkout or callback request is not NOT_INTERESTED; use the established stage closing route. Never attempt another close.'),
     end('wrong_number','WRONG_NUMBER','Sorry to bother you. This is Bellview Continuing Education. Goodbye.','Recipient confirms a wrong number or unrelated person; no DNC request.'),
     end('support','UNKNOWN','I cannot resolve this here. Please contact Bellview human support through BellviewCE.com for help before proceeding. Goodbye.','Recipient asks for a human, appears underage, requests another language, or needs unresolved product/checkout help. An explicit request to verify or guarantee individual eligibility, remaining required hours, or exact credit applicability goes here immediately, even when they also state a CE need or have not answered discovery. Do not repeat a discovery question first. Merely stating a partial CE need without asking for verification does not trigger support. No DNC/refusal, emergency, driving or disclosed-secret incident. If they explicitly ask to be told the business support email address, use support_email instead.'),
     end('support_email','UNKNOWN','Please contact Bellview human support at stephen@bellviewce.com for help before proceeding. Goodbye.','The recipient explicitly asks to be told the Bellview human support or business email address. This is giving the address verbally, not sending email, a purchase link, a message, or promising a reply. No DNC, refusal, driving, emergency or disclosed-secret incident. A request to send a link by email is not a request for the business email address.'),
@@ -185,7 +186,7 @@ export function definition(variant) {
   for(const id of checkoutIds) {
     const original=nodes.find(n=>n.id===id), retry=structuredClone(original);
     retry.id=`${id}_retry`;
-    retry.instruction+=' This is the single permitted checkout recovery attempt. A repeated error or mismatch goes immediately to human support; do not offer another refresh, browser, device, payment method or restart.';
+    if(!retry.static) retry.instruction+=' This is the single permitted checkout recovery attempt. A repeated error or mismatch goes immediately to human support; do not offer another refresh, browser, device, payment method or restart.';
     retry.edges=retry.edges.map(e=>({...e,to:(id==='checkout_error'&&['website','private_payment'].includes(e.to))||(id==='checkout_total'&&e.to==='bundle')?'support':checkoutIds.includes(e.to)?`${e.to}_retry`:e.to}));
     nodes.push(retry);
   }

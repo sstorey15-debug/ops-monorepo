@@ -78,7 +78,7 @@ test('individual eligibility verification bypasses transfer clarification withou
  const support=by.get('support').global_node_setting.condition;
  assert.match(support,/Do not repeat a discovery question first/);
  assert.match(support,/Merely stating a partial CE need without asking for verification does not trigger support/);
- assert.match(by.get('product_question').global_node_setting.condition,/go directly to support instead/);
+ assert.match(by.get('product_question').global_node_setting.condition,/goes directly to support, even without asking for a guarantee/);
  const optout=replay({start:'transfer_need',choices:[{global:'dnc'}]},b);
  assert.equal(optout.variables.bv_disposition,'DNC');
 });

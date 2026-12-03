@@ -2,7 +2,7 @@
 
 This directory builds the native visual Conversation Flow inside the existing operations repository. It creates one unpublished variant A test agent. It does not publish, attach numbers, place calls, send messages or take payments. The owner console stays read-only.
 
-**Local candidate:** Generated A/B/C files are version 1.1.7 (85 nodes, 232 transitions and 19 global entry conditions). They introduce Stephen Storey, give the recording/transcription notice without an AI self-introduction or consent question, explain all three bundle options and let the prospect choose. Asked directly about AI, they answer truthfully. Retell still contains version 1.1.1; these changes are local and unpublished.
+**Local candidate:** Generated A/B/C files are version 1.1.8 (85 nodes, 232 transitions and 19 global entry conditions). They introduce Stephen Storey, give the recording/transcription notice without an AI self-introduction or consent question, explain all three bundle options and let the prospect choose. Asked directly about AI, they answer truthfully. Retell still contains version 1.1.1; these changes are local and unpublished.
 
 ## Open and test the agent
 
@@ -199,3 +199,7 @@ The 1.1.6 candidate uses fixed bundle-observation, chosen-bundle selection, pric
 ## Bundle routing candidate 1.1.7
 
 The 1.1.6 focused local run exposed two route failures: seeing a chosen bundle was treated as opened checkout, and an absent chosen bundle was treated as selectable. Version 1.1.7 requires an affirmative checkout-open report for direct progress and an actually visible chosen option for selection; missing or unfamiliar products go to support. Native examples contrast these states without changing the failing test inputs or expected routes. All 164 offline checks pass; new local model evidence is pending. Earlier failure artifacts remain preserved.
+
+## Personal eligibility routing candidate 1.1.8
+
+A new 1.1.7 probe combined opened checkout with an unusual-license coverage question. One seed incorrectly chose the general product-answer path. Personal eligibility questions now explicitly require support without requiring words such as verify or guarantee; verified general catalog questions retain their answer path. A contrasting native example covers opened checkout with individual fit uncertainty. This source correction is independently reviewed, not a behavioral pass.

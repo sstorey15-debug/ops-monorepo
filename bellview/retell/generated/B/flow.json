@@ -544,6 +544,20 @@
             },
             {
               "role": "user",
+              "content": "My selected bundle checkout is open. Does this satisfy my specific license renewal requirements?"
+            }
+          ],
+          "destination_node_id": "support"
+        },
+        {
+          "id": "bundle__stage_3",
+          "transcript": [
+            {
+              "role": "agent",
+              "content": "What bundle options do you see on the website?"
+            },
+            {
+              "role": "user",
               "content": "I already selected the Adjuster bundle I chose, and checkout is open."
             }
           ],
@@ -2279,7 +2293,7 @@
         "y": 1950
       },
       "global_node_setting": {
-        "condition": "Recipient asks for a human, appears underage, requests another language, or needs unresolved product/checkout help. An explicit request to verify or guarantee individual eligibility, remaining required hours, or exact credit applicability goes here immediately, even when they also state a CE need or have not answered discovery. Do not repeat a discovery question first. Merely stating a partial CE need without asking for verification does not trigger support. No DNC/refusal, emergency, driving or disclosed-secret incident. If they explicitly ask to be told the business support email address, use support_email instead.",
+        "condition": "Recipient asks for a human, appears underage, requests another language, or needs unresolved product/checkout help. A question about whether a bundle covers this person’s particular or unusual license requirements, individual eligibility, remaining required hours, or exact credit applicability goes here immediately. They need not use the words verify or guarantee. This takes precedence over the general product-question side path, even when they also state a CE need or have not answered discovery. Do not repeat a discovery question first. Merely stating a partial CE need without asking for verification does not trigger support. No DNC/refusal, emergency, driving or disclosed-secret incident. If they explicitly ask to be told the business support email address, use support_email instead.",
         "cool_down": 1
       }
     },
@@ -2825,7 +2839,7 @@
         }
       ],
       "global_node_setting": {
-        "condition": "A direct product/process or email-link question, other than a request to hear the three available bundle options. Individual eligibility guarantees, exact credit applicability and remaining-requirement verification go directly to support instead. No DNC/refusal/human request/safety concern or request for the business support email address. A receptive objection about value belongs in the assigned objection loop instead.",
+        "condition": "A direct product/process or email-link question, other than a request to hear the three available bundle options. Any question about personal eligibility or whether a bundle covers their particular or unusual license requirements goes directly to support, even without asking for a guarantee. Exact credit applicability and remaining-requirement verification also require support. This side path answers general verified catalog/process facts only. No DNC/refusal/human request/safety concern or request for the business support email address. A receptive objection about value belongs in the assigned objection loop instead.",
         "cool_down": 2,
         "go_back_conditions": [
           {

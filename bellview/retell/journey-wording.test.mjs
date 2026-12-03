@@ -43,6 +43,8 @@ test('discovery eligibility and loaded website have distinct native transition e
  assert.ok(by.website.finetune_transition_examples.some(e=>e.destination_node_id==='website_directed'&&e.transcript.at(-1).content.includes('page is open')));
  assert.match(by.dnc.global_node_setting.condition,/Refusing recording.*declined, not DNC/);
  assert.match(by.declined.global_node_setting.condition,/recording-only refusal/);
+ assert.match(by.support.global_node_setting.condition,/need not use the words verify or guarantee/);
+ assert.match(by.product_question.global_node_setting.condition,/Any question about personal eligibility/);
  assert.ok(by.discovery.finetune_transition_examples.some(e=>e.destination_node_id==='dnc'),'actual future opt-out example remains');
 });
 

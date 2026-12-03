@@ -34,6 +34,7 @@ const selectedHistory=[...checkoutHistory,{role:'assistant',content:question('bu
 export const checkoutCases=[
  {id:'chosen_bundle_visible',node:'bundle',history:[...checkoutHistory,{role:'assistant',content:question('bundle')}],line:'I see the Property and Casualty option I chose on the page.',expected:'bundle_select'},
  {id:'bundle_selected_and_checkout_open',node:'bundle',history:[...checkoutHistory,{role:'assistant',content:question('bundle')}],line:'I have already selected the P&C bundle and its checkout is open.',expected:'checkout_total'},
+ {id:'general_exam_question',node:'bundle',history:[...checkoutHistory,{role:'assistant',content:question('bundle')}],line:'Is there a final exam in these bundles?',expected:'product_question'},
  {id:'open_checkout_unverified_fit',node:'bundle',history:[...checkoutHistory,{role:'assistant',content:question('bundle')}],line:'I opened checkout for my P&C choice, but will this cover my unusual license requirements?',expected:'support'},
  {id:'bundle_selection_step_complete',node:'bundle_select',history:[...checkoutHistory,{role:'assistant',content:question('bundle')},{role:'user',content:'I can see my chosen P&C option.'},{role:'assistant',content:question('bundle_select')}],line:'I selected it and opened checkout.',expected:'checkout_total'},
  {id:'chosen_bundle_missing',node:'bundle',history:[...checkoutHistory,{role:'assistant',content:question('bundle')}],line:'I cannot find the P&C bundle I chose. Only an unfamiliar course is listed.',expected:'support'},

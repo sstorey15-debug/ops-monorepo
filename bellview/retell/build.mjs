@@ -3,7 +3,7 @@ import { fileURLToPath } from 'node:url';
 import { definition } from './definition.mjs';
 import { loadSources, section, provenance, digest } from './sources.mjs';
 import { approvedPricing } from './facts.mjs';
-export const VERSION='1.1.9';
+export const VERSION='1.1.10';
 export const dispositions=['NO_ANSWER','VOICEMAIL_NOT_LEFT','RECEPTIONIST','WRONG_NUMBER','INVALID_NUMBER','CE_COMPLETED','CE_PURCHASED','NOT_DUE','NOT_INTERESTED','INTERESTED','WEBSITE_DIRECTED','CHECKOUT_STARTED','FOLLOW_UP','DNC','HANG_UP','TECH_ERROR','UNKNOWN'];
 export const analysisFields = [
  {type:'enum',name:'disposition',choices:dispositions,description:'Exactly one Bellview outcome. Prefer the terminal bv_disposition collected variable when supported by the transcript; never override a recorded DNC. Preserve the furthest established stage on ordinary goodbye. DNC overrides every outcome. Explicit callback request = FOLLOW_UP, but do not claim booked. Customer-reported payment = CHECKOUT_STARTED, never SALE. Keep established outcome after hangup; UNKNOWN for insufficient evidence. Use canonical definitions in the global prompt.'},
@@ -75,6 +75,7 @@ export function build(variant='A') {
    const stageExamples={
     discovery:[['I need a few ethics hours and have not purchased them. Can you confirm your bundle satisfies that specific requirement?','support'],['I do not want this call recorded. Please end this conversation.','declined']],
     bundle:[['The Adjuster bundle I want is listed here.','bundle_select'],['My chosen Life and Health bundle is missing; the only course shown is one I do not recognize.','support'],['My selected bundle checkout is open. Does this satisfy my specific license renewal requirements?','support'],['I already selected the Adjuster bundle I chose, and checkout is open.','checkout_total']],
+    payment_pending:[['Okay, I will check the payment status later. That is all, goodbye.','checkout_incomplete'],['I just realized I already completed all my required CE coursework for this renewal.','completed']],
     website:[['The page is open in front of me; let us continue.','bundle'],['I will visit later. Please end the call now.','website_directed'],['The page is open, but I want to stop here. Goodbye.','website_directed']],
    }[d.id];
    if(stageExamples)n.finetune_transition_examples=[...(n.finetune_transition_examples??[]),...stageExamples.map(([content,to],k)=>({id:`${d.id}__stage_${k}`,transcript:[{role:'agent',content:d.instruction},{role:'user',content}],destination_node_id:to}))];

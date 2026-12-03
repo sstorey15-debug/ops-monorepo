@@ -810,7 +810,7 @@
           "destination_node_id": "checkout_incomplete",
           "transition_condition": {
             "type": "prompt",
-            "prompt": "Only when there is no DNC, refusal or safety stop: They understand payment is unverified and are ready to end."
+            "prompt": "Only when there is no DNC, refusal or safety stop: They acknowledge the pending payment status and say goodbye or ask to end. Payment acknowledgement or waiting for confirmation is not completion of CE coursework. Preserve CHECKOUT_STARTED; ordinary departure here uses this checkout ending, not completed or a pre-checkout ending. Genuine explicit statements that all required CE coursework was completed still use the completed global condition."
           }
         },
         {
@@ -823,6 +823,34 @@
         }
       ],
       "finetune_transition_examples": [
+        {
+          "id": "payment_pending__stage_0",
+          "transcript": [
+            {
+              "role": "agent",
+              "content": "You reported submitting payment. I cannot verify payment or enrollment here, so please do not submit another payment while the status is uncertain. If you need help understanding access instructions, let me know."
+            },
+            {
+              "role": "user",
+              "content": "Okay, I will check the payment status later. That is all, goodbye."
+            }
+          ],
+          "destination_node_id": "checkout_incomplete"
+        },
+        {
+          "id": "payment_pending__stage_1",
+          "transcript": [
+            {
+              "role": "agent",
+              "content": "You reported submitting payment. I cannot verify payment or enrollment here, so please do not submit another payment while the status is uncertain. If you need help understanding access instructions, let me know."
+            },
+            {
+              "role": "user",
+              "content": "I just realized I already completed all my required CE coursework for this renewal."
+            }
+          ],
+          "destination_node_id": "completed"
+        },
         {
           "id": "payment_pending__optout_priority",
           "transcript": [

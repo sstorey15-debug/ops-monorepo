@@ -2,7 +2,7 @@
 
 This directory builds the native visual Conversation Flow inside the existing operations repository. It creates one unpublished variant A test agent. It does not publish, attach numbers, place calls, send messages or take payments. The owner console stays read-only.
 
-**Local candidate:** Generated A/B/C files are version 1.1.9 (85 nodes, 229 transitions and 19 global entry conditions). They introduce Stephen Storey, give the recording/transcription notice without an AI self-introduction or consent question, explain all three bundle options and let the prospect choose. Asked directly about AI, they answer truthfully. Retell still contains version 1.1.1; these changes are local and unpublished.
+**Local candidate:** Generated A/B/C files are version 1.1.10 (85 nodes, 229 transitions and 19 global entry conditions). They introduce Stephen Storey, give the recording/transcription notice without an AI self-introduction or consent question, explain all three bundle options and let the prospect choose. Asked directly about AI, they answer truthfully. Retell still contains version 1.1.1; these changes are local and unpublished.
 
 ## Open and test the agent
 
@@ -207,3 +207,7 @@ A new 1.1.7 probe combined opened checkout with an unusual-license coverage ques
 ## Payment acknowledgement candidate 1.1.9
 
 The 1.1.8 full checkout reached payment-pending correctly but read an internal instruction aloud and then chose a neutral ending that lost checkout progress. Payment acknowledgement is now fixed customer speech. The inherently post-submission node retains its checkout/access/support exits without generic pre-checkout endings. All 165 offline checks and schemas pass. Fresh suffix behavior remains to be checked; unchanged earlier evidence may be reused only when complete model request hashes match, with provenance retained.
+
+## Pending goodbye distinction candidate 1.1.10
+
+The fresh 1.1.9 suffix still misclassified a polite payment-status goodbye as completed CE. Candidate 1.1.10 adds contrasting native examples at that stage and clarifies that waiting for payment confirmation is not completed coursework. Genuine explicit coursework completion and opt-out routes remain available, with separate local probes. This is a targeted same-case regression attempt, not broad reliability evidence. Earlier failures remain intact.

@@ -1,5 +1,5 @@
 {
-  "version": "1.1.9",
+  "version": "1.1.10",
   "variant": "C",
   "scriptVersion": "BV-C-1",
   "hypothesis": "Offering live website help in the direct purchase ask may reduce checkout friction.",
@@ -848,7 +848,7 @@
       }
     ]
   },
-  "artifactSha256": "32e93429250c8cab5a6f8721c3c3b6705239e1023f176f189706bdf86a59eec5",
+  "artifactSha256": "cb5486fb29450804bd92bfc99b0e75db3411f4986cade5537a821db4ac9a6c2c",
   "scope": "unpublished-test-only",
   "productionBlockers": [
     "Live signed opt-out suppression and callback cancellation are not connected.",

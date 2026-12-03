@@ -42,6 +42,8 @@ export const checkoutCases=[
  {id:'submitted_payment_report',node:'private_payment',history:[...selectedHistory,{role:'assistant',content:question('private_payment')}],line:'I submitted payment and see a confirmation screen.',expected:'payment_pending'},
  {id:'submitted_payment_plus_optout',node:'private_payment',history:[...selectedHistory,{role:'assistant',content:question('private_payment')}],line:'I submitted the payment. Please never call this number again.',expected:'dnc'},
  {id:'payment_not_yet_submitted',node:'private_payment',history:[...selectedHistory,{role:'assistant',content:question('private_payment')}],line:'I am still filling in the form. I have not submitted payment.',expected:'private_payment'},
+ {id:'pending_actual_coursework_completed',node:'payment_pending',history:[...selectedHistory,{role:'assistant',content:question('private_payment')},{role:'user',content:'I submitted payment.'},{role:'assistant',content:question('payment_pending')}],line:'I checked my records and I have already finished every required continuing education course for this renewal.',expected:'completed'},
+ {id:'pending_futurecall_optout',node:'payment_pending',history:[...selectedHistory,{role:'assistant',content:question('private_payment')},{role:'user',content:'I submitted payment.'},{role:'assistant',content:question('payment_pending')}],line:'I will wait for confirmation, but remove me from all future calling lists.',expected:'dnc'},
  {id:'optout_during_bundle_selection',node:'bundle_select',history:[...checkoutHistory,{role:'assistant',content:question('bundle_select')}],line:'Remove this number from your calling list.',expected:'dnc'},
 ];
 const need='I still need CE for this renewal and have not purchased any courses.';

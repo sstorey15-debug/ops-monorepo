@@ -121,6 +121,7 @@ test('pending payment acknowledgement is fixed customer speech without internal 
   assert.equal(by.payment_pending.instruction.type,'static_text');
   assert.equal(by.payment_pending.instruction.text,'You reported submitting payment. I cannot verify payment or enrollment here, so please do not submit another payment while the status is uncertain. If you need help understanding access instructions, let me know.');
   for(const destination of ['access','checkout_incomplete','support']) assert.ok(by.payment_pending.edges.some(e=>e.destination_node_id===destination));
+  for(const destination of ['checkout_incomplete','completed','dnc']) assert.ok(by.payment_pending.finetune_transition_examples.some(e=>e.destination_node_id===destination));
   for(const destination of ['neutral_end','website_directed','interested']) assert.ok(!by.payment_pending.edges.some(e=>e.destination_node_id===destination),'acknowledged payment cannot have a pre-checkout ending');
  }
 });

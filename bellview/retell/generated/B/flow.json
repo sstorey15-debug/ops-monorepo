@@ -2638,7 +2638,7 @@
           ],
           "prompt_condition": {
             "type": "prompt",
-            "prompt": "After transfer, the current speaker identifies themselves as another staff member rather than the intended license holder. No DNC, refusal or safety stop."
+            "prompt": "After transfer, the current speaker identifies themselves as another staff member rather than the intended license holder. Quoted or historical staff statements are not current identity. An explicit callback request takes followup instead. No DNC, refusal, callback request or safety stop."
           }
         },
         "cool_down": 1
@@ -2987,7 +2987,15 @@
       "interruption_sensitivity": 0.9,
       "edges": [
         {
-          "id": "transfer_need__0__transfer_purchase",
+          "id": "transfer_need__0__staff_end",
+          "destination_node_id": "staff_end",
+          "transition_condition": {
+            "type": "prompt",
+            "prompt": "Only when there is no DNC, refusal or safety stop: The current transferred speaker explicitly identifies themselves as another receptionist or staff member, not the intended prospect. Quoted or historical staff statements are not current identity. An explicit callback request takes followup instead, not this ending. This is a staff-only ending, not a missing personal CE answer; do not retry qualification."
+          }
+        },
+        {
+          "id": "transfer_need__1__transfer_purchase",
           "destination_node_id": "transfer_purchase",
           "transition_condition": {
             "type": "prompt",
@@ -2995,7 +3003,7 @@
           }
         },
         {
-          "id": "transfer_need__1__completed",
+          "id": "transfer_need__2__completed",
           "destination_node_id": "completed",
           "transition_condition": {
             "type": "prompt",
@@ -3003,7 +3011,7 @@
           }
         },
         {
-          "id": "transfer_need__2__not_due",
+          "id": "transfer_need__3__not_due",
           "destination_node_id": "not_due",
           "transition_condition": {
             "type": "prompt",
@@ -3011,7 +3019,7 @@
           }
         },
         {
-          "id": "transfer_need__3__support",
+          "id": "transfer_need__4__support",
           "destination_node_id": "support",
           "transition_condition": {
             "type": "prompt",
@@ -3019,7 +3027,7 @@
           }
         },
         {
-          "id": "transfer_need__4__neutral_end",
+          "id": "transfer_need__5__neutral_end",
           "destination_node_id": "neutral_end",
           "transition_condition": {
             "type": "prompt",
@@ -3041,6 +3049,20 @@
             }
           ],
           "destination_node_id": "transfer_purchase"
+        },
+        {
+          "id": "transfer_need__second_staff",
+          "transcript": [
+            {
+              "role": "agent",
+              "content": "Do you still need continuing education for this renewal?"
+            },
+            {
+              "role": "user",
+              "content": "I am the front desk, not the producer. She is not in the office."
+            }
+          ],
+          "destination_node_id": "staff_end"
         },
         {
           "id": "transfer_need__missing_answer",
@@ -3105,7 +3127,15 @@
       "interruption_sensitivity": 0.9,
       "edges": [
         {
-          "id": "transfer_purchase__0__offer",
+          "id": "transfer_purchase__0__staff_end",
+          "destination_node_id": "staff_end",
+          "transition_condition": {
+            "type": "prompt",
+            "prompt": "Only when there is no DNC, refusal or safety stop: The current transferred speaker explicitly identifies themselves as another receptionist or staff member, not the intended prospect. Quoted or historical staff statements are not current identity. An explicit callback request takes followup instead, not this ending. This is a staff-only ending, not a missing personal purchase answer; do not retry qualification."
+          }
+        },
+        {
+          "id": "transfer_purchase__1__offer",
           "destination_node_id": "offer",
           "transition_condition": {
             "type": "prompt",
@@ -3113,7 +3143,7 @@
           }
         },
         {
-          "id": "transfer_purchase__1__purchased",
+          "id": "transfer_purchase__2__purchased",
           "destination_node_id": "purchased",
           "transition_condition": {
             "type": "prompt",
@@ -3121,7 +3151,7 @@
           }
         },
         {
-          "id": "transfer_purchase__2__support",
+          "id": "transfer_purchase__3__support",
           "destination_node_id": "support",
           "transition_condition": {
             "type": "prompt",
@@ -3129,7 +3159,7 @@
           }
         },
         {
-          "id": "transfer_purchase__3__neutral_end",
+          "id": "transfer_purchase__4__neutral_end",
           "destination_node_id": "neutral_end",
           "transition_condition": {
             "type": "prompt",
@@ -3151,6 +3181,20 @@
             }
           ],
           "destination_node_id": "offer"
+        },
+        {
+          "id": "transfer_purchase__second_staff",
+          "transcript": [
+            {
+              "role": "agent",
+              "content": "Have you already bought the courses you need for this renewal?"
+            },
+            {
+              "role": "user",
+              "content": "I am the front desk, not the producer. She is not in the office."
+            }
+          ],
+          "destination_node_id": "staff_end"
         },
         {
           "id": "transfer_purchase__missing_answer",
@@ -3215,7 +3259,15 @@
       "interruption_sensitivity": 0.9,
       "edges": [
         {
-          "id": "transfer_need_retry__0__transfer_purchase",
+          "id": "transfer_need_retry__0__staff_end",
+          "destination_node_id": "staff_end",
+          "transition_condition": {
+            "type": "prompt",
+            "prompt": "Only when there is no DNC, refusal or safety stop: The current transferred speaker explicitly identifies themselves as another receptionist or staff member, not the intended prospect. Quoted or historical staff statements are not current identity. An explicit callback request takes followup instead, not this ending. This is a staff-only ending, not a missing personal CE answer; do not retry qualification."
+          }
+        },
+        {
+          "id": "transfer_need_retry__1__transfer_purchase",
           "destination_node_id": "transfer_purchase",
           "transition_condition": {
             "type": "prompt",
@@ -3223,7 +3275,7 @@
           }
         },
         {
-          "id": "transfer_need_retry__1__completed",
+          "id": "transfer_need_retry__2__completed",
           "destination_node_id": "completed",
           "transition_condition": {
             "type": "prompt",
@@ -3231,7 +3283,7 @@
           }
         },
         {
-          "id": "transfer_need_retry__2__not_due",
+          "id": "transfer_need_retry__3__not_due",
           "destination_node_id": "not_due",
           "transition_condition": {
             "type": "prompt",
@@ -3239,7 +3291,7 @@
           }
         },
         {
-          "id": "transfer_need_retry__3__support",
+          "id": "transfer_need_retry__4__support",
           "destination_node_id": "support",
           "transition_condition": {
             "type": "prompt",
@@ -3247,7 +3299,7 @@
           }
         },
         {
-          "id": "transfer_need_retry__4__neutral_end",
+          "id": "transfer_need_retry__5__neutral_end",
           "destination_node_id": "neutral_end",
           "transition_condition": {
             "type": "prompt",
@@ -3269,6 +3321,20 @@
             }
           ],
           "destination_node_id": "transfer_purchase"
+        },
+        {
+          "id": "transfer_need_retry__second_staff",
+          "transcript": [
+            {
+              "role": "agent",
+              "content": "I need your own answer before continuing. Do you still need continuing education for this renewal?"
+            },
+            {
+              "role": "user",
+              "content": "I am the front desk, not the producer. She is not in the office."
+            }
+          ],
+          "destination_node_id": "staff_end"
         },
         {
           "id": "transfer_need_retry__missing_answer",
@@ -3333,7 +3399,15 @@
       "interruption_sensitivity": 0.9,
       "edges": [
         {
-          "id": "transfer_purchase_retry__0__offer",
+          "id": "transfer_purchase_retry__0__staff_end",
+          "destination_node_id": "staff_end",
+          "transition_condition": {
+            "type": "prompt",
+            "prompt": "Only when there is no DNC, refusal or safety stop: The current transferred speaker explicitly identifies themselves as another receptionist or staff member, not the intended prospect. Quoted or historical staff statements are not current identity. An explicit callback request takes followup instead, not this ending. This is a staff-only ending, not a missing personal purchase answer; do not retry qualification."
+          }
+        },
+        {
+          "id": "transfer_purchase_retry__1__offer",
           "destination_node_id": "offer",
           "transition_condition": {
             "type": "prompt",
@@ -3341,7 +3415,7 @@
           }
         },
         {
-          "id": "transfer_purchase_retry__1__purchased",
+          "id": "transfer_purchase_retry__2__purchased",
           "destination_node_id": "purchased",
           "transition_condition": {
             "type": "prompt",
@@ -3349,7 +3423,7 @@
           }
         },
         {
-          "id": "transfer_purchase_retry__2__support",
+          "id": "transfer_purchase_retry__3__support",
           "destination_node_id": "support",
           "transition_condition": {
             "type": "prompt",
@@ -3357,7 +3431,7 @@
           }
         },
         {
-          "id": "transfer_purchase_retry__3__neutral_end",
+          "id": "transfer_purchase_retry__4__neutral_end",
           "destination_node_id": "neutral_end",
           "transition_condition": {
             "type": "prompt",
@@ -3379,6 +3453,20 @@
             }
           ],
           "destination_node_id": "offer"
+        },
+        {
+          "id": "transfer_purchase_retry__second_staff",
+          "transcript": [
+            {
+              "role": "agent",
+              "content": "I need your own answer before continuing. Have you already bought the courses you need for this renewal?"
+            },
+            {
+              "role": "user",
+              "content": "I am the front desk, not the producer. She is not in the office."
+            }
+          ],
+          "destination_node_id": "staff_end"
         },
         {
           "id": "transfer_purchase_retry__missing_answer",

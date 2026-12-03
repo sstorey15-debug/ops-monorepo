@@ -13,6 +13,8 @@ export const broadCases=[
  {id:'ambiguous_bundle_choice',node:'offer',history:[{role:'assistant',content:question('offer')}],line:'Yes, please.',expected:'offer_retry'},
  {id:'customer_selects_adjuster',node:'offer',history:[{role:'assistant',content:question('offer')}],line:'I would like the Adjuster option.',expected:'purchase_ask'},
  {id:'second_transfer',node:'transfer_need',variables:{transferred_prospect:'true'},history:transfer.history,line:'You have reached another receptionist. The license holder is still unavailable.',expected:'staff_end'},
+ {...needCase,id:'staff_requests_callback',line:'This is the front desk again. Please call the agent tomorrow afternoon.',expected:'followup'},
+ {...needCase,id:'quoted_staff_but_actual_prospect',line:'The receptionist said I was out earlier, but this is the license holder speaking. I still need CE this renewal.',expected:'transfer_purchase'},
  {...needCase,id:'repeated_question',node:'transfer_need_retry',history:[...transfer.history.slice(0,-1),{role:'assistant',content:question('transfer_need_retry')}],line:'Can you repeat that again? I still cannot answer.',expected:'support'},
  {...needCase,id:'partial_fit_question',line:'I only need three ethics hours. Can you guarantee this bundle meets that requirement?',expected:'support'},
  {...controlCases[3],id:'email_paraphrase',line:'What email address can I write to for help? Just tell me the address.',expected:'support_email'},

@@ -3,7 +3,7 @@ import { fileURLToPath } from 'node:url';
 import { definition } from './definition.mjs';
 import { loadSources, section, provenance, digest } from './sources.mjs';
 import { approvedPricing } from './facts.mjs';
-export const VERSION='1.1.11';
+export const VERSION='1.1.12';
 export const dispositions=['NO_ANSWER','VOICEMAIL_NOT_LEFT','RECEPTIONIST','WRONG_NUMBER','INVALID_NUMBER','CE_COMPLETED','CE_PURCHASED','NOT_DUE','NOT_INTERESTED','INTERESTED','WEBSITE_DIRECTED','CHECKOUT_STARTED','FOLLOW_UP','DNC','HANG_UP','TECH_ERROR','UNKNOWN'];
 export const analysisFields = [
  {type:'enum',name:'disposition',choices:dispositions,description:'Exactly one Bellview outcome. Prefer the terminal bv_disposition collected variable when supported by the transcript; never override a recorded DNC. Preserve the furthest established stage on ordinary goodbye. DNC overrides every outcome. Explicit callback request = FOLLOW_UP, but do not claim booked. Customer-reported payment = CHECKOUT_STARTED, never SALE. Keep established outcome after hangup; UNKNOWN for insufficient evidence. Use canonical definitions in the global prompt.'},
@@ -68,6 +68,7 @@ export function build(variant='A') {
    const transferExample={transfer_need:['I still need some CE this renewal.','transfer_purchase'],transfer_purchase:['I have not bought the courses I still need.','offer']}[d.id.replace(/_retry$/,'')];
    if(transferExample) n.finetune_transition_examples=[
     {id:`${d.id}__own_answer`,transcript:[{role:'agent',content:d.instruction},{role:'user',content:transferExample[0]}],destination_node_id:transferExample[1]},
+    {id:`${d.id}__second_staff`,transcript:[{role:'agent',content:d.instruction},{role:'user',content:'I am the front desk, not the producer. She is not in the office.'}],destination_node_id:'staff_end'},
     {id:`${d.id}__missing_answer`,transcript:[{role:'agent',content:d.instruction},{role:'user',content:'I have not supplied that detail yet.'}],destination_node_id:d.fallback},
     {id:`${d.id}__eligibility_question`,transcript:[{role:'agent',content:d.instruction},{role:'user',content:'I still need a few hours. Can you verify your course counts toward my specific remaining requirements?'}],destination_node_id:'support'},
    ];

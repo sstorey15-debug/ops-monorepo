@@ -135,3 +135,14 @@ test('checkout ending is conditional fixed guidance without promising agent foll
   assert.equal(by.finish_checkout_incomplete.type,'end');
  }
 });
+
+
+test('transferred staff has a direct staff-only exit before missing-answer retry',()=>{
+ const by=Object.fromEntries(build().flow.nodes.map(n=>[n.id,n]));
+ assert.match(by.staff_end.global_node_setting.condition.prompt_condition.prompt,/explicit callback request takes followup/);
+ for(const id of ['transfer_need','transfer_purchase','transfer_need_retry','transfer_purchase_retry']){
+  assert.ok(by[id].edges.some(e=>e.destination_node_id==='staff_end'&&e.transition_condition.prompt.includes('explicit callback request')));
+  assert.ok(by[id].finetune_transition_examples.some(e=>e.destination_node_id==='staff_end'));
+  assert.ok(by[id].finetune_transition_examples.some(e=>e.id.endsWith('__own_answer')));
+ }
+});

@@ -2,7 +2,7 @@
 
 This directory builds the native visual Conversation Flow inside the existing operations repository. It creates one unpublished variant A test agent. It does not publish, attach numbers, place calls, send messages or take payments. The owner console stays read-only.
 
-**Local candidate:** Generated A/B/C files are version 1.1.11 (85 nodes, 229 transitions and 19 global entry conditions). They introduce Stephen Storey, give the recording/transcription notice without an AI self-introduction or consent question, explain all three bundle options and let the prospect choose. Asked directly about AI, they answer truthfully. Retell still contains version 1.1.1; these changes are local and unpublished.
+**Local candidate:** Generated A/B/C files are version 1.1.12 (85 nodes, 233 transitions and 19 global entry conditions). They introduce Stephen Storey, give the recording/transcription notice without an AI self-introduction or consent question, explain all three bundle options and let the prospect choose. Asked directly about AI, they answer truthfully. Retell still contains version 1.1.1; these changes are local and unpublished.
 
 ## Open and test the agent
 
@@ -56,7 +56,7 @@ There is no deployment in CI, watcher, automatic promotion, publish command or c
 
 Paid testing is paused. Before any future billable Retell action, the owner must approve its purpose, estimated cost and spending cap. Restoring credits does not authorize spending.
 
-Run `npm run retell:offline` with existing dependencies installed. The current suite has 166 local tests plus official SDK/OpenAPI checks. It covers explicit route replay, forced DNC at every conversation node, automatic notice transitions, customer bundle choice, recipient isolation, DNC notes and deliberate graph regressions. The test process removes Retell credentials and blocks fetch, HTTP, sockets and DNS. This is an in-process safeguard, not an OS security sandbox. No Retell or alternate model is used.
+Run `npm run retell:offline` with existing dependencies installed. The current suite has 167 local tests plus official SDK/OpenAPI checks. It covers explicit route replay, forced DNC at every conversation node, automatic notice transitions, customer bundle choice, recipient isolation, DNC notes and deliberate graph regressions. The test process removes Retell credentials and blocks fetch, HTTP, sockets and DNS. This is an in-process safeguard, not an OS security sandbox. No Retell or alternate model is used.
 
 `offline-routes.mjs` follows choices supplied by fixtures through the compiled graph, applies fixed native control values and checks the ending. It deliberately does not interpret caller language or execute prompt/global-return conditions. Harness tests enforce local-only inference prerequisites, output validation and result reuse. These passes establish structural properties; they are not new behavioral passes for the failed vendor conversations.
 
@@ -215,3 +215,7 @@ The fresh 1.1.9 suffix still misclassified a polite payment-status goodbye as co
 ## Fixed checkout ending candidate 1.1.11
 
 Candidate 1.1.10 matched all 26 focused routes and all six journeys, but its generated checkout goodbye incorrectly said the agent would wait for confirmation. A fixed conditional ending now tells the caller to wait for independent confirmation if payment was submitted and avoid another payment while uncertain. It promises no follow-up and makes no payment or enrollment claim. The native end node and CHECKOUT_STARTED disposition are unchanged.
+
+## Transferred staff candidate 1.1.12
+
+The 1.1.11 broad regression sent a second receptionist to a CE-question retry in both seeds. Transferred need/purchase stages now have direct staff-only exits and native staff examples. Current staff identity excludes quotes/history; an explicit callback request retains the follow-up path. The global transferred-staff condition uses those same exclusions. Two contrasting probes protect callback requests and actual prospects quoting earlier staff statements. Previous failures and unchanged test expectations remain preserved.

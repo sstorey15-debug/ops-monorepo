@@ -161,12 +161,14 @@ export function definition(variant) {
   // A new recipient supplies their own CE status; staff facts do not qualify them.
   nodes.push(
     node('transfer_need','Do you still need continuing education for this renewal?',[R.disco,R.safety],[
+      edge('staff_end','The current transferred speaker explicitly identifies themselves as another receptionist or staff member, not the intended prospect. Quoted or historical staff statements are not current identity. An explicit callback request takes followup instead, not this ending. This is a staff-only ending, not a missing personal CE answer; do not retry qualification.','I am another assistant, and the producer is not here.'),
       edge('transfer_purchase','The new recipient personally states a current CE need, full or partial, WITHOUT asking to verify or guarantee eligibility or credit applicability. An explicit verification question takes support instead, even when a CE need is stated. Explaining the catalog is not an eligibility guarantee.','I still need CE this renewal.'),
       edge('completed','They personally state CE is completed.','I finished all my CE.'),
       edge('not_due','They state there is no present CE need.','I do not need CE this cycle.'),
       edge('support','They ask to verify or guarantee individual eligibility, remaining required hours or exact credit applicability. This takes priority over asking another discovery question or continuing from a stated CE need; no missing answer is required first.','Will your bundle satisfy my remaining ethics requirement?'),
     ],{static:true}),
     node('transfer_purchase','Have you already bought the courses you need for this renewal?',[R.disco,R.safety],[
+      edge('staff_end','The current transferred speaker explicitly identifies themselves as another receptionist or staff member, not the intended prospect. Quoted or historical staff statements are not current identity. An explicit callback request takes followup instead, not this ending. This is a staff-only ending, not a missing personal purchase answer; do not retry qualification.','This is the front desk again; the agent is unavailable.'),
       edge('offer','The new recipient personally says they have not bought the courses they still need, with no request to verify individual eligibility or remaining requirements. An explicit verification request goes to support even when they have not purchased courses. Otherwise present all three options and let them choose.','No, I have not bought the courses I need.'),
       edge('purchased','They already bought all the courses they need.','Yes, I already bought everything I need.'),
       edge('support','Their remaining need or eligibility requires verification they request before proceeding.','I bought some courses; can you verify exactly what I still owe?'),
@@ -222,6 +224,6 @@ export function definition(variant) {
   }
   for(const n of nodes) for(const e of n.edges) if(e.to==='support') e.when+=' If they explicitly ask for the business support email address, take the global support_email ending instead.';
   const staff=nodes.find(n=>n.id==='receptionist');staff.global='The current speaker identifies themselves as office staff or a receptionist, not the intended license holder. No DNC, refusal or safety stop; quoted statements about somebody else do not qualify.';staff.transferGate='false';
-  const again=nodes.find(n=>n.id==='staff_end');again.global='After transfer, the current speaker identifies themselves as another staff member rather than the intended license holder. No DNC, refusal or safety stop.';again.transferGate='true';
+  const again=nodes.find(n=>n.id==='staff_end');again.global='After transfer, the current speaker identifies themselves as another staff member rather than the intended license holder. Quoted or historical staff statements are not current identity. An explicit callback request takes followup instead. No DNC, refusal, callback request or safety stop.';again.transferGate='true';
   return nodes;
 }

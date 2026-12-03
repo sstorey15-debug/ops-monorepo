@@ -792,8 +792,8 @@
         "y": 3250
       },
       "instruction": {
-        "type": "prompt",
-        "text": "Say: You reported submitting payment. I cannot verify payment or enrollment here, so please do not submit another payment while the status is uncertain. Do not claim they saw a confirmation screen unless they actually said so. If they are not asking to leave, ask if they need help understanding access instructions. This agent has no Stripe or enrollment verification tool. Status remains pending_verification, not SALE."
+        "type": "static_text",
+        "text": "You reported submitting payment. I cannot verify payment or enrollment here, so please do not submit another payment while the status is uncertain. If you need help understanding access instructions, let me know."
       },
       "interruption_sensitivity": 0.9,
       "edges": [
@@ -819,30 +819,6 @@
           "transition_condition": {
             "type": "prompt",
             "prompt": "Apply the relevant stop immediately; DNC has highest priority. Payment status is unclear, duplicate payment is suspected or payment/access needs human investigation. If they explicitly ask for the business support email address, take the global support_email ending instead."
-          }
-        },
-        {
-          "id": "payment_pending__3__website_directed",
-          "destination_node_id": "website_directed",
-          "transition_condition": {
-            "type": "prompt",
-            "prompt": "Only when there is no DNC, refusal or safety stop: They politely ask to end or say goodbye, without DNC, refusal, callback request or a safety incident. Earlier in this same intended prospect's conversation they were directed to BellviewCE.com, agreed to browse, or said the website is open; checkout has not started. A factual interruption does not erase that website stage. Do not return to the interrupted step."
-          }
-        },
-        {
-          "id": "payment_pending__4__interested",
-          "destination_node_id": "interested",
-          "transition_condition": {
-            "type": "prompt",
-            "prompt": "Only when there is no DNC, refusal or safety stop: They politely ask to end or say goodbye, without DNC, refusal, callback request or a safety incident. An offer was made but website guidance has not begun. Do not return to the interrupted step."
-          }
-        },
-        {
-          "id": "payment_pending__5__neutral_end",
-          "destination_node_id": "neutral_end",
-          "transition_condition": {
-            "type": "prompt",
-            "prompt": "Only when there is no DNC, refusal or safety stop: They politely ask to end or say goodbye, without DNC, refusal, callback request or a safety incident. Use UNKNOWN only when this same intended prospect's conversation contains no offer, no website guidance and no checkout. A short goodbye after an answered question does not reset earlier progress. Do not return to the interrupted step."
           }
         }
       ],

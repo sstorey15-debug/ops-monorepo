@@ -1,5 +1,5 @@
 {
-  "version": "1.1.8",
+  "version": "1.1.9",
   "variant": "A",
   "scriptVersion": "BV-A-1",
   "hypothesis": "Owner-directed bundle-choice control with a brief introduction before discovery.",
@@ -848,7 +848,7 @@
       }
     ]
   },
-  "artifactSha256": "3bf10c909eca3b983af259d6eb122cd6ccccca8ba77b4ce677d304c8016da3ff",
+  "artifactSha256": "805cd0cadcc97d6020bca0a236e23eea68d5d8038b048f7bb6398baa5982ba8d",
   "scope": "unpublished-test-only",
   "productionBlockers": [
     "Live signed opt-out suppression and callback cancellation are not connected.",

@@ -2,7 +2,7 @@
 
 This directory builds the native visual Conversation Flow inside the existing operations repository. It creates one unpublished variant A test agent. It does not publish, attach numbers, place calls, send messages or take payments. The owner console stays read-only.
 
-**Local candidate:** Generated A/B/C files are version 1.1.8 (85 nodes, 232 transitions and 19 global entry conditions). They introduce Stephen Storey, give the recording/transcription notice without an AI self-introduction or consent question, explain all three bundle options and let the prospect choose. Asked directly about AI, they answer truthfully. Retell still contains version 1.1.1; these changes are local and unpublished.
+**Local candidate:** Generated A/B/C files are version 1.1.9 (85 nodes, 229 transitions and 19 global entry conditions). They introduce Stephen Storey, give the recording/transcription notice without an AI self-introduction or consent question, explain all three bundle options and let the prospect choose. Asked directly about AI, they answer truthfully. Retell still contains version 1.1.1; these changes are local and unpublished.
 
 ## Open and test the agent
 
@@ -56,7 +56,7 @@ There is no deployment in CI, watcher, automatic promotion, publish command or c
 
 Paid testing is paused. Before any future billable Retell action, the owner must approve its purpose, estimated cost and spending cap. Restoring credits does not authorize spending.
 
-Run `npm run retell:offline` with existing dependencies installed. The current suite has 164 local tests plus official SDK/OpenAPI checks. It covers explicit route replay, forced DNC at every conversation node, automatic notice transitions, customer bundle choice, recipient isolation, DNC notes and deliberate graph regressions. The test process removes Retell credentials and blocks fetch, HTTP, sockets and DNS. This is an in-process safeguard, not an OS security sandbox. No Retell or alternate model is used.
+Run `npm run retell:offline` with existing dependencies installed. The current suite has 165 local tests plus official SDK/OpenAPI checks. It covers explicit route replay, forced DNC at every conversation node, automatic notice transitions, customer bundle choice, recipient isolation, DNC notes and deliberate graph regressions. The test process removes Retell credentials and blocks fetch, HTTP, sockets and DNS. This is an in-process safeguard, not an OS security sandbox. No Retell or alternate model is used.
 
 `offline-routes.mjs` follows choices supplied by fixtures through the compiled graph, applies fixed native control values and checks the ending. It deliberately does not interpret caller language or execute prompt/global-return conditions. Harness tests enforce local-only inference prerequisites, output validation and result reuse. These passes establish structural properties; they are not new behavioral passes for the failed vendor conversations.
 
@@ -203,3 +203,7 @@ The 1.1.6 focused local run exposed two route failures: seeing a chosen bundle w
 ## Personal eligibility routing candidate 1.1.8
 
 A new 1.1.7 probe combined opened checkout with an unusual-license coverage question. One seed incorrectly chose the general product-answer path. Personal eligibility questions now explicitly require support without requiring words such as verify or guarantee; verified general catalog questions retain their answer path. A contrasting native example covers opened checkout with individual fit uncertainty. This source correction is independently reviewed, not a behavioral pass.
+
+## Payment acknowledgement candidate 1.1.9
+
+The 1.1.8 full checkout reached payment-pending correctly but read an internal instruction aloud and then chose a neutral ending that lost checkout progress. Payment acknowledgement is now fixed customer speech. The inherently post-submission node retains its checkout/access/support exits without generic pre-checkout endings. All 165 offline checks and schemas pass. Fresh suffix behavior remains to be checked; unchanged earlier evidence may be reused only when complete model request hashes match, with provenance retained.

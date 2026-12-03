@@ -1,5 +1,5 @@
 {
-  "version": "1.1.8",
+  "version": "1.1.9",
   "variant": "B",
   "scriptVersion": "BV-B-1",
   "hypothesis": "A brief confirmed recap before the offer may improve perceived relevance.",
@@ -848,7 +848,7 @@
       }
     ]
   },
-  "artifactSha256": "ed39b58fa0e7de4b5820272658cac3c339d9ad0c50ad2d6fb67c0d58845ccebe",
+  "artifactSha256": "d2fb197c632a37bcce16d1f9e59ce73fc96eb5d8325bc948c4194657bfd8b110",
   "scope": "unpublished-test-only",
   "productionBlockers": [
     "Live signed opt-out suppression and callback cancellation are not connected.",

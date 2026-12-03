@@ -85,11 +85,11 @@ export function definition(variant) {
       edge('checkout_error','A field, bank authentication, decline or technical problem blocks progress.','The card was declined.'),
       edge('checkout_incomplete','They stop before submission or want to leave checkout unfinished.','I need to stop here and leave checkout for later.'),
     ],{static:true}),
-    node('payment_pending',"Say: You reported submitting payment. I cannot verify payment or enrollment here, so please do not submit another payment while the status is uncertain. Do not claim they saw a confirmation screen unless they actually said so. If they are not asking to leave, ask if they need help understanding access instructions. This agent has no Stripe or enrollment verification tool. Status remains pending_verification, not SALE.",[R.verify], [
+    node('payment_pending','You reported submitting payment. I cannot verify payment or enrollment here, so please do not submit another payment while the status is uncertain. If you need help understanding access instructions, let me know.', [R.verify], [
       edge('access','They ask how to access the courses after reporting submission.','How do I get into my courses?'),
       edge('checkout_incomplete','They understand payment is unverified and are ready to end.','Understood, I will wait for confirmation. Goodbye.'),
       edge('support','Payment status is unclear, duplicate payment is suspected or payment/access needs human investigation.','I might have been charged twice.'),
-    ],{global:'The prospect reports they have just submitted payment during this call, at any stage. Past actual submission only, not a future plan, hypothetical, old course purchase or intention to submit. No DNC, refusal, callback request or safety concern. Do not re-enter after this same actual submission was acknowledged in payment_pending or access. Earlier privacy instructions or conditional statements about submission are not acknowledgement of an actual payment report.'}),
+    ],{static:true,global:'The prospect reports they have just submitted payment during this call, at any stage. Past actual submission only, not a future plan, hypothetical, old course purchase or intention to submit. No DNC, refusal, callback request or safety concern. Do not re-enter after this same actual submission was acknowledged in payment_pending or access. Earlier privacy instructions or conditional statements about submission are not acknowledgement of an actual payment report.'}),
     node('access','Explain that existing enrollment emails may contain LearnWorlds access instructions; this is not sending a purchase link. Customer privately uses the email supplied at checkout. Access lasts 12 months under approved terms, not a renewal extension. Do not say paid, enrolled, active or confirmed. Never advise buying again for missing access.',[R.access], [
       edge('checkout_incomplete','They understand access guidance and want to end.','Thanks, I will check my enrollment instructions.'),
       edge('support','Access is missing or does not match the purchased bundle.','I cannot access the courses.'),
@@ -210,7 +210,9 @@ export function definition(variant) {
   for(const n of nodes.filter(n=>n.returnWhen)) n.instruction+=' Before answering or returning, check whether the caller is now ending the call. For a polite goodbye, read earlier messages from this same intended prospect: if they already opened BellviewCE.com or accepted website guidance and have not started checkout, take website_directed. If they started checkout, take checkout_incomplete. If only an offer was made, take interested. Use neutral_end only before all of these. Answering a factual question does not reset the earlier stage. DNC, explicit refusal, callback requests and safety stops still take priority.';
   // An interruption must also have a native exit when the caller says goodbye.
   // Global return conditions cannot safely assume they want to resume selling.
-  for(const n of nodes.filter(n=>n.global&&!n.type&&n.id!=='followup')) {
+  // Payment acknowledgement already proves checkout progress; it must retain its
+  // explicit checkout ending rather than gain impossible pre-checkout exits.
+  for(const n of nodes.filter(n=>n.global&&!n.type&&!['followup','payment_pending'].includes(n.id))) {
     for(const [to,stage] of [
       ['checkout_incomplete','Checkout has already started or payment was reported.'],
       ['website_directed','Earlier in this same intended prospect\'s conversation they were directed to BellviewCE.com, agreed to browse, or said the website is open; checkout has not started. A factual interruption does not erase that website stage.'],

@@ -340,3 +340,15 @@ calls, or a send/dial tool reaches an agent while the checker passes.
 **Validation:** Eight consumer tests and all 124 kit tests pass. Fifteen Sites tests cover actual Miniflare D1, authentication, expiry, isolation, overflow, transaction rollback, durable failure markers and replay. A cross-component synthetic check imports only production numbers and blocks unresolved opt-outs with zero calling-adapter loads. The independent review passed after tightening ingestion readiness and last-moment expiry checks. Retell inference, phone calls, and cloud-model requests are excluded from this validation. Version 1.1.5 of the local conversation candidate separately passes 157 offline checks; its fresh model journey run remains in progress, with all earlier failures preserved.
 
 **Reopen if:** the owner identifies a different calling system or external callback scheduler, Sites source identity changes, production agent bindings are approved, delivery failures require reconciliation, or a live end-to-end suppression check reveals a gap. Callback rows are blocked from dialing, not deleted or represented as cancelled.
+
+## 2026-12-03 — Bound checkout speech to observed customer progress
+
+**Status:** local candidate 1.1.6; unpublished and not approved for dispatch.
+
+**Decision:** Replace generated bundle observation, selection, terms/readiness, private-payment and error clarification with fixed speech. Preserve direct advance when the prospect has already selected their chosen bundle and opened checkout. Distinguish actual submitted-payment reports from future intent and keep combined future-contact opt-outs highest priority.
+
+**Evidence:** The preserved 1.1.5 local run matched 5/6 journey routes with 22 local requests and no inference errors, but invented UI/phone enrollment, omitted material terms, and falsely confirmed enrollment after misrouting an actual payment report. Its broad stage was intentionally skipped before inference; these findings remain failures.
+
+**Validation:** Independent source review passed; 164 offline tests and SDK/OpenAPI validation passed. Nine new local model probes cover chosen/selected bundles, terms/readiness, actual versus future payment, and combined opt-outs. Critical payment probes run first and stop further testing on failure. Generated payment-pending and ending speech still require fresh behavioral review. Offline tests do not certify model behavior or call readiness. No Retell or cloud inference is authorized.
+
+**Tradeoff:** Fixed questions reduce unsupported checkout details, but the local model must still recognize context and route correctly; no fixture label or forced transition substitutes for that evidence.

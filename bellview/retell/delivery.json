@@ -150,23 +150,23 @@
     "privateReview": "voice/operations/retell/local-comparison-v1/review.json"
   },
   "localCandidate": {
-    "version": "1.1.5",
-    "artifactSha256": "d9f60fb7bdd45719aee62b0e0389e89b68e100d4a5a46f4e8907349541a6605d",
-    "nodes": 83,
-    "explicitTransitions": 218,
+    "version": "1.1.6",
+    "artifactSha256": "48694a4e6db2f900b203841558a271144dbd66e82fcfe9fde7d6e3187bbd7196",
+    "nodes": 85,
+    "explicitTransitions": 232,
     "deployed": false,
     "retellRequests": 0,
     "cloudModelRequests": 0,
-    "offlineTests": 157,
+    "offlineTests": 164,
     "repositoryGuards": 46,
     "operationsTests": 17,
     "kitTests": 124,
-    "behavioralStatus": "Fresh full journeys then broad regression in progress; no current model pass certification",
-    "privateReview": "voice/operations/retell/local-journey-fix-1.1.5/",
+    "behavioralStatus": "Critical payment/DNC local probes in progress; no model pass certification for this candidate.",
+    "privateReview": "voice/operations/retell/local-checkout-fix-1.1.6/",
     "changes": [
-      "Static discovery and first website question prevent generated introductions and invented navigation.",
-      "Curated node speech excludes appended raw methodology while retaining provenance.",
-      "Eligibility, loaded-page continuation, departure and recording-only refusal have distinct routing."
+      "Static bundle observation and chosen-bundle selection preserve direct progress when checkout is already open.",
+      "Static checkout verification includes price, material terms and readiness to proceed privately.",
+      "Static private-payment and error speech prevent invented UI, phone enrollment, and enrollment confirmation; actual submission routing distinguishes future intent."
     ],
     "limitations": [
       "Local surrogate model, not Retell/audio certification.",
@@ -266,6 +266,30 @@
       "journeyRouteMatches": 3,
       "wordingPassesCertified": 0,
       "localInferenceRequests": 47
+    },
+    {
+      "version": "1.1.5",
+      "artifactSha256": "d9f60fb7bdd45719aee62b0e0389e89b68e100d4a5a46f4e8907349541a6605d",
+      "nodes": 83,
+      "explicitTransitions": 218,
+      "deployed": false,
+      "retellRequests": 0,
+      "cloudModelRequests": 0,
+      "offlineTests": 159,
+      "repositoryGuards": 46,
+      "operationsTests": 17,
+      "kitTests": 124,
+      "behavioralStatus": "Completed: 5/6 journey routes, 22 local model requests, 0 inference errors; five wording findings including false enrollment confirmation. Broad intentionally skipped before inference because candidate was superseded.",
+      "privateReview": "voice/operations/retell/local-journey-fix-1.1.5/",
+      "changes": [
+        "Static discovery and first website question prevent generated introductions and invented navigation.",
+        "Curated node speech excludes appended raw methodology while retaining provenance.",
+        "Eligibility, loaded-page continuation, departure and recording-only refusal have distinct routing."
+      ],
+      "limitations": [
+        "Local surrogate model, not Retell/audio certification.",
+        "Actual owner calling path and production binding remain unconfigured."
+      ]
     }
   ],
   "webhookVerification": {

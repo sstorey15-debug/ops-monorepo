@@ -362,3 +362,13 @@ calls, or a send/dial tool reaches an agent while the checker passes.
 **Evidence:** Candidate 1.1.6 passed all six critical payment probes but failed four of twelve other checks: both seeds confused visible option with opened checkout and missing option with selectable product. All 18 requests completed without execution errors. Full journeys and broad regression were held. No failed input or expected destination changed.
 
 **Validation:** Fresh independent source review and all 164 offline checks passed. Added a model probe for open checkout with an unresolved eligibility question. Behavioral and voice readiness remain unproven; no Retell/cloud inference or calling is authorized.
+
+## 2026-12-03 — Personal fit questions need no special keywords
+
+**Status:** local candidate 1.1.8; unpublished, fresh model testing underway.
+
+**Decision:** Personal/particular-license eligibility questions go directly to support without requiring explicit words such as verify or guarantee. General verified catalog/process questions retain their answer path; a final-exam question provides a contrasting model probe.
+
+**Evidence:** Candidate 1.1.7 corrected both earlier bundle-routing failures in both seeds and matched 9/10 focused routes. One opened-checkout plus unusual-license question chose product_question instead of support. Ten local requests completed without execution errors; subsequent stages were held. The failed input and expected destination are preserved.
+
+**Validation:** Independent source review, 164 offline tests, and SDK/OpenAPI checks pass. An existing structural assertion was updated to match the clearer condition wording; behavioral expected destinations were not relaxed. Critical eligibility/general-product contrast runs before remaining controls and full journeys. No Retell/cloud inference or phone calls were used.

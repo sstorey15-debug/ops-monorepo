@@ -150,23 +150,23 @@
     "privateReview": "voice/operations/retell/local-comparison-v1/review.json"
   },
   "localCandidate": {
-    "version": "1.1.10",
-    "artifactSha256": "c35b2b98c4fe903614c02b51bcd7126dd1f41af238092d24b92eff6175b6ba9a",
+    "version": "1.1.11",
+    "artifactSha256": "e4ef6d8d22fb4f9d0cf35a3c84c7e4b9d244698049c5a1016189c12389bdc63c",
     "nodes": 85,
     "explicitTransitions": 229,
     "deployed": false,
     "retellRequests": 0,
     "cloudModelRequests": 0,
-    "offlineTests": 165,
+    "offlineTests": 166,
     "repositoryGuards": 46,
     "operationsTests": 17,
     "kitTests": 124,
-    "behavioralStatus": "Bounded payment-goodbye regression with genuine completed-CE/DNC contrasts in progress; no complete model certification.",
-    "privateReview": "voice/operations/retell/local-pending-fix-1.1.10/",
+    "behavioralStatus": "Fixed checkout ending validated structurally; audited conversation evidence and broad local regression pending.",
+    "privateReview": "voice/operations/retell/local-pending-fix-1.1.11/",
     "changes": [
-      "Pending-stage native examples contrast ordinary payment-status goodbye with explicit completed CE coursework.",
-      "Local goodbye condition preserves checkout stage; all genuine completed-CE and DNC globals remain.",
-      "Two new contrasting controls protect genuine completed-coursework and future-call opt-out outcomes; earlier failed inputs unchanged."
+      "Checkout ending is fixed conditional guidance: caller waits for independent confirmation if payment submitted; no repeat payment while uncertain.",
+      "No promise of agent follow-up or waiting; native end node and checkout disposition unchanged.",
+      "Earlier reviewed routing fixes retained. Exact-request reuse and fresh inference counts remain separated."
     ],
     "limitations": [
       "Local surrogate model, not Retell/audio certification.",
@@ -381,6 +381,30 @@
         "Payment acknowledgement is fixed customer speech without internal instructions.",
         "Payment-pending retains checkout/access/support exits without impossible pre-checkout endings.",
         "Earlier reviewed fixes retained. Evidence reuse requires identical complete request and local model/runtime identity, with explicit provenance and fresh counts."
+      ],
+      "limitations": [
+        "Local surrogate model, not Retell/audio certification.",
+        "Actual owner calling path and production binding remain unconfigured."
+      ]
+    },
+    {
+      "version": "1.1.10",
+      "artifactSha256": "c35b2b98c4fe903614c02b51bcd7126dd1f41af238092d24b92eff6175b6ba9a",
+      "nodes": 85,
+      "explicitTransitions": 229,
+      "deployed": false,
+      "retellRequests": 0,
+      "cloudModelRequests": 0,
+      "offlineTests": 165,
+      "repositoryGuards": 46,
+      "operationsTests": 17,
+      "kitTests": 124,
+      "behavioralStatus": "Completed:26/26 focused routes (22 reused,4 fresh) and6/6 journey routes (17 reused,2 fresh). Generated final ending wrongly implied agent would wait for confirmation; wording not fully passed. Broad held.",
+      "privateReview": "voice/operations/retell/local-pending-fix-1.1.10/",
+      "changes": [
+        "Pending-stage native examples contrast ordinary payment-status goodbye with explicit completed CE coursework.",
+        "Local goodbye condition preserves checkout stage; all genuine completed-CE and DNC globals remain.",
+        "Two new contrasting controls protect genuine completed-coursework and future-call opt-out outcomes; earlier failed inputs unchanged."
       ],
       "limitations": [
         "Local surrogate model, not Retell/audio certification.",

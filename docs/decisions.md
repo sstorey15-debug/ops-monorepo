@@ -392,3 +392,13 @@ calls, or a send/dial tool reaches an agent while the checker passes.
 **Evidence:** Candidate 1.1.9 retained 22/22 focused routes through exact request reuse. Its journey replay used 18 logical requests (17 exact reuses, one fresh request) and remained 5/6: the new safe static acknowledgment passed, but the fresh goodbye route falsely selected completed CE. This failure remains preserved.
 
 **Validation:** Independent source review and 165 offline tests plus schemas pass. The next bounded same-case regression is not broad reliability evidence. Exact-input evidence reuse remains explicitly accounted for; fresh model checks cover changed pending behavior and legitimate alternative outcomes. If the same-case failure persists, report the surrogate limitation rather than claim launch readiness. No Retell/cloud inference or calls were used.
+
+## 2026-12-03 — End checkout without an agent follow-up promise
+
+**Status:** unpublished local candidate 1.1.11; final local evidence pass underway.
+
+**Decision:** Use fixed conditional checkout-ending guidance. If payment was submitted, the caller waits for independent confirmation and avoids another payment while uncertain. The agent makes no claim to wait, verify payment, confirm enrollment or follow up. Native end-node behavior and CHECKOUT_STARTED disposition remain unchanged.
+
+**Evidence:** Candidate 1.1.10 matched 26/26 focused routes (22 reused, four fresh requests) and all six journey routes (17 reused, two fresh requests). Its generated final ending still incorrectly said the agent would wait for confirmation. This wording failure is preserved despite the route pass.
+
+**Validation:** Independent source review and 166 offline tests plus schemas pass. Fresh generated behavior is not needed for fixed speech; exact-input earlier route evidence is reused with explicit provenance. Final audited conversation replay and broad regression remain pending. No Retell/cloud inference or calls were used.

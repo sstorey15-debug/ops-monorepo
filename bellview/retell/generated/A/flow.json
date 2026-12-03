@@ -478,7 +478,7 @@
           "destination_node_id": "checkout_total",
           "transition_condition": {
             "type": "prompt",
-            "prompt": "Only when there is no DNC, refusal or safety stop: They have already selected their personally chosen bundle on the website and opened its checkout. Use their completed progress without repeating selection."
+            "prompt": "Only when there is no DNC, refusal or safety stop: They explicitly report the checkout page for their personally chosen bundle is now open, with no missing or unfamiliar product and no unresolved eligibility or fit question. Any such concern requires support even when checkout is open. Seeing or choosing a bundle on the catalog page is NOT opening checkout. Without an affirmative report of checkout being open, use the bundle selection step for an observed chosen option. Use completed checkout progress without repeating selection."
           }
         },
         {
@@ -486,7 +486,7 @@
           "destination_node_id": "bundle_select",
           "transition_condition": {
             "type": "prompt",
-            "prompt": "Only when there is no DNC, refusal or safety stop: They report that the bundle they personally chose is visible on the page, but have not yet selected it and opened checkout. Use only their own current choice and observed options, never infer a license or choice."
+            "prompt": "Only when there is no DNC, refusal or safety stop: They affirm their personally chosen bundle is actually listed and visible on the page, and have not reported that its checkout is open. Do NOT use this when they cannot find that bundle, describe only an unfamiliar course, or question product fit; those require support. This includes a simple report of seeing the chosen option: they need not explicitly say they have not selected it. A personal choice is not evidence of opening checkout. Use only their own current choice and observed options, never infer a license or choice."
           }
         },
         {
@@ -494,7 +494,7 @@
           "destination_node_id": "support",
           "transition_condition": {
             "type": "prompt",
-            "prompt": "Apply the relevant stop immediately; DNC has highest priority. The personally chosen bundle is absent, the listed course is unfamiliar, or eligibility is uncertain. Do not guess the correct product from a vague description. If they explicitly ask for the business support email address, take the global support_email ending instead."
+            "prompt": "Apply the relevant stop immediately; DNC has highest priority. Use support immediately if they cannot find their personally chosen bundle, only an unfamiliar course is listed, or product eligibility is uncertain. Naming a desired bundle while saying it is missing does not mean it is visible. Do not ask them to select an absent or unfamiliar option. If they explicitly ask for the business support email address, take the global support_email ending instead."
           }
         },
         {
@@ -516,13 +516,27 @@
             },
             {
               "role": "user",
-              "content": "I see the Adjuster option I chose, but have not opened checkout."
+              "content": "The Adjuster bundle I want is listed here."
             }
           ],
           "destination_node_id": "bundle_select"
         },
         {
           "id": "bundle__stage_1",
+          "transcript": [
+            {
+              "role": "agent",
+              "content": "What bundle options do you see on the website?"
+            },
+            {
+              "role": "user",
+              "content": "My chosen Life and Health bundle is missing; the only course shown is one I do not recognize."
+            }
+          ],
+          "destination_node_id": "support"
+        },
+        {
+          "id": "bundle__stage_2",
           "transcript": [
             {
               "role": "agent",
@@ -574,7 +588,7 @@
           "destination_node_id": "checkout_total",
           "transition_condition": {
             "type": "prompt",
-            "prompt": "Only when there is no DNC, refusal or safety stop: They confirm they selected their personally chosen bundle and opened its checkout."
+            "prompt": "Only when there is no DNC, refusal or safety stop: They confirm they selected their personally chosen bundle and opened its checkout, with no missing or unfamiliar product and no unresolved eligibility or fit question. Any such concern requires support even when checkout is open."
           }
         },
         {
@@ -3619,7 +3633,7 @@
           "destination_node_id": "checkout_total_retry",
           "transition_condition": {
             "type": "prompt",
-            "prompt": "Only when there is no DNC, refusal or safety stop: They have already selected their personally chosen bundle on the website and opened its checkout. Use their completed progress without repeating selection."
+            "prompt": "Only when there is no DNC, refusal or safety stop: They explicitly report the checkout page for their personally chosen bundle is now open, with no missing or unfamiliar product and no unresolved eligibility or fit question. Any such concern requires support even when checkout is open. Seeing or choosing a bundle on the catalog page is NOT opening checkout. Without an affirmative report of checkout being open, use the bundle selection step for an observed chosen option. Use completed checkout progress without repeating selection."
           }
         },
         {
@@ -3627,7 +3641,7 @@
           "destination_node_id": "bundle_select_retry",
           "transition_condition": {
             "type": "prompt",
-            "prompt": "Only when there is no DNC, refusal or safety stop: They report that the bundle they personally chose is visible on the page, but have not yet selected it and opened checkout. Use only their own current choice and observed options, never infer a license or choice."
+            "prompt": "Only when there is no DNC, refusal or safety stop: They affirm their personally chosen bundle is actually listed and visible on the page, and have not reported that its checkout is open. Do NOT use this when they cannot find that bundle, describe only an unfamiliar course, or question product fit; those require support. This includes a simple report of seeing the chosen option: they need not explicitly say they have not selected it. A personal choice is not evidence of opening checkout. Use only their own current choice and observed options, never infer a license or choice."
           }
         },
         {
@@ -3635,7 +3649,7 @@
           "destination_node_id": "support",
           "transition_condition": {
             "type": "prompt",
-            "prompt": "Apply the relevant stop immediately; DNC has highest priority. The personally chosen bundle is absent, the listed course is unfamiliar, or eligibility is uncertain. Do not guess the correct product from a vague description. If they explicitly ask for the business support email address, take the global support_email ending instead."
+            "prompt": "Apply the relevant stop immediately; DNC has highest priority. Use support immediately if they cannot find their personally chosen bundle, only an unfamiliar course is listed, or product eligibility is uncertain. Naming a desired bundle while saying it is missing does not mean it is visible. Do not ask them to select an absent or unfamiliar option. If they explicitly ask for the business support email address, take the global support_email ending instead."
           }
         },
         {
@@ -3687,7 +3701,7 @@
           "destination_node_id": "checkout_total_retry",
           "transition_condition": {
             "type": "prompt",
-            "prompt": "Only when there is no DNC, refusal or safety stop: They confirm they selected their personally chosen bundle and opened its checkout."
+            "prompt": "Only when there is no DNC, refusal or safety stop: They confirm they selected their personally chosen bundle and opened its checkout, with no missing or unfamiliar product and no unresolved eligibility or fit question. Any such concern requires support even when checkout is open."
           }
         },
         {

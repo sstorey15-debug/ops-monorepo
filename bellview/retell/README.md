@@ -2,7 +2,7 @@
 
 This directory builds the native visual Conversation Flow inside the existing operations repository. It creates one unpublished variant A test agent. It does not publish, attach numbers, place calls, send messages or take payments. The owner console stays read-only.
 
-**Local candidate:** Generated A/B/C files are version 1.1.6 (85 nodes, 232 transitions and 19 global entry conditions). They introduce Stephen Storey, give the recording/transcription notice without an AI self-introduction or consent question, explain all three bundle options and let the prospect choose. Asked directly about AI, they answer truthfully. Retell still contains version 1.1.1; these changes are local and unpublished.
+**Local candidate:** Generated A/B/C files are version 1.1.7 (85 nodes, 232 transitions and 19 global entry conditions). They introduce Stephen Storey, give the recording/transcription notice without an AI self-introduction or consent question, explain all three bundle options and let the prospect choose. Asked directly about AI, they answer truthfully. Retell still contains version 1.1.1; these changes are local and unpublished.
 
 ## Open and test the agent
 
@@ -195,3 +195,7 @@ The 1.1.5 journeys reached checkout stages that earlier failures had prevented t
 The 1.1.6 candidate uses fixed bundle-observation, chosen-bundle selection, price/terms/readiness, private-payment, and error-clarification speech. A prospect who already selected their bundle and opened checkout advances directly without redundant selection. Unclear observation/selection gets one bounded retry, then support. Payment speech forbids resubmission and does not verify enrollment; contrasting native examples distinguish reported submission from a future intention. These source constraints and offline checks do not establish model routing or call readiness.
 
 `checkoutCases` in `local-readiness.mjs` provides focused probes for the new stages. `runReadiness({stage:'broad', cases, directory})` accepts a nonempty, uniquely named subset and binds that selection into its report identity. Default report directories include the current candidate version; existing reports remain unchanged. New local tests must review generated payment-pending/closing language as well as routing. No Retell inference or deployment is included.
+
+## Bundle routing candidate 1.1.7
+
+The 1.1.6 focused local run exposed two route failures: seeing a chosen bundle was treated as opened checkout, and an absent chosen bundle was treated as selectable. Version 1.1.7 requires an affirmative checkout-open report for direct progress and an actually visible chosen option for selection; missing or unfamiliar products go to support. Native examples contrast these states without changing the failing test inputs or expected routes. All 164 offline checks pass; new local model evidence is pending. Earlier failure artifacts remain preserved.

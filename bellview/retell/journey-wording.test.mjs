@@ -59,6 +59,10 @@ test('bundle observation and selection use fixed speech while preserving complet
    assert.ok(by[id].edges.some(e=>e.destination_node_id==='website_directed'));
   }
   assert.ok(by.bundle.edges.some(e=>e.destination_node_id==='bundle_select'));
+  assert.match(by.bundle.edges.find(e=>e.destination_node_id==='checkout_total').transition_condition.prompt,/Without an affirmative report of checkout being open/);
+  for(const id of ['bundle','bundle_select']) assert.match(by[id].edges.find(e=>e.destination_node_id==='checkout_total').transition_condition.prompt,/Any such concern requires support even when checkout is open/);
+  assert.match(by.bundle.edges.find(e=>e.destination_node_id==='bundle_select').transition_condition.prompt,/need not explicitly say/);
+  assert.ok(by.bundle.finetune_transition_examples.some(e=>e.destination_node_id==='support'&&e.transcript.at(-1).content.includes('bundle is missing')));
   assert.ok(by.bundle.edges.some(e=>e.destination_node_id==='checkout_total'),'already-completed progress skips redundant selection');
   assert.ok(by.bundle_retry.edges.some(e=>e.destination_node_id==='bundle_select_retry'));
   assert.ok(by.bundle_select_retry.edges.some(e=>e.destination_node_id==='checkout_total_retry'));

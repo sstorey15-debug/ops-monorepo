@@ -1,5 +1,7 @@
 # Bellview CE | Call Dispositions
 
+Version: 1.1 | Updated: December 3, 2026 | Request-versus-booking clarification; canonical codes unchanged
+
 ## 1. Purpose
 
 Define standardized outcomes for outbound sales calls. All AI closers, the QA agent, the analytics agent, and the owner dashboard must use the same definitions.
@@ -13,7 +15,7 @@ Assign exactly one primary disposition to each completed call. Use the most spec
 | NO_ANSWER | No Answer | Nobody answers and no voicemail is left. | Eligible for approved retry policy. |
 | VOICEMAIL_LEFT | Voicemail Left | A permitted voicemail is successfully left. | Eligible for approved voicemail callback policy. |
 | VOICEMAIL_NOT_LEFT | Voicemail Not Left | Voicemail is reached but no message is left. | Apply approved retry policy. |
-| RECEPTIONIST | Receptionist / Staff | Staff or answering service answers, but the target agent is not reached. | Retry or use agreed callback time. |
+| RECEPTIONIST | Receptionist / Staff | Staff or answering service answers, but the target agent is not reached and no more specific outcome applies. | End staff-only interaction; further contact requires approved policy. An explicit callback request uses FOLLOW_UP. |
 | WRONG_NUMBER | Wrong Number | Number is confirmed not to belong to the target or associated agency. | Flag contact number for correction. |
 | INVALID_NUMBER | Invalid / Disconnected | Carrier or dialer reports an invalid or disconnected number. | Suppress invalid number pending correction. |
 | CE_COMPLETED | Agent Reached – Completed CE | Target agent confirms CE is complete. | Close current renewal-cycle outreach. |
@@ -23,9 +25,9 @@ Assign exactly one primary disposition to each completed call. Use the most spec
 | INTERESTED | Interested | Target agent expresses interest but does not purchase or agree to a specific callback. | Follow approved contact policy. |
 | WEBSITE_DIRECTED | Website Directed | Agent verbally directs prospect to BellviewCE.com, and prospect agrees to visit, but checkout is not started or confirmed. | Record website referral; no sale credit. |
 | CHECKOUT_STARTED | Checkout Started | Prospect confirms beginning checkout during the call, but payment is not verified. | Reconcile with Stripe; follow up only as permitted. |
-| FOLLOW_UP | Follow-Up Requested | Prospect or staff agrees to a specific callback or requests later contact. | Schedule callback within approved policy. |
+| FOLLOW_UP | Follow-Up Requested | Prospect or staff explicitly requests later contact or agrees to a specific callback request; no booking is implied. | Record requested details. Schedule only through an authorized scheduler within approved policy and verify the booking; otherwise state it is not booked or guaranteed. |
 | SALE | Sale | A successful, non-test Stripe payment is verified and attributed to this call. | Close sales outreach and initiate normal enrollment workflow. |
-| DNC | Do Not Call | Recipient requests no further calls or otherwise withdraws permission to call. | Immediately suppress relevant contact identifiers; cancel pending callbacks. |
+| DNC | Do Not Call | Recipient requests no further calls or otherwise withdraws permission to call. | End the call immediately and record the DNC request; suppress relevant identifiers and cancel pending callbacks through authorized systems. Verify those actions separately; never claim unverified completion. No retry while suppressed. |
 | HANG_UP | Hang-Up / Disconnected Call | Call ends before a meaningful outcome can be established. | Record whether target was reached; apply approved retry policy. |
 | TECH_ERROR | Technical Error | Dialer, voice agent, connection, or integration failure prevents normal call completion. | Log error; investigate before retrying. |
 | UNKNOWN | Unknown / Review Required | Available evidence is insufficient or conflicting. | Send to QA review; do not invent an outcome. |
@@ -34,7 +36,7 @@ Assign exactly one primary disposition to each completed call. Use the most spec
 
 1. DNC overrides every other disposition for outreach purposes. A verified purchase remains a separate transaction record even if a customer requests no more calls.
 2. Record SALE only after payment verification. Verbal promises, website visits, checkout attempts, and payment screenshots alone are not verified sales.
-3. When a callback is explicitly agreed, use FOLLOW_UP unless DNC or a verified sale takes precedence. Preserve the underlying sales stage in a separate field.
+3. When a callback is explicitly requested by the prospect or staff, use FOLLOW_UP unless DNC or a verified sale takes precedence. A question about availability alone is not a request. Preserve the underlying sales stage separately; this disposition does not mean a callback was booked.
 4. A receptionist conversation is not a live target-agent conversation. An answering service is not voicemail.
 5. An agent who already purchased CE is different from an agent who completed CE.
 6. If a prospect hangs up after communicating a clear outcome, record that outcome rather than HANG_UP.
@@ -59,13 +61,13 @@ Assign exactly one primary disposition to each completed call. Use the most spec
 | target_agent_reached | true, false, or null if uncertain. |
 | meaningful_sales_conversation | true, false, or null if uncertain. |
 | sales_stage | not_reached, reached, qualified, interested, website_directed, checkout_started, or paid; null if unknown. |
-| license_type | Adjuster, P&C, Life & Health, other, or unknown. |
+| license_type | Adjuster, P&C, Life & Health, other, or unknown, only if already verified or volunteered. Do not ask license type or infer it from bundle choice. |
 | renewal_date | Known renewal date; preserve source and verification status. |
 | current_ce_status | completed, purchased, needs_ce, not_due, or unknown. |
 | current_provider | Provider stated by prospect; null if unknown. |
 | objections | Array of objection codes supported by conversation. |
-| callback_at | Agreed or authorized callback timestamp; otherwise null. |
-| do_not_call | Boolean; update suppression immediately if true. |
+| callback_at | Requested or agreed callback timestamp with timezone when known; otherwise null. Not evidence of a booking. Preserve any verified booking/cancellation reference separately. |
+| do_not_call | Boolean; record the request and update suppression immediately if true. Missing system confirmation is unresolved, not permission to retry. |
 | payment_reference | Verified Stripe payment identifier; otherwise null. |
 | payment_status | none, pending, succeeded, failed, or refunded. |
 | summary | Brief factual summary, without unnecessary personal information. |
@@ -92,11 +94,14 @@ Objections are secondary tags, not primary dispositions. Multiple tags may apply
 
 ## 6. Callback management
 
+These are operational requirements, not claims that a scheduler is installed. The current local closer has no callback booking or cancellation tool. It records a request and ends without promising an appointment or outreach; an authorized calling system must supply and verify scheduling/cancellation separately.
+
 - Use the approved campaign retry limits, permitted calling hours, and suppression rules from the compliance and campaign configuration files.
 - Prioritize explicitly requested callbacks.
-- Store callback time, timezone, prospect identifier, and reason.
+- Store the requested callback time, timezone, prospect identifier and reason when supplied. Do not invent a time, availability or confirmed appointment. Record a verified booking or cancellation only when the responsible system provides evidence.
 - Check suppression and payment status before every new attempt.
 - Cancel sales callbacks after verified purchase or a do-not-call request.
+- An opt-out ends the conversation immediately; record the request without asking the recipient to confirm it. A pending cancellation or suppression failure must block further calls until resolved; it is not a reason to retry.
 - Do not automatically retry UNKNOWN or TECH_ERROR without appropriate review.
 - Retry intervals and maximum attempts are owner-configured; this file does not authorize additional calls.
 

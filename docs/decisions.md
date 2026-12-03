@@ -422,3 +422,11 @@ calls, or a send/dial tool reaches an agent while the checker passes.
 **Evidence:** Candidate 1.1.12 matched 26/28 broad probes (14 reused, 14 fresh), with both staff-callback seeds incorrectly ending as receptionist. Those failures remain preserved. The initial 1.1.13 local attempt was cancelled after a missing native-example regression was found, retaining one uncertain pending request without retry. Final corrected source uses separate evidence.
 
 **Validation:** Independent source review, 168 offline tests, 46 repository guards and boundary check passed. Focused transferred-staff contrasts 8/8; 8 fresh local requests, 0 exact reuses. Full current-artifact broad/journey suite not rerun; no Retell/audio certification. No paid Retell, cloud inference, calls or Stripe actions were performed.
+
+## 2026-12-03 — Reconcile Markdown training and QA with current conversation rules
+
+**Status:** reviewed training revision; unpublished local candidate 1.1.14.
+
+**Decision:** Align the sales script, shared methodology, objection handling, product checklist, compliance wording, QA references, dispositions, checkout conversation guidance and manifest. Use Stephen Storey with the existing recording notice and no permission question or unsolicited AI introduction; answer AI questions truthfully. Explain three bundles and confirm the prospect's choice without a license interview, clarify vague agreement, protect prospect information from gatekeepers, exclude unapproved competitor claims, require accurate exam statements, and distinguish callback requests from verified bookings. Preserve immediate DNC termination and notation. Financial instructions, calling authorization and release-evaluation requirements are unchanged.
+
+**Validation:** Independent Markdown review passed. Regenerated local A/B/C artifacts and source provenance; 168 offline tests, schema checks, 46 repository guards and the app boundary check passed. No routing topology changes. No model inference, Retell requests, calls, Stripe actions or deployment. Prior 1.1.13 behavioral evidence is preserved under its original fingerprint and does not certify this revised artifact.

@@ -150,41 +150,25 @@
     "privateReview": "voice/operations/retell/local-comparison-v1/review.json"
   },
   "localCandidate": {
-    "version": "1.1.13",
-    "artifactSha256": "e93f4038d499b6e122d2246e80e6e191e5eb3bc1126183d9a04a57767e55bf18",
+    "version": "1.1.14",
+    "artifactSha256": "83a8f28589976692e71dc517cce880f19350047dfe85f0513573f8e36497882f",
     "nodes": 85,
-    "explicitTransitions": 237,
     "deployed": false,
     "retellRequests": 0,
     "cloudModelRequests": 0,
-    "offlineTests": 168,
-    "repositoryGuards": 46,
-    "operationsTests": 17,
-    "kitTests": 124,
-    "behavioralStatus": "Focused transferred-staff contrasts 8/8; 8 fresh local requests, 0 exact reuses. Full current-artifact broad/journey suite not rerun; no Retell/audio certification.",
-    "privateReview": "voice/operations/retell/local-pending-fix-1.1.13-final/review.json",
+    "behavioralStatus": "Not retested after Markdown reconciliation. Prior 1.1.13 focused results apply only to that prior artifact.",
     "changes": [
-      "Explicit callback route in transferred need/purchase stages and bounded retries.",
-      "Curated native callback contrast distinguishes staff requesting later contact from staff-only departure.",
-      "DNC priority, genuine-prospect qualification and no-booking-guarantee ending preserved."
+      "Reconciled conversation and QA Markdown with current owner instructions.",
+      "Rebuilt local A/B/C artifacts and source provenance without deploying or changing routing topology."
     ],
     "limitations": [
-      "Local surrogate model, not Retell/audio certification.",
-      "Actual owner calling path and production binding remain unconfigured."
+      "No local model or Retell/audio verification of this revised artifact.",
+      "Full release evaluation, actual calling host and live endpoint access remain unresolved."
     ],
-    "focusedValidation": {
-      "cases": 8,
-      "matches": 8,
-      "failures": 0,
-      "executionErrors": 0,
-      "logicalRequests": 8,
-      "reusedRequests": 0,
-      "freshLocalInferenceRequests": 8,
-      "abortedEarlierAttempt": {
-        "status": "cancelled with one uncertain request; no automatic retry",
-        "review": "voice/operations/retell/local-pending-fix-1.1.13/callback-focus/aborted-review.json"
-      }
-    }
+    "offlineTests": 168,
+    "repositoryGuards": 46,
+    "independentSourceReview": "passed",
+    "boundaryCheck": "passed"
   },
   "priorLocalCandidates": [
     {
@@ -471,6 +455,43 @@
         "Local surrogate model, not Retell/audio certification.",
         "Actual owner calling path and production binding remain unconfigured."
       ]
+    },
+    {
+      "version": "1.1.13",
+      "artifactSha256": "e93f4038d499b6e122d2246e80e6e191e5eb3bc1126183d9a04a57767e55bf18",
+      "nodes": 85,
+      "explicitTransitions": 237,
+      "deployed": false,
+      "retellRequests": 0,
+      "cloudModelRequests": 0,
+      "offlineTests": 168,
+      "repositoryGuards": 46,
+      "operationsTests": 17,
+      "kitTests": 124,
+      "behavioralStatus": "Focused transferred-staff contrasts 8/8; 8 fresh local requests, 0 exact reuses. Full current-artifact broad/journey suite not rerun; no Retell/audio certification.",
+      "privateReview": "voice/operations/retell/local-pending-fix-1.1.13-final/review.json",
+      "changes": [
+        "Explicit callback route in transferred need/purchase stages and bounded retries.",
+        "Curated native callback contrast distinguishes staff requesting later contact from staff-only departure.",
+        "DNC priority, genuine-prospect qualification and no-booking-guarantee ending preserved."
+      ],
+      "limitations": [
+        "Local surrogate model, not Retell/audio certification.",
+        "Actual owner calling path and production binding remain unconfigured."
+      ],
+      "focusedValidation": {
+        "cases": 8,
+        "matches": 8,
+        "failures": 0,
+        "executionErrors": 0,
+        "logicalRequests": 8,
+        "reusedRequests": 0,
+        "freshLocalInferenceRequests": 8,
+        "abortedEarlierAttempt": {
+          "status": "cancelled with one uncertain request; no automatic retry",
+          "review": "voice/operations/retell/local-pending-fix-1.1.13/callback-focus/aborted-review.json"
+        }
+      }
     }
   ],
   "webhookVerification": {

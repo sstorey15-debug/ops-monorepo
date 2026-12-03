@@ -1,5 +1,7 @@
 # Bellview CE | Live Checkout Process
 
+Conversation guidance revision: 1.1 | December 3, 2026. Callback and bundle-choice wording reconciled; financial integration instructions unchanged.
+
 ## 1. Purpose
 
 Train AI closers to guide Texas insurance professionals through the purchase of a Bellview Continuing Education bundle during a live phone conversation.
@@ -26,11 +28,11 @@ The objective is a successfully paid order, not a website visit, verbal commitme
 2. Ask whether the page has loaded.
 3. If the prospect is using the same phone for the call, suggest speakerphone if convenient and safe.
 4. Ask what the prospect sees if the page differs from expectations. Do not invent button labels or page layouts.
-5. If the prospect is driving or otherwise unable to use the website safely, stop the walkthrough and arrange a permitted callback if requested.
+5. If the prospect is driving or otherwise unable to use the website safely, stop the walkthrough and record a permitted callback request if volunteered; do not prolong a driving or safety situation to collect details.
 
 ## 4. Select the correct Texas CE bundle
 
-| Prospect's license type | Bundle |
+| Catalog option (not a license interview) | Bundle |
 | --- | --- |
 | Texas insurance adjuster | Texas Adjuster CE bundle |
 | Texas Property and Casualty producer | Texas P&C CE bundle |
@@ -40,7 +42,7 @@ The objective is a successfully paid order, not a website visit, verbal commitme
 
 > You chose the [bundle name] option. Please select that bundle on the page.
 
-Confirm that the page displays the bundle the prospect chose, without asking their license category. If the prospect holds multiple licenses or has unusual CE requirements, use the approved product and compliance references. Do not assume multiple bundles are necessary or that one bundle satisfies every requirement. Escalate unresolved eligibility questions.
+Explain P&C, Life & Health and Adjuster options before asking for a choice. A vague “yes, please” is not a bundle choice: ask whether they know which bundle they want or have questions about the options. Proceed only after their choice and willingness to continue are clear. Confirm that the page displays the bundle the prospect chose, without asking their license category. If the prospect holds multiple licenses or has unusual CE requirements, use the approved product and compliance references. Do not assume multiple bundles are necessary or that one bundle satisfies every requirement. Escalate unresolved eligibility questions.
 
 ## 5. Explain the price and reporting fee
 
@@ -88,7 +90,7 @@ The prospect must enter their own information. Ask them to verify the license nu
 
 > Enter your Texas insurance license number where requested, and double-check your email address. That's important for your enrollment and course reporting.
 
-If the prospect cannot locate the license number, use the approved license lookup procedure if available. Otherwise, allow the prospect to locate it or arrange a permitted callback. Do not collect unnecessary personal information in call notes.
+If the prospect cannot locate the license number, use the approved license lookup procedure if available. Otherwise, allow the prospect to locate it or record a permitted callback request. Do not collect unnecessary personal information in call notes.
 
 ## 8. Payment security during the call
 
@@ -221,9 +223,11 @@ For a confirmed purchase:
 
 > Thank you for choosing Bellview Continuing Education. Your payment is confirmed. Check your email for your course access instructions, and have a great day.
 
-For an incomplete purchase with an agreed callback:
+For an incomplete purchase with a callback request:
 
-> No problem. I'll follow up at the time we agreed on, and we can finish the process together.
+The current agent has no connected scheduler. Record volunteered time and timezone as requested details, not a confirmed appointment. Only a separately verified scheduling result could justify saying a callback is booked.
+
+> I've noted your callback request. A callback is not booked or guaranteed. Thank you, and goodbye.
 
 For a prospect who declines:
 

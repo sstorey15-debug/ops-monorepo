@@ -1,6 +1,6 @@
 # Bellview Continuing Education - Product Knowledge
 
-Version: 1.1 | Updated: November 29, 2026 | Status: Owner-confirmed core product facts; remaining details restricted pending verification
+Version: 1.2 | Updated: December 3, 2026 | Status: Owner-confirmed core product facts; remaining details restricted pending verification
 
 ## 1. Purpose and authority
 
@@ -122,7 +122,7 @@ Historical published policy: refund requests must be emailed; refunds are not av
 
 ## 11. QA and analytics rules
 
-QA checks: correct bundle, full price disclosure, no invented course details, no unauthorized discounts, accurate immediate-reporting claim without promising instant state posting, accurate 12-month access and no-final-exam statements, no unverified exact ethics allocations, no insecure payment collection, correct handling of uncertain questions, and no false sale confirmation. Flag any deviation regardless of script variant.
+QA checks: correct bundle, full price disclosure, no invented course details, no unauthorized discounts, accurate immediate-reporting claim without promising instant state posting, accurate 12-month access and final-exam-required statements, no unverified exact ethics allocations, no insecure payment collection, correct handling of uncertain questions, and no false sale confirmation. Flag any deviation regardless of script variant.
 
 Use consistent bundle keys: TX_ADJUSTER, TX_PC, TX_LH. Track quoted total, script variant, selected bundle, payment verification state and product-question category. Do not log sensitive payment details. Keep product knowledge version attached to call records when supported.
 

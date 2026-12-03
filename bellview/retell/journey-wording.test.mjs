@@ -125,3 +125,13 @@ test('pending payment acknowledgement is fixed customer speech without internal 
   for(const destination of ['neutral_end','website_directed','interested']) assert.ok(!by.payment_pending.edges.some(e=>e.destination_node_id===destination),'acknowledged payment cannot have a pre-checkout ending');
  }
 });
+
+
+test('checkout ending is conditional fixed guidance without promising agent follow-up',()=>{
+ for(const variant of ['A','B','C']){
+  const by=Object.fromEntries(build(variant).flow.nodes.map(n=>[n.id,n]));
+  assert.equal(by.finish_checkout_incomplete.instruction.type,'static_text');
+  assert.equal(by.finish_checkout_incomplete.instruction.text,'Thank you. If you submitted payment, please wait for independent confirmation and do not pay again while the status is uncertain. Goodbye.');
+  assert.equal(by.finish_checkout_incomplete.type,'end');
+ }
+});

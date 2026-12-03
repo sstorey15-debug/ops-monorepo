@@ -3,7 +3,7 @@ import { fileURLToPath } from 'node:url';
 import { definition } from './definition.mjs';
 import { loadSources, section, provenance, digest } from './sources.mjs';
 import { approvedPricing } from './facts.mjs';
-export const VERSION='1.1.10';
+export const VERSION='1.1.11';
 export const dispositions=['NO_ANSWER','VOICEMAIL_NOT_LEFT','RECEPTIONIST','WRONG_NUMBER','INVALID_NUMBER','CE_COMPLETED','CE_PURCHASED','NOT_DUE','NOT_INTERESTED','INTERESTED','WEBSITE_DIRECTED','CHECKOUT_STARTED','FOLLOW_UP','DNC','HANG_UP','TECH_ERROR','UNKNOWN'];
 export const analysisFields = [
  {type:'enum',name:'disposition',choices:dispositions,description:'Exactly one Bellview outcome. Prefer the terminal bv_disposition collected variable when supported by the transcript; never override a recorded DNC. Preserve the furthest established stage on ordinary goodbye. DNC overrides every outcome. Explicit callback request = FOLLOW_UP, but do not claim booked. Customer-reported payment = CHECKOUT_STARTED, never SALE. Keep established outcome after hangup; UNKNOWN for insufficient evidence. Use canonical definitions in the global prompt.'},

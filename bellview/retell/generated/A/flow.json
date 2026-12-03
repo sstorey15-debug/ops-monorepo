@@ -4240,8 +4240,8 @@
         "y": 8450
       },
       "instruction": {
-        "type": "prompt",
-        "text": "Thank them. If payment was submitted, remind them it is pending independent verification and not to pay again while uncertain. Do not claim a sale or enrollment. End politely."
+        "type": "static_text",
+        "text": "Thank you. If you submitted payment, please wait for independent confirmation and do not pay again while the status is uncertain. Goodbye."
       },
       "speak_during_execution": true
     },

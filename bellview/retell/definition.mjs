@@ -144,7 +144,7 @@ export function definition(variant) {
     end('not_due','NOT_DUE','Thanks for clarifying your timing. Have a good day.','The intended prospect states CE is not due and has no current need, without DNC, refusal, callback request or safety concern.'),
     end('interested','INTERESTED','No problem. You can review BellviewCE.com at your own pace. Thank you for your time.'),
     end('website_directed','WEBSITE_DIRECTED','You can visit BellviewCE.com when convenient. Thank you for your time.'),
-    end('checkout_incomplete','CHECKOUT_STARTED','Thank them. If payment was submitted, remind them it is pending independent verification and not to pay again while uncertain. Do not claim a sale or enrollment. End politely.',undefined,{static:false}),
+    end('checkout_incomplete','CHECKOUT_STARTED','Thank you. If you submitted payment, please wait for independent confirmation and do not pay again while the status is uncertain. Goodbye.'),
     end('staff_end','RECEPTIONIST','Thank you for your time. Goodbye.'),
     end('followup_end','FOLLOW_UP','Thank you. Your requested follow-up details are noted, but no callback is booked or guaranteed. You can reach Bellview through BellviewCE.com. Goodbye.'),
     end('unclear','UNKNOWN','Sorry, we are having trouble hearing each other. You can reach Bellview through BellviewCE.com. Goodbye.','Audio is still unclear after one clarification, or the user remains silent after one presence check. Do not prolong the call when the recipient is silent.'),

@@ -94,3 +94,24 @@ test('freshness expiring during post-sync validation prevents dispatch',async()=
  const {out,calls}=await run(p,{fetcher,clock});
  assert.equal(calls.length,0);assert.ok(out.skipped.some(x=>/expired during validation/.test(x.why)));
 });
+
+test('enabling required suppression mid-run stops before the next adapter invocation',async()=>{
+ const p=makeProject('suppression-enabled-midrun');
+ const {out,calls}=await run(p,{onDial:()=>{
+  const c=JSON.parse(readFileSync(p.paths.config,'utf8'));
+  c.suppression_sync=config;writeFileSync(p.paths.config,JSON.stringify(c));
+ }});
+ assert.deepEqual(calls.map(row=>row.contact_id),['C-001']);
+ assert.ok(out.skipped.some(row=>/enabled mid-run; restart required/.test(row.why)));
+});
+
+test('snapshot expiry after reservation prevents calling and preserves the attempt reservation',async()=>{
+ const p=project('expired-reservation');let requests=0;const good=server();
+ const fetcher=async(...args)=>{requests++;return good(...args);};
+ const clock=()=>new Date(requests>=2&&existsSync(join(p.state,'dispatch-log.jsonl'))?now+30000:now);
+ const {out,calls}=await run(p,{fetcher,clock});
+ assert.equal(calls.length,0);
+ assert.ok(out.skipped.some(row=>/expired after reservation/.test(row.why)));
+ assert.match(readFileSync(p.paths.attempts,'utf8'),/\+15125550101,.*dispatched/);
+ assert.equal(readFileSync(join(p.state,'dispatch-log.jsonl'),'utf8').trim().split('\n').length,1);
+});

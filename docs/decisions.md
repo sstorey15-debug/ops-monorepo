@@ -402,3 +402,13 @@ calls, or a send/dial tool reaches an agent while the checker passes.
 **Evidence:** Candidate 1.1.10 matched 26/26 focused routes (22 reused, four fresh requests) and all six journey routes (17 reused, two fresh requests). Its generated final ending still incorrectly said the agent would wait for confirmation. This wording failure is preserved despite the route pass.
 
 **Validation:** Independent source review and 166 offline tests plus schemas pass. Fresh generated behavior is not needed for fixed speech; exact-input earlier route evidence is reused with explicit provenance. Final audited conversation replay and broad regression remain pending. No Retell/cloud inference or calls were used.
+
+## 2026-12-03 — End second-staff transfers without asking CE questions
+
+**Status:** unpublished local candidate 1.1.12; focused transfer retest underway.
+
+**Decision:** Add direct staff-only exits and native contrasts to transferred need/purchase stages and their bounded retries. Require current staff identity rather than quotes/history; explicit callback requests retain followup. Apply the same exclusions to the existing transferred-staff global condition.
+
+**Evidence:** Candidate 1.1.11 matched 26/26 focused routes and all six scenarios (four full scripted journeys, two checkpoints) using 44 identical-request reuses. Its broad regression matched 22/24 using 24 fresh requests with no errors. Both failures asked a second receptionist for CE information instead of ending staff-only. All eight broad DNC checks passed. Current scenario wording was reviewed appropriate; source failures remain archived.
+
+**Validation:** Independent source review, 167 offline tests and schemas pass. Two new contrasting probes cover staff callback requests and actual prospects quoting earlier staff remarks. Changed transferred-state requests require fresh inference; any unaffected request reuse remains hash/model verified and explicitly accounted for. No Retell/cloud inference or calls were used.

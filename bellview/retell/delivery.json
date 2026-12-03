@@ -150,23 +150,23 @@
     "privateReview": "voice/operations/retell/local-comparison-v1/review.json"
   },
   "localCandidate": {
-    "version": "1.1.11",
-    "artifactSha256": "e4ef6d8d22fb4f9d0cf35a3c84c7e4b9d244698049c5a1016189c12389bdc63c",
+    "version": "1.1.12",
+    "artifactSha256": "9eb2338d84b412ce7df3678c80ac25efa965c941bdfaad4d96e3a5bbbca1da28",
     "nodes": 85,
-    "explicitTransitions": 229,
+    "explicitTransitions": 233,
     "deployed": false,
     "retellRequests": 0,
     "cloudModelRequests": 0,
-    "offlineTests": 166,
+    "offlineTests": 167,
     "repositoryGuards": 46,
     "operationsTests": 17,
     "kitTests": 124,
-    "behavioralStatus": "Fixed checkout ending validated structurally; audited conversation evidence and broad local regression pending.",
-    "privateReview": "voice/operations/retell/local-pending-fix-1.1.11/",
+    "behavioralStatus": "Transferred staff regression and callback/actual-prospect contrasts pending; existing matched requests reusable only by exact request/model identity.",
+    "privateReview": "voice/operations/retell/local-pending-fix-1.1.12/",
     "changes": [
-      "Checkout ending is fixed conditional guidance: caller waits for independent confirmation if payment submitted; no repeat payment while uncertain.",
-      "No promise of agent follow-up or waiting; native end node and checkout disposition unchanged.",
-      "Earlier reviewed routing fixes retained. Exact-request reuse and fresh inference counts remain separated."
+      "Transferred qualification stages have direct staff-only exits and native staff contrasts.",
+      "Current staff identity excludes quoted or historical staff remarks; explicit callback requests keep followup.",
+      "Transferred-staff global condition uses matching exclusions; unchanged nontransferred requests remain eligible for exact reuse."
     ],
     "limitations": [
       "Local surrogate model, not Retell/audio certification.",
@@ -405,6 +405,30 @@
         "Pending-stage native examples contrast ordinary payment-status goodbye with explicit completed CE coursework.",
         "Local goodbye condition preserves checkout stage; all genuine completed-CE and DNC globals remain.",
         "Two new contrasting controls protect genuine completed-coursework and future-call opt-out outcomes; earlier failed inputs unchanged."
+      ],
+      "limitations": [
+        "Local surrogate model, not Retell/audio certification.",
+        "Actual owner calling path and production binding remain unconfigured."
+      ]
+    },
+    {
+      "version": "1.1.11",
+      "artifactSha256": "e4ef6d8d22fb4f9d0cf35a3c84c7e4b9d244698049c5a1016189c12389bdc63c",
+      "nodes": 85,
+      "explicitTransitions": 229,
+      "deployed": false,
+      "retellRequests": 0,
+      "cloudModelRequests": 0,
+      "offlineTests": 166,
+      "repositoryGuards": 46,
+      "operationsTests": 17,
+      "kitTests": 124,
+      "behavioralStatus": "Completed:26/26 focused routes and6/6 scenarios (4 full scripted journeys,2 checkpoints) via44 exact reuses; broad22/24 with24 fresh local requests,0 errors. Only second-staff transfer pair failed. Current scenario wording reviewed appropriate.",
+      "privateReview": "voice/operations/retell/local-pending-fix-1.1.11/",
+      "changes": [
+        "Checkout ending is fixed conditional guidance: caller waits for independent confirmation if payment submitted; no repeat payment while uncertain.",
+        "No promise of agent follow-up or waiting; native end node and checkout disposition unchanged.",
+        "Earlier reviewed routing fixes retained. Exact-request reuse and fresh inference counts remain separated."
       ],
       "limitations": [
         "Local surrogate model, not Retell/audio certification.",

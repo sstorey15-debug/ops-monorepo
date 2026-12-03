@@ -150,8 +150,8 @@
     "privateReview": "voice/operations/retell/local-comparison-v1/review.json"
   },
   "localCandidate": {
-    "version": "1.1.9",
-    "artifactSha256": "805cd0cadcc97d6020bca0a236e23eea68d5d8038b048f7bb6398baa5982ba8d",
+    "version": "1.1.10",
+    "artifactSha256": "c35b2b98c4fe903614c02b51bcd7126dd1f41af238092d24b92eff6175b6ba9a",
     "nodes": 85,
     "explicitTransitions": 229,
     "deployed": false,
@@ -161,12 +161,12 @@
     "repositoryGuards": 46,
     "operationsTests": 17,
     "kitTests": 124,
-    "behavioralStatus": "Audited exact-request evidence reuse and fresh affected payment suffix pending; no complete model pass certification.",
-    "privateReview": "voice/operations/retell/local-checkout-fix-1.1.9/",
+    "behavioralStatus": "Bounded payment-goodbye regression with genuine completed-CE/DNC contrasts in progress; no complete model certification.",
+    "privateReview": "voice/operations/retell/local-pending-fix-1.1.10/",
     "changes": [
-      "Payment acknowledgement is fixed customer speech without internal instructions.",
-      "Payment-pending retains checkout/access/support exits without impossible pre-checkout endings.",
-      "Earlier reviewed fixes retained. Evidence reuse requires identical complete request and local model/runtime identity, with explicit provenance and fresh counts."
+      "Pending-stage native examples contrast ordinary payment-status goodbye with explicit completed CE coursework.",
+      "Local goodbye condition preserves checkout stage; all genuine completed-CE and DNC globals remain.",
+      "Two new contrasting controls protect genuine completed-coursework and future-call opt-out outcomes; earlier failed inputs unchanged."
     ],
     "limitations": [
       "Local surrogate model, not Retell/audio certification.",
@@ -357,6 +357,30 @@
         "Personal license-fit questions require support without explicit verify or guarantee wording.",
         "General product side path remains for verified catalog/process facts; added contrasting exam-question probe.",
         "Earlier bundle, checkout speech and payment fixes retained; all earlier failures preserved."
+      ],
+      "limitations": [
+        "Local surrogate model, not Retell/audio certification.",
+        "Actual owner calling path and production binding remain unconfigured."
+      ]
+    },
+    {
+      "version": "1.1.9",
+      "artifactSha256": "805cd0cadcc97d6020bca0a236e23eea68d5d8038b048f7bb6398baa5982ba8d",
+      "nodes": 85,
+      "explicitTransitions": 229,
+      "deployed": false,
+      "retellRequests": 0,
+      "cloudModelRequests": 0,
+      "offlineTests": 165,
+      "repositoryGuards": 46,
+      "operationsTests": 17,
+      "kitTests": 124,
+      "behavioralStatus": "Completed: 22/22 focused routes via exact reuse; journeys 5/6 (18 logical requests:17 reused,1 fresh). Fresh pending goodbye misrouted to completed CE; fixed acknowledgement safe. Broad held.",
+      "privateReview": "voice/operations/retell/local-pending-fix-1.1.9/",
+      "changes": [
+        "Payment acknowledgement is fixed customer speech without internal instructions.",
+        "Payment-pending retains checkout/access/support exits without impossible pre-checkout endings.",
+        "Earlier reviewed fixes retained. Evidence reuse requires identical complete request and local model/runtime identity, with explicit provenance and fresh counts."
       ],
       "limitations": [
         "Local surrogate model, not Retell/audio certification.",

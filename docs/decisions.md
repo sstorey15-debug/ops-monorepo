@@ -382,3 +382,13 @@ calls, or a send/dial tool reaches an agent while the checker passes.
 **Evidence:** Version 1.1.8 passed 22/22 focused routes and 5/6 full conversation routes using 41 fresh local requests with no execution errors. Its pending reply leaked an internal instruction, and its final goodbye incorrectly chose UNKNOWN. Other reviewed journey wording passed. Failed artifacts remain unchanged.
 
 **Validation:** Independent source review and 165 offline tests plus schemas pass. A reviewed private adapter may reuse actual responses only when the complete request hash and local model/runtime identity match. It preserves failures, forces fresh inference for conflicting stored responses or changed histories, and records per-request provenance. Logical/reused/fresh counts must be reported separately; inherited evidence is not a fresh model pass. Changed payment suffix and broad regression still require validation. No Retell/cloud inference or calls were used.
+
+## 2026-12-03 — Bounded correction for false completed-CE ending
+
+**Status:** unpublished local candidate 1.1.10; targeted regression underway.
+
+**Decision:** Clarify payment-pending departure with native contrasting examples: payment-status acknowledgment/goodbye is CHECKOUT_STARTED, while an actual statement of completed CE coursework retains CE_COMPLETED. Keep global completed/DNC routes; add separate contrasting model probes for both legitimate outcomes.
+
+**Evidence:** Candidate 1.1.9 retained 22/22 focused routes through exact request reuse. Its journey replay used 18 logical requests (17 exact reuses, one fresh request) and remained 5/6: the new safe static acknowledgment passed, but the fresh goodbye route falsely selected completed CE. This failure remains preserved.
+
+**Validation:** Independent source review and 165 offline tests plus schemas pass. The next bounded same-case regression is not broad reliability evidence. Exact-input evidence reuse remains explicitly accounted for; fresh model checks cover changed pending behavior and legitimate alternative outcomes. If the same-case failure persists, report the surrogate limitation rather than claim launch readiness. No Retell/cloud inference or calls were used.

@@ -146,3 +146,19 @@ test('transferred staff has a direct staff-only exit before missing-answer retry
   assert.ok(by[id].finetune_transition_examples.some(e=>e.id.endsWith('__own_answer')));
  }
 });
+
+
+test('transferred staff callback requests retain a direct followup option before staff ending',()=>{
+ for(const variant of ['A','B','C']){
+  const by=Object.fromEntries(build(variant).flow.nodes.map(n=>[n.id,n]));
+  for(const id of ['transfer_need','transfer_purchase','transfer_need_retry','transfer_purchase_retry']){
+   const callback=by[id].edges.find(e=>e.destination_node_id==='followup');
+   assert.ok(callback);
+   assert.match(callback.transition_condition.prompt,/including staff/);
+   assert.match(callback.transition_condition.prompt,/No DNC/);
+   assert.ok(by[id].finetune_transition_examples.some(e=>e.destination_node_id==='followup'));
+  }
+  assert.equal(by.finish_followup_end.type,'end');
+  assert.match(by.finish_followup_end.instruction.text,/no callback is booked or guaranteed/);
+ }
+});

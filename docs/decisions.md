@@ -412,3 +412,13 @@ calls, or a send/dial tool reaches an agent while the checker passes.
 **Evidence:** Candidate 1.1.11 matched 26/26 focused routes and all six scenarios (four full scripted journeys, two checkpoints) using 44 identical-request reuses. Its broad regression matched 22/24 using 24 fresh requests with no errors. Both failures asked a second receptionist for CE information instead of ending staff-only. All eight broad DNC checks passed. Current scenario wording was reviewed appropriate; source failures remain archived.
 
 **Validation:** Independent source review, 167 offline tests and schemas pass. Two new contrasting probes cover staff callback requests and actual prospects quoting earlier staff remarks. Changed transferred-state requests require fresh inference; any unaffected request reuse remains hash/model verified and explicitly accounted for. No Retell/cloud inference or calls were used.
+
+## 2026-12-03 — Preserve explicit staff callback requests after transfer
+
+**Status:** unpublished local candidate 1.1.13; production readiness not established.
+
+**Decision:** Add an explicit callback edge and curated native callback contrast to transferred need/purchase stages and their retries. Staff identity alone cannot override a request for later contact. DNC retains highest priority; follow-up remains a request, not a booked or guaranteed callback.
+
+**Evidence:** Candidate 1.1.12 matched 26/28 broad probes (14 reused, 14 fresh), with both staff-callback seeds incorrectly ending as receptionist. Those failures remain preserved. The initial 1.1.13 local attempt was cancelled after a missing native-example regression was found, retaining one uncertain pending request without retry. Final corrected source uses separate evidence.
+
+**Validation:** Independent source review, 168 offline tests, 46 repository guards and boundary check passed. Focused transferred-staff contrasts 8/8; 8 fresh local requests, 0 exact reuses. Full current-artifact broad/journey suite not rerun; no Retell/audio certification. No paid Retell, cloud inference, calls or Stripe actions were performed.

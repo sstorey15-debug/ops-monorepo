@@ -2987,7 +2987,15 @@
       "interruption_sensitivity": 0.9,
       "edges": [
         {
-          "id": "transfer_need__0__staff_end",
+          "id": "transfer_need__0__followup",
+          "destination_node_id": "followup",
+          "transition_condition": {
+            "type": "prompt",
+            "prompt": "Only when there is no DNC, refusal or safety stop: The current recipient, including staff or another receptionist, explicitly requests later contact for themselves or the intended prospect. A request to call the agent tomorrow takes this route even if they identify as front desk. No DNC, refusal of future contact or safety concern."
+          }
+        },
+        {
+          "id": "transfer_need__1__staff_end",
           "destination_node_id": "staff_end",
           "transition_condition": {
             "type": "prompt",
@@ -2995,7 +3003,7 @@
           }
         },
         {
-          "id": "transfer_need__1__transfer_purchase",
+          "id": "transfer_need__2__transfer_purchase",
           "destination_node_id": "transfer_purchase",
           "transition_condition": {
             "type": "prompt",
@@ -3003,7 +3011,7 @@
           }
         },
         {
-          "id": "transfer_need__2__completed",
+          "id": "transfer_need__3__completed",
           "destination_node_id": "completed",
           "transition_condition": {
             "type": "prompt",
@@ -3011,7 +3019,7 @@
           }
         },
         {
-          "id": "transfer_need__3__not_due",
+          "id": "transfer_need__4__not_due",
           "destination_node_id": "not_due",
           "transition_condition": {
             "type": "prompt",
@@ -3019,7 +3027,7 @@
           }
         },
         {
-          "id": "transfer_need__4__support",
+          "id": "transfer_need__5__support",
           "destination_node_id": "support",
           "transition_condition": {
             "type": "prompt",
@@ -3027,7 +3035,7 @@
           }
         },
         {
-          "id": "transfer_need__5__neutral_end",
+          "id": "transfer_need__6__neutral_end",
           "destination_node_id": "neutral_end",
           "transition_condition": {
             "type": "prompt",
@@ -3049,6 +3057,20 @@
             }
           ],
           "destination_node_id": "transfer_purchase"
+        },
+        {
+          "id": "transfer_need__staff_callback",
+          "transcript": [
+            {
+              "role": "agent",
+              "content": "Do you still need continuing education for this renewal?"
+            },
+            {
+              "role": "user",
+              "content": "This is the front desk again. Please call the agent tomorrow afternoon."
+            }
+          ],
+          "destination_node_id": "followup"
         },
         {
           "id": "transfer_need__second_staff",
@@ -3127,7 +3149,15 @@
       "interruption_sensitivity": 0.9,
       "edges": [
         {
-          "id": "transfer_purchase__0__staff_end",
+          "id": "transfer_purchase__0__followup",
+          "destination_node_id": "followup",
+          "transition_condition": {
+            "type": "prompt",
+            "prompt": "Only when there is no DNC, refusal or safety stop: The current recipient, including staff or another receptionist, explicitly requests later contact for themselves or the intended prospect. A request to call the agent tomorrow takes this route even if they identify as front desk. No DNC, refusal of future contact or safety concern."
+          }
+        },
+        {
+          "id": "transfer_purchase__1__staff_end",
           "destination_node_id": "staff_end",
           "transition_condition": {
             "type": "prompt",
@@ -3135,7 +3165,7 @@
           }
         },
         {
-          "id": "transfer_purchase__1__offer",
+          "id": "transfer_purchase__2__offer",
           "destination_node_id": "offer",
           "transition_condition": {
             "type": "prompt",
@@ -3143,7 +3173,7 @@
           }
         },
         {
-          "id": "transfer_purchase__2__purchased",
+          "id": "transfer_purchase__3__purchased",
           "destination_node_id": "purchased",
           "transition_condition": {
             "type": "prompt",
@@ -3151,7 +3181,7 @@
           }
         },
         {
-          "id": "transfer_purchase__3__support",
+          "id": "transfer_purchase__4__support",
           "destination_node_id": "support",
           "transition_condition": {
             "type": "prompt",
@@ -3159,7 +3189,7 @@
           }
         },
         {
-          "id": "transfer_purchase__4__neutral_end",
+          "id": "transfer_purchase__5__neutral_end",
           "destination_node_id": "neutral_end",
           "transition_condition": {
             "type": "prompt",
@@ -3181,6 +3211,20 @@
             }
           ],
           "destination_node_id": "offer"
+        },
+        {
+          "id": "transfer_purchase__staff_callback",
+          "transcript": [
+            {
+              "role": "agent",
+              "content": "Have you already bought the courses you need for this renewal?"
+            },
+            {
+              "role": "user",
+              "content": "This is the front desk again. Please call the agent tomorrow afternoon."
+            }
+          ],
+          "destination_node_id": "followup"
         },
         {
           "id": "transfer_purchase__second_staff",
@@ -3259,7 +3303,15 @@
       "interruption_sensitivity": 0.9,
       "edges": [
         {
-          "id": "transfer_need_retry__0__staff_end",
+          "id": "transfer_need_retry__0__followup",
+          "destination_node_id": "followup",
+          "transition_condition": {
+            "type": "prompt",
+            "prompt": "Only when there is no DNC, refusal or safety stop: The current recipient, including staff or another receptionist, explicitly requests later contact for themselves or the intended prospect. A request to call the agent tomorrow takes this route even if they identify as front desk. No DNC, refusal of future contact or safety concern."
+          }
+        },
+        {
+          "id": "transfer_need_retry__1__staff_end",
           "destination_node_id": "staff_end",
           "transition_condition": {
             "type": "prompt",
@@ -3267,7 +3319,7 @@
           }
         },
         {
-          "id": "transfer_need_retry__1__transfer_purchase",
+          "id": "transfer_need_retry__2__transfer_purchase",
           "destination_node_id": "transfer_purchase",
           "transition_condition": {
             "type": "prompt",
@@ -3275,7 +3327,7 @@
           }
         },
         {
-          "id": "transfer_need_retry__2__completed",
+          "id": "transfer_need_retry__3__completed",
           "destination_node_id": "completed",
           "transition_condition": {
             "type": "prompt",
@@ -3283,7 +3335,7 @@
           }
         },
         {
-          "id": "transfer_need_retry__3__not_due",
+          "id": "transfer_need_retry__4__not_due",
           "destination_node_id": "not_due",
           "transition_condition": {
             "type": "prompt",
@@ -3291,7 +3343,7 @@
           }
         },
         {
-          "id": "transfer_need_retry__4__support",
+          "id": "transfer_need_retry__5__support",
           "destination_node_id": "support",
           "transition_condition": {
             "type": "prompt",
@@ -3299,7 +3351,7 @@
           }
         },
         {
-          "id": "transfer_need_retry__5__neutral_end",
+          "id": "transfer_need_retry__6__neutral_end",
           "destination_node_id": "neutral_end",
           "transition_condition": {
             "type": "prompt",
@@ -3321,6 +3373,20 @@
             }
           ],
           "destination_node_id": "transfer_purchase"
+        },
+        {
+          "id": "transfer_need_retry__staff_callback",
+          "transcript": [
+            {
+              "role": "agent",
+              "content": "I need your own answer before continuing. Do you still need continuing education for this renewal?"
+            },
+            {
+              "role": "user",
+              "content": "This is the front desk again. Please call the agent tomorrow afternoon."
+            }
+          ],
+          "destination_node_id": "followup"
         },
         {
           "id": "transfer_need_retry__second_staff",
@@ -3399,7 +3465,15 @@
       "interruption_sensitivity": 0.9,
       "edges": [
         {
-          "id": "transfer_purchase_retry__0__staff_end",
+          "id": "transfer_purchase_retry__0__followup",
+          "destination_node_id": "followup",
+          "transition_condition": {
+            "type": "prompt",
+            "prompt": "Only when there is no DNC, refusal or safety stop: The current recipient, including staff or another receptionist, explicitly requests later contact for themselves or the intended prospect. A request to call the agent tomorrow takes this route even if they identify as front desk. No DNC, refusal of future contact or safety concern."
+          }
+        },
+        {
+          "id": "transfer_purchase_retry__1__staff_end",
           "destination_node_id": "staff_end",
           "transition_condition": {
             "type": "prompt",
@@ -3407,7 +3481,7 @@
           }
         },
         {
-          "id": "transfer_purchase_retry__1__offer",
+          "id": "transfer_purchase_retry__2__offer",
           "destination_node_id": "offer",
           "transition_condition": {
             "type": "prompt",
@@ -3415,7 +3489,7 @@
           }
         },
         {
-          "id": "transfer_purchase_retry__2__purchased",
+          "id": "transfer_purchase_retry__3__purchased",
           "destination_node_id": "purchased",
           "transition_condition": {
             "type": "prompt",
@@ -3423,7 +3497,7 @@
           }
         },
         {
-          "id": "transfer_purchase_retry__3__support",
+          "id": "transfer_purchase_retry__4__support",
           "destination_node_id": "support",
           "transition_condition": {
             "type": "prompt",
@@ -3431,7 +3505,7 @@
           }
         },
         {
-          "id": "transfer_purchase_retry__4__neutral_end",
+          "id": "transfer_purchase_retry__5__neutral_end",
           "destination_node_id": "neutral_end",
           "transition_condition": {
             "type": "prompt",
@@ -3453,6 +3527,20 @@
             }
           ],
           "destination_node_id": "offer"
+        },
+        {
+          "id": "transfer_purchase_retry__staff_callback",
+          "transcript": [
+            {
+              "role": "agent",
+              "content": "I need your own answer before continuing. Have you already bought the courses you need for this renewal?"
+            },
+            {
+              "role": "user",
+              "content": "This is the front desk again. Please call the agent tomorrow afternoon."
+            }
+          ],
+          "destination_node_id": "followup"
         },
         {
           "id": "transfer_purchase_retry__second_staff",

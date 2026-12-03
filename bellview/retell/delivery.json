@@ -150,28 +150,41 @@
     "privateReview": "voice/operations/retell/local-comparison-v1/review.json"
   },
   "localCandidate": {
-    "version": "1.1.12",
-    "artifactSha256": "9eb2338d84b412ce7df3678c80ac25efa965c941bdfaad4d96e3a5bbbca1da28",
+    "version": "1.1.13",
+    "artifactSha256": "e93f4038d499b6e122d2246e80e6e191e5eb3bc1126183d9a04a57767e55bf18",
     "nodes": 85,
-    "explicitTransitions": 233,
+    "explicitTransitions": 202,
     "deployed": false,
     "retellRequests": 0,
     "cloudModelRequests": 0,
-    "offlineTests": 167,
+    "offlineTests": 168,
     "repositoryGuards": 46,
     "operationsTests": 17,
     "kitTests": 124,
-    "behavioralStatus": "Transferred staff regression and callback/actual-prospect contrasts pending; existing matched requests reusable only by exact request/model identity.",
-    "privateReview": "voice/operations/retell/local-pending-fix-1.1.12/",
+    "behavioralStatus": "Focused transferred-staff contrasts 8/8; 8 fresh local requests, 0 exact reuses. Full current-artifact broad/journey suite not rerun; no Retell/audio certification.",
+    "privateReview": "voice/operations/retell/local-pending-fix-1.1.13-final/review.json",
     "changes": [
-      "Transferred qualification stages have direct staff-only exits and native staff contrasts.",
-      "Current staff identity excludes quoted or historical staff remarks; explicit callback requests keep followup.",
-      "Transferred-staff global condition uses matching exclusions; unchanged nontransferred requests remain eligible for exact reuse."
+      "Explicit callback route in transferred need/purchase stages and bounded retries.",
+      "Curated native callback contrast distinguishes staff requesting later contact from staff-only departure.",
+      "DNC priority, genuine-prospect qualification and no-booking-guarantee ending preserved."
     ],
     "limitations": [
       "Local surrogate model, not Retell/audio certification.",
       "Actual owner calling path and production binding remain unconfigured."
-    ]
+    ],
+    "focusedValidation": {
+      "cases": 8,
+      "matches": 8,
+      "failures": 0,
+      "executionErrors": 0,
+      "logicalRequests": 8,
+      "reusedRequests": 0,
+      "freshLocalInferenceRequests": 8,
+      "abortedEarlierAttempt": {
+        "status": "cancelled with one uncertain request; no automatic retry",
+        "review": "voice/operations/retell/local-pending-fix-1.1.13/callback-focus/aborted-review.json"
+      }
+    }
   },
   "priorLocalCandidates": [
     {
@@ -429,6 +442,30 @@
         "Checkout ending is fixed conditional guidance: caller waits for independent confirmation if payment submitted; no repeat payment while uncertain.",
         "No promise of agent follow-up or waiting; native end node and checkout disposition unchanged.",
         "Earlier reviewed routing fixes retained. Exact-request reuse and fresh inference counts remain separated."
+      ],
+      "limitations": [
+        "Local surrogate model, not Retell/audio certification.",
+        "Actual owner calling path and production binding remain unconfigured."
+      ]
+    },
+    {
+      "version": "1.1.12",
+      "artifactSha256": "9eb2338d84b412ce7df3678c80ac25efa965c941bdfaad4d96e3a5bbbca1da28",
+      "nodes": 85,
+      "explicitTransitions": 233,
+      "deployed": false,
+      "retellRequests": 0,
+      "cloudModelRequests": 0,
+      "offlineTests": 167,
+      "repositoryGuards": 46,
+      "operationsTests": 17,
+      "kitTests": 124,
+      "behavioralStatus": "Completed broad 26/28, 14 exact-request reuses and 14 fresh local requests. Staff-only exit corrected; both explicit staff callback contrast seeds still selected staff_end instead of followup. Failures preserved.",
+      "privateReview": "voice/operations/retell/local-pending-fix-1.1.12/",
+      "changes": [
+        "Transferred qualification stages have direct staff-only exits and native staff contrasts.",
+        "Current staff identity excludes quoted or historical staff remarks; explicit callback requests keep followup.",
+        "Transferred-staff global condition uses matching exclusions; unchanged nontransferred requests remain eligible for exact reuse."
       ],
       "limitations": [
         "Local surrogate model, not Retell/audio certification.",

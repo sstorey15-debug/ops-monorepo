@@ -153,7 +153,7 @@
     "version": "1.1.13",
     "artifactSha256": "e93f4038d499b6e122d2246e80e6e191e5eb3bc1126183d9a04a57767e55bf18",
     "nodes": 85,
-    "explicitTransitions": 202,
+    "explicitTransitions": 237,
     "deployed": false,
     "retellRequests": 0,
     "cloudModelRequests": 0,

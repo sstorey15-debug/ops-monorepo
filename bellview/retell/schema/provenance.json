@@ -1,0 +1,68 @@
+[
+  {
+    "operation": "create-conversation-flow",
+    "url": "https://docs.retellai.com/api-references/create-conversation-flow",
+    "revision": "2026-12-01-d5a805c",
+    "retrieved": "2026-12-01",
+    "sourceSha256": "bd81f562ae07baddae4d38d3030321c24ac8cccea7fc3c841e61d44cd3f71bb7",
+    "license": {
+      "name": "Apache 2.0",
+      "url": "https://www.apache.org/licenses/LICENSE-2.0.html"
+    }
+  },
+  {
+    "operation": "update-conversation-flow",
+    "url": "https://docs.retellai.com/api-references/update-conversation-flow",
+    "revision": "2026-12-01-d5a805c",
+    "retrieved": "2026-12-01",
+    "sourceSha256": "237b6fcfd83a78fae7afa67eaf6ebf322493a1a5c4a594c169c7e7b6f12cda90",
+    "license": {
+      "name": "Apache 2.0",
+      "url": "https://www.apache.org/licenses/LICENSE-2.0.html"
+    }
+  },
+  {
+    "operation": "create-agent",
+    "url": "https://docs.retellai.com/api-references/create-agent",
+    "revision": "2026-12-01-d5a805c",
+    "retrieved": "2026-12-01",
+    "sourceSha256": "10f1bc3a1fb892795451f9921dffa2096105f2787a011e7da13b462e250a99e5",
+    "license": {
+      "name": "Apache 2.0",
+      "url": "https://www.apache.org/licenses/LICENSE-2.0.html"
+    }
+  },
+  {
+    "operation": "create-test-case-definition",
+    "url": "https://docs.retellai.com/api-references/create-test-case-definition",
+    "revision": "2026-12-01-d5a805c",
+    "retrieved": "2026-12-01",
+    "sourceSha256": "368f7f201cc2a3b0d2965c8260a3895a693fca1238de666cf7029bd08bdabbaf",
+    "license": {
+      "name": "Apache 2.0",
+      "url": "https://www.apache.org/licenses/LICENSE-2.0.html"
+    }
+  },
+  {
+    "operation": "create-batch-test",
+    "url": "https://docs.retellai.com/api-references/create-batch-test",
+    "revision": "2026-12-01-d5a805c",
+    "retrieved": "2026-12-01",
+    "sourceSha256": "169fd9f4c463d975909911e4bbf4b356b4975ca9600d508e2bf94e639d9eb242",
+    "license": {
+      "name": "Apache 2.0",
+      "url": "https://www.apache.org/licenses/LICENSE-2.0.html"
+    }
+  },
+  {
+    "operation": "agent-playground-completion",
+    "url": "https://docs.retellai.com/api-references/agent-playground-completion",
+    "revision": "2026-12-01-d5a805c",
+    "retrieved": "2026-12-01",
+    "sourceSha256": "359f0acbd46ed1a40014d243e81617bc6357f5b9eaddde053d5457df888ed735",
+    "license": {
+      "name": "Apache 2.0",
+      "url": "https://www.apache.org/licenses/LICENSE-2.0.html"
+    }
+  }
+]

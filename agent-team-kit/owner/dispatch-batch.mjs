@@ -14,6 +14,8 @@ import { homedir } from "node:os";
 import { checkBatch, loadInputs, provenanceReport, floorProblems, sha256, InputError, readList } from "../skills/voice-call-staging/scripts/check-call-batch.mjs";
 import { checkGates } from "../skills/voice-call-staging/scripts/check-launch-gates.mjs";
 
+import { syncSuppression } from "./suppression-sync.mjs";
+
 const HERE = dirname(fileURLToPath(import.meta.url));
 export const DEFAULT_ADAPTER = join(HERE, "..", "skills", "voice-call-staging", "assets", "retell-adapter.mjs");
 
@@ -82,7 +84,7 @@ function preparedConsent(state, batchId, batchHash, ledger, batch) {
   return rows;
 }
 
-export function preflight({ paths, root, env = process.env, now = new Date() }) {
+export function preflight({ paths, root, env = process.env, now = new Date(), suppressionVerified = false }) {
   const state = stateDir(env);
   const refuse = [];
   const markers = agentSession(env);
@@ -94,6 +96,7 @@ export function preflight({ paths, root, env = process.env, now = new Date() }) 
   let loaded;
   try { loaded = loadInputs(paths); } catch (e) { if (e instanceof InputError) return { refuse: [e.message] }; throw e; }
   const { batchText, input } = loaded;
+  if (input.config.suppression_sync !== undefined && !suppressionVerified) refuse.push("configured suppression synchronization has not been verified for this preflight");
   const batchHash = sha256(batchText);
   const dropped = dncDropped(state, input.dnc);
   if (dropped.length) refuse.push(`${dropped.length} number(s) were on the DNC list before and are missing now (${join(state, "dnc-seen.txt")}); restore them to voice/dnc.txt`);
@@ -119,9 +122,17 @@ function alreadyDispatched(logPath) {
  * @param confirm async (pre) => boolean — the typed y/N before a live run (see confirmLive).
  * @param loadAdapter async () => module exporting KEY_ENV and dial(); tests inject a stub.
  */
-export async function dispatch({ paths, root, env = process.env, live = false, clock = () => new Date(), log = console.log, confirm = async () => false, loadAdapter = () => import(pathToFileURL(DEFAULT_ADAPTER).href) }) {
-  const pre = preflight({ paths, root, env, now: clock() });
+export async function dispatch({ paths, root, env = process.env, live = false, clock = () => new Date(), log = console.log, confirm = async () => false, loadAdapter = () => import(pathToFileURL(DEFAULT_ADAPTER).href), suppressionFetcher = fetch }) {
+  // The optional integration is enabled only by explicit owner configuration.
+  // A configured integration must succeed before preflight or loading an adapter.
+  let suppressionConfig, initialSuppressionCheck;
+  try {
+    if (existsSync(paths.config)) suppressionConfig = JSON.parse(readFileSync(paths.config, "utf8")).suppression_sync;
+    if (suppressionConfig !== undefined) initialSuppressionCheck = await syncSuppression({config:suppressionConfig,dncPath:paths.dnc,env,clock:()=>clock().getTime(),fetcher:suppressionFetcher});
+  } catch { return { refused: ["configured suppression synchronization failed; nothing was dialed"], dialed: [], skipped: [] }; }
+  const pre = preflight({ paths, root, env, now: clock(), suppressionVerified:suppressionConfig !== undefined });
   if (pre.refuse.length) return { refused: pre.refuse, dialed: [], skipped: [] };
+  if (initialSuppressionCheck && clock().getTime() >= initialSuppressionCheck.expiresAt) return { refused: ["suppression check expired during preflight; nothing was dialed"], dialed: [], skipped: [] };
   let adapter = null;
   if (live) {
     adapter = await loadAdapter();
@@ -136,22 +147,32 @@ export async function dispatch({ paths, root, env = process.env, live = false, c
   const dialed = [], skipped = [];
 
   for (const row of pre.input.batch) {
-    const now = clock();
+    let now = clock();
     if (killSwitchOn(root, pre.state, env)) { skipped.push({ contact_id: row.contact_id, why: "kill switch turned on mid-run; stopping" }); break; }
     if (dialed.length >= maxDials) { skipped.push({ contact_id: row.contact_id, why: `max_dials_per_run (${maxDials}) reached` }); continue; }
     if (done.has(`${pre.batchHash}:${row.contact_id}`)) { skipped.push({ contact_id: row.contact_id, why: "already dispatched from this batch" }); continue; }
     if (row.scheduled_at && new Date(row.scheduled_at) > now) { skipped.push({ contact_id: row.contact_id, why: "not due yet" }); continue; }
+    let suppressionCheck;
+    if (suppressionConfig !== undefined) {
+      try { suppressionCheck = await syncSuppression({config:suppressionConfig,dncPath:paths.dnc,env,clock:()=>clock().getTime(),fetcher:suppressionFetcher}); }
+      catch { skipped.push({ contact_id: row.contact_id, why: "suppression synchronization failed; stopping" }); break; }
+      now = clock();
+      if (killSwitchOn(root, pre.state, env)) { skipped.push({ contact_id: row.contact_id, why: "kill switch turned on during suppression check; stopping" }); break; }
+    }
     let fresh;
     try { fresh = loadInputs(paths).input; } catch (e) { skipped.push({ contact_id: row.contact_id, why: `inputs unreadable mid-run (${e.message}); stopping` }); break; }
+    if (suppressionConfig === undefined && fresh.config.suppression_sync !== undefined) { skipped.push({ contact_id: row.contact_id, why: "suppression synchronization enabled mid-run; restart required" }); break; }
     if (dncDropped(pre.state, fresh.dnc).length || consentChanged(fresh.ledger, pre.prepared, [row]).length) { skipped.push({ contact_id: row.contact_id, why: "DNC or consent ledger loosened mid-run; stopping" }); break; }
     // Re-check the row with the dial moment as "now", under the config loaded at the start of the run.
     const [r] = checkBatch({ ...fresh, config: { ...pre.input.config, now: now.toISOString() }, batch: [{ ...row, scheduled_at: now.toISOString() }] });
     if (!r.pass) { skipped.push({ contact_id: row.contact_id, why: r.fails.join("; ") }); continue; }
+    if (suppressionCheck && clock().getTime() >= suppressionCheck.expiresAt) { skipped.push({ contact_id: row.contact_id, why: "suppression check expired during validation; stopping" }); break; }
     const correlation_id = createHash("sha256").update(`${pre.batchHash}:${row.contact_id}:${now.toISOString()}`).digest("hex").slice(0, 16);
     if (!live) { dialed.push({ contact_id: row.contact_id, correlation_id, dry_run: true }); log(`DRY RUN would dial ${row.contact_id} (${correlation_id})`); continue; }
     if (!existsSync(paths.attempts)) writeFileSync(paths.attempts, "phone,called_at,outcome\n");
     appendFileSync(paths.attempts, `${row.phone},${now.toISOString()},dispatched\n`); // reserve before dialing
     appendFileSync(logPath, JSON.stringify({ at: now.toISOString(), batch_sha256: pre.batchHash, contact_id: row.contact_id, correlation_id }) + "\n");
+    if (suppressionCheck && clock().getTime() >= suppressionCheck.expiresAt) { skipped.push({ contact_id: row.contact_id, why: "suppression check expired after reservation; stopping without calling" }); break; }
     let outcome;
     try { outcome = await adapter.dial({ phone: row.phone, contact_id: row.contact_id, script_id: row.script_id, purpose: row.purpose, correlation_id, settings: pre.input.config.retell ?? {}, env }); }
     catch (e) { outcome = { error: e.message }; }

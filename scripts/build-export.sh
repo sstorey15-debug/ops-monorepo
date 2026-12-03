@@ -15,6 +15,7 @@ export EXPORT_DENYLIST="${EXPORT_DENYLIST:-$HOME/.config/ops-export/denylist.txt
 EXCLUDE=(
   "agent-team-kit/maintainer/"
   "audit/"
+  "bellview/"
   "docs/OWNER-CHECKLIST.md"
   "docs/decisions.md"
   "docs/ai-studio/research-"

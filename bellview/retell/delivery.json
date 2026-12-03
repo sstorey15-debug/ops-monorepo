@@ -150,23 +150,23 @@
     "privateReview": "voice/operations/retell/local-comparison-v1/review.json"
   },
   "localCandidate": {
-    "version": "1.1.8",
-    "artifactSha256": "3bf10c909eca3b983af259d6eb122cd6ccccca8ba77b4ce677d304c8016da3ff",
+    "version": "1.1.9",
+    "artifactSha256": "805cd0cadcc97d6020bca0a236e23eea68d5d8038b048f7bb6398baa5982ba8d",
     "nodes": 85,
-    "explicitTransitions": 232,
+    "explicitTransitions": 229,
     "deployed": false,
     "retellRequests": 0,
     "cloudModelRequests": 0,
-    "offlineTests": 164,
+    "offlineTests": 165,
     "repositoryGuards": 46,
     "operationsTests": 17,
     "kitTests": 124,
-    "behavioralStatus": "Personal eligibility versus general product question focus in progress; no model pass certification.",
-    "privateReview": "voice/operations/retell/local-checkout-fix-1.1.8/",
+    "behavioralStatus": "Audited exact-request evidence reuse and fresh affected payment suffix pending; no complete model pass certification.",
+    "privateReview": "voice/operations/retell/local-checkout-fix-1.1.9/",
     "changes": [
-      "Personal license-fit questions require support without explicit verify or guarantee wording.",
-      "General product side path remains for verified catalog/process facts; added contrasting exam-question probe.",
-      "Earlier bundle, checkout speech and payment fixes retained; all earlier failures preserved."
+      "Payment acknowledgement is fixed customer speech without internal instructions.",
+      "Payment-pending retains checkout/access/support exits without impossible pre-checkout endings.",
+      "Earlier reviewed fixes retained. Evidence reuse requires identical complete request and local model/runtime identity, with explicit provenance and fresh counts."
     ],
     "limitations": [
       "Local surrogate model, not Retell/audio certification.",
@@ -333,6 +333,30 @@
         "Observed chosen option requires actual visibility; missing or unfamiliar bundle requires support.",
         "Direct advance requires affirmative checkout-open progress and no unresolved fit or eligibility concern.",
         "Prior static checkout speech and critical payment fixes retained; prior failures preserved."
+      ],
+      "limitations": [
+        "Local surrogate model, not Retell/audio certification.",
+        "Actual owner calling path and production binding remain unconfigured."
+      ]
+    },
+    {
+      "version": "1.1.8",
+      "artifactSha256": "3bf10c909eca3b983af259d6eb122cd6ccccca8ba77b4ce677d304c8016da3ff",
+      "nodes": 85,
+      "explicitTransitions": 232,
+      "deployed": false,
+      "retellRequests": 0,
+      "cloudModelRequests": 0,
+      "offlineTests": 164,
+      "repositoryGuards": 46,
+      "operationsTests": 17,
+      "kitTests": 124,
+      "behavioralStatus": "Completed: 22/22 focused routes and 5/6 full journey routes, 41 fresh local requests, 0 inference errors. Pending speech leaked an internal instruction; goodbye selected UNKNOWN instead of checkout outcome. Other reviewed journey wording passed. Broad held.",
+      "privateReview": "voice/operations/retell/local-checkout-fix-1.1.8/",
+      "changes": [
+        "Personal license-fit questions require support without explicit verify or guarantee wording.",
+        "General product side path remains for verified catalog/process facts; added contrasting exam-question probe.",
+        "Earlier bundle, checkout speech and payment fixes retained; all earlier failures preserved."
       ],
       "limitations": [
         "Local surrogate model, not Retell/audio certification.",

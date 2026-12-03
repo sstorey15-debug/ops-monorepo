@@ -372,3 +372,13 @@ calls, or a send/dial tool reaches an agent while the checker passes.
 **Evidence:** Candidate 1.1.7 corrected both earlier bundle-routing failures in both seeds and matched 9/10 focused routes. One opened-checkout plus unusual-license question chose product_question instead of support. Ten local requests completed without execution errors; subsequent stages were held. The failed input and expected destination are preserved.
 
 **Validation:** Independent source review, 164 offline tests, and SDK/OpenAPI checks pass. An existing structural assertion was updated to match the clearer condition wording; behavioral expected destinations were not relaxed. Critical eligibility/general-product contrast runs before remaining controls and full journeys. No Retell/cloud inference or phone calls were used.
+
+## 2026-12-03 — Fixed payment acknowledgement and stage-preserving ending
+
+**Status:** unpublished local candidate 1.1.9; suffix validation pending.
+
+**Decision:** Payment acknowledgement uses fixed customer-facing speech. Because that node inherently follows reported submission, it retains checkout/access/support exits and cannot use generic pre-checkout endings. Global DNC and safety handling remain intact.
+
+**Evidence:** Version 1.1.8 passed 22/22 focused routes and 5/6 full conversation routes using 41 fresh local requests with no execution errors. Its pending reply leaked an internal instruction, and its final goodbye incorrectly chose UNKNOWN. Other reviewed journey wording passed. Failed artifacts remain unchanged.
+
+**Validation:** Independent source review and 165 offline tests plus schemas pass. A reviewed private adapter may reuse actual responses only when the complete request hash and local model/runtime identity match. It preserves failures, forces fresh inference for conflicting stored responses or changed histories, and records per-request provenance. Logical/reused/fresh counts must be reported separately; inherited evidence is not a fresh model pass. Changed payment suffix and broad regression still require validation. No Retell/cloud inference or calls were used.

@@ -352,3 +352,13 @@ calls, or a send/dial tool reaches an agent while the checker passes.
 **Validation:** Independent source review passed; 164 offline tests and SDK/OpenAPI validation passed. Nine new local model probes cover chosen/selected bundles, terms/readiness, actual versus future payment, and combined opt-outs. Critical payment probes run first and stop further testing on failure. Generated payment-pending and ending speech still require fresh behavioral review. Offline tests do not certify model behavior or call readiness. No Retell or cloud inference is authorized.
 
 **Tradeoff:** Fixed questions reduce unsupported checkout details, but the local model must still recognize context and route correctly; no fixture label or forced transition substitutes for that evidence.
+
+## 2026-12-03 — Distinguish visible bundle from opened checkout
+
+**Status:** unpublished local candidate 1.1.7; fresh model checks in progress.
+
+**Decision:** Require an affirmative checkout-open report to bypass bundle selection, and an actually visible chosen option to request selection. Missing/unfamiliar bundles and unresolved fit questions require support even when a checkout page is open. Retry wording uses stage descriptions, preserving bounded remapping.
+
+**Evidence:** Candidate 1.1.6 passed all six critical payment probes but failed four of twelve other checks: both seeds confused visible option with opened checkout and missing option with selectable product. All 18 requests completed without execution errors. Full journeys and broad regression were held. No failed input or expected destination changed.
+
+**Validation:** Fresh independent source review and all 164 offline checks passed. Added a model probe for open checkout with an unresolved eligibility question. Behavioral and voice readiness remain unproven; no Retell/cloud inference or calling is authorized.

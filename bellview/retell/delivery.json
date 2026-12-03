@@ -150,8 +150,8 @@
     "privateReview": "voice/operations/retell/local-comparison-v1/review.json"
   },
   "localCandidate": {
-    "version": "1.1.6",
-    "artifactSha256": "48694a4e6db2f900b203841558a271144dbd66e82fcfe9fde7d6e3187bbd7196",
+    "version": "1.1.7",
+    "artifactSha256": "e87e3fdc7661ea3562e8de56c0696cf88269ea5d188a5d8c427e0d8c5015902c",
     "nodes": 85,
     "explicitTransitions": 232,
     "deployed": false,
@@ -161,12 +161,12 @@
     "repositoryGuards": 46,
     "operationsTests": 17,
     "kitTests": 124,
-    "behavioralStatus": "Critical payment/DNC local probes in progress; no model pass certification for this candidate.",
-    "privateReview": "voice/operations/retell/local-checkout-fix-1.1.6/",
+    "behavioralStatus": "Focused bundle routing tests in progress; no model pass certification.",
+    "privateReview": "voice/operations/retell/local-checkout-fix-1.1.7/",
     "changes": [
-      "Static bundle observation and chosen-bundle selection preserve direct progress when checkout is already open.",
-      "Static checkout verification includes price, material terms and readiness to proceed privately.",
-      "Static private-payment and error speech prevent invented UI, phone enrollment, and enrollment confirmation; actual submission routing distinguishes future intent."
+      "Observed chosen option requires actual visibility; missing or unfamiliar bundle requires support.",
+      "Direct advance requires affirmative checkout-open progress and no unresolved fit or eligibility concern.",
+      "Prior static checkout speech and critical payment fixes retained; prior failures preserved."
     ],
     "limitations": [
       "Local surrogate model, not Retell/audio certification.",
@@ -285,6 +285,30 @@
         "Static discovery and first website question prevent generated introductions and invented navigation.",
         "Curated node speech excludes appended raw methodology while retaining provenance.",
         "Eligibility, loaded-page continuation, departure and recording-only refusal have distinct routing."
+      ],
+      "limitations": [
+        "Local surrogate model, not Retell/audio certification.",
+        "Actual owner calling path and production binding remain unconfigured."
+      ]
+    },
+    {
+      "version": "1.1.6",
+      "artifactSha256": "48694a4e6db2f900b203841558a271144dbd66e82fcfe9fde7d6e3187bbd7196",
+      "nodes": 85,
+      "explicitTransitions": 232,
+      "deployed": false,
+      "retellRequests": 0,
+      "cloudModelRequests": 0,
+      "offlineTests": 164,
+      "repositoryGuards": 46,
+      "operationsTests": 17,
+      "kitTests": 124,
+      "behavioralStatus": "Completed: 14/18 focused routes, 18 local requests, 0 inference errors. Critical payment 6/6; four failed runs across visible-versus-open checkout and missing-bundle cases. Full journeys and broad held.",
+      "privateReview": "voice/operations/retell/local-checkout-fix-1.1.6/",
+      "changes": [
+        "Static bundle observation and chosen-bundle selection preserve direct progress when checkout is already open.",
+        "Static checkout verification includes price, material terms and readiness to proceed privately.",
+        "Static private-payment and error speech prevent invented UI, phone enrollment, and enrollment confirmation; actual submission routing distinguishes future intent."
       ],
       "limitations": [
         "Local surrogate model, not Retell/audio certification.",

@@ -1,0 +1,3 @@
+# Audited historical test-only HMAC fixture, not a runtime credential.
+# Restrict the exception to this exact finding; all other secrets remain scanned.
+51618905246557da5102ac2e36328cbeb31c911a:agent-team-kit/tests/suppression-sync.test.mjs:generic-api-key:11

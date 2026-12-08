@@ -92,6 +92,17 @@ function objects(value) {
 function nodeReferences(value) {
   return objects(value).filter(item=>Object.hasOwn(item,'destination_node_id')).map(item=>item.destination_node_id);
 }
+// Retell materializes the native node default as skippable:false. Compare only
+// this missing/default equivalence, without changing requests or nested fields.
+function nativeNodeDefaults(node) {
+  if (!node||typeof node.id!=='string'||typeof node.type!=='string'||node.skippable!==false) return node;
+  const result={...node};delete result.skippable;return result;
+}
+function dialogueDefaults(key,value) {
+  if (key==='nodes'&&Array.isArray(value)) return value.map(nativeNodeDefaults);
+  if (key==='components'&&Array.isArray(value)) return value.map(component=>Array.isArray(component.nodes)?{...component,nodes:component.nodes.map(nativeNodeDefaults)}:component);
+  return value;
+}
 
 // Existing transfer destinations are private telephony configuration, not new
 // sales dialogue. Keep their original nodes and terminal failure edges intact,
@@ -133,11 +144,11 @@ export function preserveTransferNodes(candidateFlow,remoteFlow) {
 
 function transferPreservation(before,patch) {
   const original=(before.nodes??[]).filter(node=>node.type==='transfer_call');
-  const expected=original.map(node=>[node.id,fingerprint(node)]).sort(([a],[b])=>a.localeCompare(b));
-  const actual=(patch.nodes??[]).filter(node=>node.type==='transfer_call').map(node=>[node.id,fingerprint(node)]).sort(([a],[b])=>a.localeCompare(b));
+  const expected=original.map(node=>[node.id,fingerprint(nativeNodeDefaults(node))]).sort(([a],[b])=>a.localeCompare(b));
+  const actual=(patch.nodes??[]).filter(node=>node.type==='transfer_call').map(node=>[node.id,fingerprint(nativeNodeDefaults(node))]).sort(([a],[b])=>a.localeCompare(b));
   assertEqual(actual,expected,'preserved transfer count and full telephony configurations');
   const fallbackNodeIds=[...new Set(original.flatMap(nodeReferences))];
-  for (const id of fallbackNodeIds) assertEqual((patch.nodes??[]).find(node=>node.id===id),(before.nodes??[]).find(node=>node.id===id),'preserved transfer failure node');
+  for (const id of fallbackNodeIds) assertEqual(nativeNodeDefaults((patch.nodes??[]).find(node=>node.id===id)),nativeNodeDefaults((before.nodes??[]).find(node=>node.id===id)),'preserved transfer failure node');
   return {count:original.length,nodeIds:original.map(node=>node.id),fallbackNodeIds,connectedToCandidate:false};
 }
 
@@ -280,8 +291,8 @@ function exampleArrays(value,{clear=false,preservedIds=new Set()}={}) {
   }));
 }
 function patchMatches(actual,patch,normalizeEmptyExamples=false) {
-  const normalize=value=>normalizeEmptyExamples?exampleArrays(value):value;
-  return Object.entries(patch).every(([key,value])=>fingerprint(normalize(key==='components'?(actual[key]??[]):actual[key]))===fingerprint(normalize(value)));
+  const normalize=(key,value)=>normalizeEmptyExamples?exampleArrays(dialogueDefaults(key,value)):dialogueDefaults(key,value);
+  return Object.entries(patch).every(([key,value])=>fingerprint(normalize(key,key==='components'?(actual[key]??[]):actual[key]))===fingerprint(normalize(key,value)));
 }
 function stagePlan(before,patch) {
   if (patchMatches(before,patch)) return [];
@@ -303,8 +314,8 @@ function verifyFlow(actual,before,patch,normalizeEmptyExamples=false) {
   assertEqual(protectedFlow(actual,patch),protectedFlow(before,patch),'non-dialogue and unmodified flow settings');
   transferPreservation(before,actual);
   for (const [key,value] of Object.entries(patch)) {
-    const actualValue=key==='components'?(actual[key]??[]):actual[key];
-    assertEqual(normalizeEmptyExamples?exampleArrays(actualValue):actualValue,normalizeEmptyExamples?exampleArrays(value):value,`flow.${key}`);
+    const actualValue=dialogueDefaults(key,key==='components'?(actual[key]??[]):actual[key]),expectedValue=dialogueDefaults(key,value);
+    assertEqual(normalizeEmptyExamples?exampleArrays(actualValue):actualValue,normalizeEmptyExamples?exampleArrays(expectedValue):expectedValue,`flow.${key}`);
   }
 }
 

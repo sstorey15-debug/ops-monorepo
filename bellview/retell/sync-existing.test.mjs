@@ -446,3 +446,38 @@ test('final example readback is exact and does not accept missing nonempty train
   assert.equal(f.journal().pending.stage,'attach-examples');assert.equal(f.journal().pending.phase,'readback');
   assert.equal(f.journal().runs[0].status,'verification-required');
 });
+
+test('server-added skippable:false on native nodes and transfers is equivalent and repeat sync is unchanged',async t=>{
+  const f=stagedFixture(t);const retained=clone(addTransfers(f));
+  f.hooks.afterUpdate=id=>{
+    for(const node of f.flows[id].nodes)node.skippable=false;
+    for(const component of f.flows[id].components??[])for(const node of component.nodes??[])node.skippable=false;
+  };
+  await f.run({targets:[f.targets[0]]});assert.equal(f.mutations().length,3);
+  for(const node of retained)assert.deepEqual(f.flows.flow_alpha.nodes.find(item=>item.id===node.id),{...node,skippable:false});
+  assert.equal((await f.run({targets:[f.targets[0]]})).status,'unchanged');assert.equal(f.mutations().length,3);
+  assert.ok(f.bundle.flow.nodes.every(node=>!Object.hasOwn(node,'skippable')));
+});
+
+test('skippable:true remains significant for conversation nodes, transfers and fallbacks',async t=>{
+  for(const id of ['opening','old_transfer_one','old_failure_one']) {
+    const f=fixture(t);addTransfers(f);
+    f.hooks.afterUpdate=flowId=>{f.flows[flowId].nodes.find(node=>node.id===id).skippable=true;};
+    await assert.rejects(()=>f.run(),/Configuration mismatch/);
+    assert.equal(f.journal().pending.phase,'readback');assert.equal(f.mutations().length,1);
+  }
+  const f=fixture(t);f.bundle.flow.nodes[0].skippable=true;
+  f.hooks.afterUpdate=id=>{f.flows[id].nodes[0].skippable=false;};
+  await assert.rejects(()=>f.run(),/Configuration mismatch: flow.nodes/);
+});
+
+test('skippable defaults are not normalized in nested instructions or unrelated settings',async t=>{
+  for(const mutate of [
+    f=>{f.flows.flow_alpha.nodes[0].instruction.skippable=false;},
+    f=>{f.flows.flow_alpha.default_dynamic_variables.skippable=false;},
+    f=>{f.flows.flow_alpha.skippable=false;},
+  ]) {
+    const f=fixture(t);f.hooks.afterUpdate=()=>mutate(f);
+    await assert.rejects(()=>f.run(),/Configuration mismatch/);assert.equal(f.journal().pending.phase,'readback');
+  }
+});

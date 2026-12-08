@@ -312,3 +312,137 @@ test('embedded transfer configuration cannot be erased while removing old dialog
   f.flows.flow_alpha.components=[{id:'old_component',nodes:[clone(nodes[0]),clone(nodes[1])]}];
   assert.throws(()=>preserveTransferNodes(f.bundle.flow,f.flows.flow_alpha),/Embedded transfer configuration/);
 });
+
+const exampleKeys=new Set(['finetune_transition_examples','finetune_conversation_examples','positive_finetune_examples','negative_finetune_examples']);
+function exampleFields(value) {
+  if(!value||typeof value!=='object')return [];
+  return Object.entries(value).flatMap(([key,item])=>exampleKeys.has(key)&&Array.isArray(item)?[{key,examples:item}]:exampleFields(item));
+}
+function removeEmptyExamples(value) {
+  if(!value||typeof value!=='object')return;
+  for(const [key,item] of Object.entries(value)) {
+    if(exampleKeys.has(key)&&Array.isArray(item)&&!item.length)delete value[key];
+    else removeEmptyExamples(item);
+  }
+}
+function stagedFixture(t,{oldExamples=true,omitEmpty=false}={}) {
+  const f=fixture(t);
+  const transcript=[{role:'user',content:'Goodbye'}];
+  f.bundle.flow.nodes[0].finetune_transition_examples=[{id:'new_example',transcript,destination_node_id:'finish'}];
+  f.bundle.flow.nodes[0].finetune_conversation_examples=[{id:'new_conversation',transcript}];
+  if(oldExamples)for(const flow of Object.values(f.flows)) {
+    flow.nodes[0].finetune_transition_examples=[{id:'old_example',transcript,destination_node_id:'old_start'}];
+    flow.nodes[0].global_node_setting={condition:'Old condition',positive_finetune_examples:[{transcript}],negative_finetune_examples:[{transcript}]};
+    flow.components[0].nodes[0].finetune_conversation_examples=[{id:'old_component_example',transcript}];
+  }
+  // Emulate the vendor constraint: examples can reference only the graph that
+  // existed before this request, and old examples must be cleared before their
+  // source graph is deleted. A single replacement update cannot pass.
+  f.hooks.beforeUpdate=(id,patch)=>{
+    const oldIds=new Set(f.flows[id].nodes.map(node=>node.id)),newIds=new Set(patch.nodes.map(node=>node.id));
+    const reject=()=>{const error=new Error('Remove or update examples before deleting the associated node or edge');error.status=400;throw error;};
+    for(const node of f.flows[id].nodes)if(exampleFields(node).some(field=>field.examples.length)&&!newIds.has(node.id))reject();
+    for(const node of patch.nodes)for(const {examples} of exampleFields(node))for(const example of examples) {
+      if(!oldIds.has(node.id)||(example.destination_node_id&&!oldIds.has(example.destination_node_id)))reject();
+    }
+    const journal=f.journal(),stage=journal.runs.at(-1).stages.at(-1);
+    assert.equal(journal.pending.stage,stage.name);assert.deepEqual(stage.before,f.flows[id]);
+    assert.equal(stage.patchSha256,fingerprint(stage.patch));assert.equal(stage.status,'prepared');
+  };
+  if(omitEmpty)f.hooks.afterUpdate=id=>removeEmptyExamples(f.flows[id]);
+  return f;
+}
+
+test('stages old-example removal, new graph and exact final examples with durable verified snapshots',async t=>{
+  const f=stagedFixture(t);const beforeAgents=clone(f.agents),beforePhones=clone(f.phoneRows);
+  const result=await f.run();
+  assert.equal(result.status,'synchronized');assert.equal(f.mutations().length,6);
+  assert.deepEqual(f.agents,beforeAgents);assert.deepEqual(f.phoneRows,beforePhones);
+  for(const target of f.targets) {
+    const stages=f.journal().runs[0].stages.filter(stage=>stage.agentId===target.agentId);
+    assert.deepEqual(stages.map(stage=>stage.name),['clear-existing-examples','install-dialogue','attach-examples']);
+    assert.ok(stages.every(stage=>stage.status==='synchronized'&&stage.after&&stage.completedAt));
+    assert.deepEqual(Object.keys(stages[0].patch).sort(),['components','nodes']);
+    assert.ok(exampleFields(stages[0].patch).every(field=>field.examples.length===0));
+    assert.equal(stages[0].patch.nodes[0].id,'old_start');
+    assert.ok(exampleFields(stages[1].patch).every(field=>field.examples.length===0));
+    assert.equal(stages[1].patch.nodes[0].id,'opening');
+    assert.deepEqual(stages[2].patch,dialoguePatch(f.bundle,stages[0].before,{assistantName:target.name}));
+    assert.deepEqual(f.flows[target.flowId].nodes,f.bundle.flow.nodes);
+  }
+  assert.equal(f.journal().pending,undefined);
+  const count=f.mutations().length;assert.equal((await f.run()).status,'unchanged');assert.equal(f.mutations().length,count);
+  assert.doesNotMatch(JSON.stringify(result),/old_example|new_example|Old company|121255501/);
+});
+
+test('new examples are attached only after installing their graph even when the old graph has no examples',async t=>{
+  const f=stagedFixture(t,{oldExamples:false,omitEmpty:true});
+  await f.run({targets:[f.targets[0]]});
+  assert.deepEqual(f.journal().runs[0].stages.map(stage=>stage.name),['install-dialogue','attach-examples']);
+  assert.deepEqual(f.flows.flow_alpha.nodes,f.bundle.flow.nodes);
+});
+
+test('intermediate readback accepts only absent-versus-empty known example arrays',async t=>{
+  const f=stagedFixture(t,{omitEmpty:true});await f.run({targets:[f.targets[0]]});
+  assert.equal(f.journal().runs[0].stages.length,3);
+  const bad=stagedFixture(t);
+  bad.hooks.afterUpdate=id=>{bad.flows[id].nodes[0].finetune_transition_examples=[{id:'unexpected',transcript:[],destination_node_id:'old_start'}];};
+  await assert.rejects(()=>bad.run(),/Configuration mismatch: flow.nodes/);
+  assert.equal(bad.journal().pending.stage,'clear-existing-examples');assert.equal(bad.journal().pending.phase,'readback');
+  const unrelated=stagedFixture(t);
+  unrelated.hooks.afterUpdate=id=>{unrelated.flows[id].nodes[0].edges=[];};
+  await assert.rejects(()=>unrelated.run(),/Configuration mismatch: flow.nodes/);
+});
+
+test('a definitive rejection after a successful stage is partial and resumes without repeating that stage',async t=>{
+  for(const rejectName of ['install-dialogue','attach-examples']) {
+    const f=stagedFixture(t);const vendor=f.hooks.beforeUpdate;
+    f.hooks.beforeUpdate=(id,patch)=>{
+      vendor(id,patch);
+      if(f.journal().pending.stage===rejectName){const error=new Error('Definitive rejection');error.status=422;throw error;}
+    };
+    await assert.rejects(()=>f.run({targets:[f.targets[0]]}),/422/);
+    const first=f.journal().runs[0];assert.equal(first.status,'partially-applied');assert.equal(first.results.length,0);
+    assert.equal(f.journal().pending,undefined);assert.ok(first.stages.some(stage=>stage.status==='synchronized'));
+    f.hooks.beforeUpdate=vendor;await f.run({targets:[f.targets[0]]});
+    const second=f.journal().runs[1];
+    assert.deepEqual(second.stages.map(stage=>stage.name),rejectName==='install-dialogue'?['install-dialogue','attach-examples']:['attach-examples']);
+    assert.deepEqual(f.flows.flow_alpha.nodes,f.bundle.flow.nodes);
+  }
+});
+
+test('uncertain staged writes retain their exact stage and block any subsequent API retry',async t=>{
+  const f=stagedFixture(t);
+  f.hooks.afterUpdate=()=>{if(f.journal().pending.stage==='install-dialogue')throw new Error('Unknown mutation result');};
+  await assert.rejects(()=>f.run(),/reconcile the private journal/);
+  assert.equal(f.journal().runs[0].status,'uncertain');assert.equal(f.journal().pending.stage,'install-dialogue');
+  assert.equal(f.journal().runs[0].stages[0].status,'synchronized');
+  const count=f.calls.length;await assert.rejects(()=>f.run(),/no blind retry/);assert.equal(f.calls.length,count);
+});
+
+test('concurrent edits between verified stages prevent the next mutation',async t=>{
+  const f=stagedFixture(t);
+  f.hooks.onRead=(id,count)=>{if(id==='flow_alpha'&&count===4)f.flows[id].global_prompt='Concurrent owner edit';};
+  await assert.rejects(()=>f.run(),/draft changed after verified stage/);
+  assert.equal(f.mutations().length,1);assert.equal(f.journal().runs[0].status,'partially-applied');assert.equal(f.journal().pending,undefined);
+});
+
+test('every staged mutation preserves dormant transfers and failure nodes exactly',async t=>{
+  const f=stagedFixture(t);const retained=clone(addTransfers(f));const vendor=f.hooks.beforeUpdate;
+  f.hooks.beforeUpdate=(id,patch)=>{
+    vendor(id,patch);if(id==='flow_alpha')for(const node of retained)assert.deepEqual(patch.nodes.find(item=>item.id===node.id),node);
+  };
+  await f.run({targets:[f.targets[0]]});
+  assert.equal(f.mutations().length,3);
+  for(const node of retained)assert.deepEqual(f.flows.flow_alpha.nodes.find(item=>item.id===node.id),node);
+});
+
+test('final example readback is exact and does not accept missing nonempty training examples',async t=>{
+  const f=stagedFixture(t);
+  f.hooks.afterUpdate=id=>{
+    if(f.journal().pending.stage==='attach-examples')f.flows[id].nodes[0].finetune_transition_examples=[];
+  };
+  await assert.rejects(()=>f.run(),/Configuration mismatch: flow.nodes/);
+  assert.equal(f.journal().pending.stage,'attach-examples');assert.equal(f.journal().pending.phase,'readback');
+  assert.equal(f.journal().runs[0].status,'verification-required');
+});

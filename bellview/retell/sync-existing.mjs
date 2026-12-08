@@ -14,6 +14,7 @@ export const SALES_TARGETS = Object.freeze([
 export const DIALOGUE_FIELDS = Object.freeze(['nodes','components','start_node_id','start_speaker','global_prompt','default_dynamic_variables','begin_tag_display_position']);
 const TIMESTAMP_FIELDS = new Set(['last_modification_timestamp','user_modified_timestamp']);
 const DEFINITIVE_REJECTIONS = new Set([400,401,402,403,404,409,422,429]);
+const FINETUNE_ARRAYS = new Set(['finetune_transition_examples','finetune_conversation_examples','positive_finetune_examples','negative_finetune_examples']);
 const scope = 'bellview-existing-sales-dialogue';
 class SyncError extends Error { constructor(message) { super(message); this.name='SyncError'; } }
 
@@ -262,11 +263,49 @@ function assertAgentInventory(actual,expected) {
   assertEqual(actual.bindings,expected.bindings,'all agent/version bindings');
   assertEqual(Object.fromEntries(Object.entries(actual.latest).map(([id,a])=>[id,stable(a)])),Object.fromEntries(Object.entries(expected.latest).map(([id,a])=>[id,stable(a)])),'agent settings, voices, webhooks and analytics');
 }
-function verifyFlow(actual,before,patch) {
+// Combined graph/example replacement can trigger Retell reference validation.
+// Clear old examples, replace the graph, then attach examples as a compatibility
+// workaround; the vendor's internal validation order is not documented.
+// Telephony islands are immutable, including any nested optional fields.
+function exampleArrays(value,{clear=false,preservedIds=new Set()}={}) {
+  if (Array.isArray(value)) return value.map(item=>exampleArrays(item,{clear,preservedIds}));
+  if (!value||typeof value!=='object') return value;
+  if (preservedIds.has(value.id)) return structuredClone(value);
+  return Object.fromEntries(Object.entries(value).flatMap(([key,item])=>{
+    if (FINETUNE_ARRAYS.has(key)&&Array.isArray(item)) {
+      if (clear) return [[key,[]]];
+      if (!item.length) return []; // Only absent versus empty known arrays.
+    }
+    return [[key,exampleArrays(item,{clear,preservedIds})]];
+  }));
+}
+function patchMatches(actual,patch,normalizeEmptyExamples=false) {
+  const normalize=value=>normalizeEmptyExamples?exampleArrays(value):value;
+  return Object.entries(patch).every(([key,value])=>fingerprint(normalize(key==='components'?(actual[key]??[]):actual[key]))===fingerprint(normalize(value)));
+}
+function stagePlan(before,patch) {
+  if (patchMatches(before,patch)) return [];
+  const transfers=transferPreservation(before,patch);
+  const preservedIds=new Set([...transfers.nodeIds,...transfers.fallbackNodeIds]);
+  const oldGraph={nodes:before.nodes,...(Array.isArray(before.components)?{components:before.components}:{})};
+  const clearedOld=exampleArrays(oldGraph,{clear:true,preservedIds});
+  const clearedNew=exampleArrays(patch,{clear:true,preservedIds});
+  const stages=[];
+  if (fingerprint(oldGraph)!==fingerprint(clearedOld)) stages.push({name:'clear-existing-examples',patch:clearedOld,normalizeEmptyExamples:true});
+  const hasNewExamples=fingerprint(patch)!==fingerprint(clearedNew);
+  stages.push({name:'install-dialogue',patch:hasNewExamples?clearedNew:patch,normalizeEmptyExamples:hasNewExamples});
+  if (hasNewExamples) stages.push({name:'attach-examples',patch,normalizeEmptyExamples:false});
+  return stages;
+}
+const hasApplied = run => run.stages?.some(stage=>stage.status==='synchronized')||run.results.some(result=>result.status==='synchronized');
+function verifyFlow(actual,before,patch,normalizeEmptyExamples=false) {
   if (actual.conversation_flow_id!==before.conversation_flow_id||actual.version!==before.version) throw new SyncError('Unexpected flow identity/version; do not rebind the agent');
   assertEqual(protectedFlow(actual,patch),protectedFlow(before,patch),'non-dialogue and unmodified flow settings');
   transferPreservation(before,actual);
-  for (const [key,value] of Object.entries(patch)) assertEqual(key==='components'?(actual[key]??[]):actual[key],value,`flow.${key}`);
+  for (const [key,value] of Object.entries(patch)) {
+    const actualValue=key==='components'?(actual[key]??[]):actual[key];
+    assertEqual(normalizeEmptyExamples?exampleArrays(actualValue):actualValue,normalizeEmptyExamples?exampleArrays(value):value,`flow.${key}`);
+  }
 }
 
 export async function syncExisting({client,bundle,targets=SALES_TARGETS,statePath,dryRun=true}) {
@@ -284,47 +323,69 @@ export async function syncExisting({client,bundle,targets=SALES_TARGETS,statePat
       const flow=await client.conversationFlow.retrieve(target.flowId,{version:target.flowVersion});
       validateBinding(target,agent,flow,beforeInventory.bindings);
       const patch=dialoguePatch(bundle,flow,{assistantName:target.name??agent.agent_name});
-      captures.push({target,agent,flow,patch,dormantTransfers:transferPreservation(flow,patch)});
+      captures.push({target,agent,flow,patch,dormantTransfers:transferPreservation(flow,patch),stageNames:stagePlan(flow,patch).map(stage=>stage.name)});
     }
     run={id:randomUUID(),startedAt:new Date().toISOString(),status:dryRun?'dry-run':'prepared',
       candidateArtifactSha256:bundle.manifest?.artifactSha256??null,
       patchSha256:fingerprint(captures.map(c=>({target:c.target,patch:c.patch}))),
-      before:{inventory:beforeInventory,phoneNumbers:beforePhones,targets:captures},results:[]};
+      before:{inventory:beforeInventory,phoneNumbers:beforePhones,targets:captures},results:[],stages:[]};
     state.runs.push(run);save(statePath,state); // durable snapshots before any write
     if (dryRun) return summary(run);
     for (const capture of captures) {
       const {target,agent,flow,patch}=capture;
-      const [currentInventory,currentPhones,currentFlow]=await Promise.all([
+      let [currentInventory,currentPhones,currentFlow]=await Promise.all([
         inventory(client),phones(client),client.conversationFlow.retrieve(target.flowId,{version:target.flowVersion}),
       ]);
       assertAgentInventory(currentInventory,beforeInventory);assertPhoneInventory(currentPhones,beforePhones);
       validateBinding(target,currentInventory.latest[target.agentId],currentFlow,currentInventory.bindings);
       assertEqual(stable(currentFlow),stable(flow),'draft changed after snapshot');
-      if (Object.entries(patch).every(([key,value])=>fingerprint(key==='components'?(currentFlow[key]??[]):currentFlow[key])===fingerprint(value))) {
+      if (patchMatches(currentFlow,patch)) {
         run.results.push({agentId:target.agentId,flowId:target.flowId,version:target.flowVersion,status:'unchanged',agentFingerprint:fingerprint(stable(agent))});save(statePath,state);continue;
       }
-      state.pending={runId:run.id,agentId:target.agentId,flowId:target.flowId,version:target.flowVersion,phase:'update',patchSha256:fingerprint(patch)};save(statePath,state);
-      let updated;
-      try {
-        updated=await client.conversationFlow.update(target.flowId,{...patch,version:target.flowVersion},{maxRetries:0});
-      } catch (error) {
-        const status=Number.isInteger(error.status)&&error.status>=100&&error.status<=599?error.status:undefined;
-        if (DEFINITIVE_REJECTIONS.has(status)) {
-          delete state.pending;run.status=run.results.length?'partially-applied':'rejected';
-        } else run.status='uncertain';
-        run.errorCode=status??'NETWORK_OR_TIMEOUT';run.diagnosticCode=status?`RETELL_HTTP_${status}`:'RETELL_MUTATION_UNCERTAIN';
-        run.vendorError=privateVendorError(error);save(statePath,state);
-        throw new SyncError(`Flow update failed (${status??'network/timeout'}); ${state.pending?'reconcile the private journal before retrying':'the rejection and any completed targets were retained'}. Private diagnostic: ${run.diagnosticCode}`);
+      let expectedFlow=currentFlow;
+      const stages=stagePlan(currentFlow,patch);
+      for (let index=0;index<stages.length;index++) {
+        const planned=stages[index];
+        if (index) {
+          [currentInventory,currentPhones,currentFlow]=await Promise.all([
+            inventory(client),phones(client),client.conversationFlow.retrieve(target.flowId,{version:target.flowVersion}),
+          ]);
+          assertAgentInventory(currentInventory,beforeInventory);assertPhoneInventory(currentPhones,beforePhones);
+          validateBinding(target,currentInventory.latest[target.agentId],currentFlow,currentInventory.bindings);
+          assertEqual(stable(currentFlow),stable(expectedFlow),'draft changed after verified stage');
+        }
+        if (patchMatches(currentFlow,planned.patch,planned.normalizeEmptyExamples)) continue;
+        const stage={name:planned.name,agentId:target.agentId,flowId:target.flowId,version:target.flowVersion,
+          status:'prepared',before:currentFlow,patch:planned.patch,patchSha256:fingerprint(planned.patch),startedAt:new Date().toISOString()};
+        run.stages.push(stage);
+        state.pending={runId:run.id,agentId:target.agentId,flowId:target.flowId,version:target.flowVersion,
+          stage:stage.name,stageIndex:run.stages.length-1,phase:'update',patchSha256:stage.patchSha256};save(statePath,state);
+        let updated;
+        try {
+          updated=await client.conversationFlow.update(target.flowId,{...planned.patch,version:target.flowVersion},{maxRetries:0});
+        } catch (error) {
+          const status=Number.isInteger(error.status)&&error.status>=100&&error.status<=599?error.status:undefined;
+          if (DEFINITIVE_REJECTIONS.has(status)) {
+            delete state.pending;stage.status='rejected';run.status=hasApplied(run)?'partially-applied':'rejected';
+          } else {stage.status='uncertain';run.status='uncertain';}
+          run.errorCode=status??'NETWORK_OR_TIMEOUT';run.diagnosticCode=status?`RETELL_HTTP_${status}`:'RETELL_MUTATION_UNCERTAIN';
+          run.vendorError=privateVendorError(error);stage.errorCode=run.errorCode;stage.vendorError=run.vendorError;save(statePath,state);
+          throw new SyncError(`Flow update failed (${status??'network/timeout'}); ${state.pending?'reconcile the private journal before retrying':'the rejection and any completed stages were retained'}. Private diagnostic: ${run.diagnosticCode}`);
+        }
+        if (updated.conversation_flow_id!==target.flowId||updated.version!==target.flowVersion) throw new SyncError('Unexpected update identity/version; preserve state and reconcile without rebinding');
+        stage.status='verification-required';state.pending.phase='readback';save(statePath,state);
+        const [actualFlow,actualInventory,actualPhones]=await Promise.all([
+          client.conversationFlow.retrieve(target.flowId,{version:target.flowVersion}),inventory(client),phones(client),
+        ]);
+        verifyFlow(actualFlow,currentFlow,planned.patch,planned.normalizeEmptyExamples);
+        assertAgentInventory(actualInventory,beforeInventory);assertPhoneInventory(actualPhones,beforePhones);
+        stage.status='synchronized';stage.after=actualFlow;stage.completedAt=new Date().toISOString();
+        currentFlow=actualFlow;expectedFlow=actualFlow;currentInventory=actualInventory;
+        run.after??={};run.after[target.agentId]={agent:actualInventory.latest[target.agentId],flow:actualFlow};
+        delete state.pending;save(statePath,state);
       }
-      if (updated.conversation_flow_id!==target.flowId||updated.version!==target.flowVersion) throw new SyncError('Unexpected update identity/version; preserve state and reconcile without rebinding');
-      state.pending.phase='readback';save(statePath,state);
-      const [actualFlow,actualInventory,actualPhones]=await Promise.all([
-        client.conversationFlow.retrieve(target.flowId,{version:target.flowVersion}),inventory(client),phones(client),
-      ]);
-      verifyFlow(actualFlow,flow,patch);assertAgentInventory(actualInventory,beforeInventory);assertPhoneInventory(actualPhones,beforePhones);
-      run.results.push({agentId:target.agentId,flowId:target.flowId,version:target.flowVersion,status:'synchronized',flowFingerprint:fingerprint(stable(actualFlow)),agentFingerprint:fingerprint(stable(actualInventory.latest[target.agentId]))});
-      run.after??={};run.after[target.agentId]={agent:actualInventory.latest[target.agentId],flow:actualFlow};
-      delete state.pending;save(statePath,state);
+      verifyFlow(currentFlow,flow,patch);
+      run.results.push({agentId:target.agentId,flowId:target.flowId,version:target.flowVersion,status:'synchronized',flowFingerprint:fingerprint(stable(currentFlow)),agentFingerprint:fingerprint(stable(currentInventory.latest[target.agentId]))});save(statePath,state);
     }
     // Capture every final configuration together, including targets skipped as
     // already current. No claims about model behavior or paid testing are made.
@@ -339,14 +400,15 @@ export async function syncExisting({client,bundle,targets=SALES_TARGETS,statePat
     return summary(run);
   } catch (error) {
     if (run&& !['rejected','partially-applied','uncertain'].includes(run.status)) {
-      run.status=state.pending?'verification-required':run.results.length?'partially-applied':'blocked';save(statePath,state);
+      run.status=state.pending?'verification-required':hasApplied(run)?'partially-applied':'blocked';save(statePath,state);
     }
     throw error;
   } finally { closeSync(fd);unlinkSync(lock); }
 }
 function summary(run) {
   return {status:run.status,runId:run.id,candidateArtifactSha256:run.candidateArtifactSha256,patchSha256:run.patchSha256,
-    targets:run.before.targets.map(({target,agent,patch,dormantTransfers})=>({agentId:target.agentId,name:agent.agent_name,agentVersion:target.agentVersion,flowId:target.flowId,flowVersion:target.flowVersion,dialogueFields:Object.keys(patch),patchSha256:fingerprint(patch),dormantTransfers})),results:run.results,
+    targets:run.before.targets.map(({target,agent,patch,dormantTransfers,stageNames})=>({agentId:target.agentId,name:agent.agent_name,agentVersion:target.agentVersion,flowId:target.flowId,flowVersion:target.flowVersion,dialogueFields:Object.keys(patch),patchSha256:fingerprint(patch),dormantTransfers,stages:stageNames})),results:run.results,
+    stages:run.stages.map(({name,agentId,flowId,version,status})=>({name,agentId,flowId,version,status})),
     agentSettingsPreserved:true,phoneBindingsPreserved:true,paidTestsRun:false,callsPlaced:0};
 }
 

@@ -78,6 +78,18 @@ their private destinations and options remain in Retell and the private snapshot
 Stebo therefore has 102 nodes; the other three flows have 98 each. The sync command
 rejects unsafe transfer preservation and verifies these nodes again after updating.
 
+Synchronization clears old native examples, installs the graph, and attaches the
+final examples in separately journaled and verified stages. It preserves all 96
+training scenarios: 94 local transition examples and two global opt-out examples.
+Local example destinations must name actual outgoing edges; stay examples omit a
+destination. Automatic-opening opt-outs use the documented global-node example
+format. Readback permits only the observed missing-versus-`false` equivalence for
+the native node `skippable` default; `true` or another configuration change fails.
+
+Official references: [update conversation flow](https://docs.retellai.com/api-references/update-conversation-flow),
+[native examples](https://docs.retellai.com/build/conversation-flow/finetune-examples),
+and [global nodes](https://docs.retellai.com/build/conversation-flow/global-node).
+
 Use the dedicated `retell:sync-existing` command for these existing agents. The
 older `retell:deploy` command is for its separately owned test-state workflow and
 must not be used as a substitute when that state is absent.
@@ -104,4 +116,14 @@ Offline tests establish graph/branch structure, source provenance, safe runtime
 variable mapping, callback persistence and synchronization/readback behavior. They
 do not establish acoustic performance or vendor-model behavior. Paid testing remains
 paused under the repository instructions. Final exact IDs, versions, hashes and
-readback results are recorded in the accompanying delivery record after execution.
+readback results are recorded in
+[`authoritative-script-delivery.json`](./authoritative-script-delivery.json).
+All four existing draft flows synchronized successfully on December 8, 2026.
+A subsequent read-only dry run planned zero remaining updates. The final retrieved
+agent settings and six phone bindings also match the original pre-change snapshots.
+
+Local validation passed 224 Retell offline tests, official SDK/OpenAPI checks,
+25 operations tests, 132 lane-kit tests, 46 repository guard tests and 33 app tests.
+The app build, typecheck, boundary and decision checks passed. The repository
+secret scan also passed after restricting a false-positive exception to one exact
+historical finding for an explicitly synthetic HMAC test fixture.

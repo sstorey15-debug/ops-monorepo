@@ -5,9 +5,9 @@ import {build,validate} from './build.mjs';
 import {resolveDestination} from './local-model.mjs';
 import {replay} from './offline-routes.mjs';
 import {reviewFromRetell} from './outcomes.mjs';
-for(const variant of ['A','B','C'])test(`${variant}: Stephen introduction advances automatically with no recording/conversation consent`,()=>{
+for(const variant of ['A','B','C'])test(`${variant}: Automated introduction advances automatically with no recording/conversation consent`,()=>{
  const b=build(variant),start=resolveDestination(b,b.flow.start_node_id),transfer=resolveDestination(b,'transfer_reset_recipient');
- for(const [resolved,id]of [[start,'discovery'],[transfer,'transfer_need']]){assert.equal(resolved.node.id,id);assert.equal(resolved.spoken.length,1);assert.match(resolved.spoken[0],/^Hi, this is Stephen Storey with Bellview Continuing Education/);assert.match(resolved.spoken[0],/recorded and transcribed/);assert.doesNotMatch(resolved.spoken[0],/AI|automated|consent|permission|\?/i);}
+ for(const [resolved,id]of [[start,'discovery'],[transfer,'transfer_need']]){assert.equal(resolved.node.id,id);assert.equal(resolved.spoken.length,1);assert.match(resolved.spoken[0],/^Hey, this is \{\{assistant_name\}\}, an automated assistant with Bellview CE/);assert.match(resolved.spoken[0],/recorded and transcribed/);assert.doesNotMatch(resolved.spoken[0],/consent|permission|\?/i);}
  assert.ok(!b.flow.nodes.some(n=>/consent/.test(n.id)));assert.ok(!JSON.stringify(b.flow).includes('processing_consent'));
  assert.equal(transfer.variables.transferred_prospect,'true');assert.equal(transfer.variables.fresh_license_category,undefined);
  const r=replay({choices:[{to:'completed'}]},b);assert.deepEqual(r.trace.slice(0,3),['reset_recipient','opening','discovery']);assert.equal(r.variables.bv_disposition,'CE_COMPLETED');

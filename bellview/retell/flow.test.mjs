@@ -38,11 +38,11 @@ for(const variant of ['A','B','C']) {
   assert.ok(!b.agent.post_call_analysis_data.find(f=>f.name==='disposition').choices.includes('SALE'));
  });
 }
-test('Stephen opening, automatic discovery, recipient reset and global stop priority',()=>{
+test('Automated opening, automatic discovery, recipient reset and global stop priority',()=>{
  const {flow}=build(), by=Object.fromEntries(flow.nodes.map(n=>[n.id,n]));
  assert.equal(flow.start_node_id,'reset_recipient');assert.equal(by.opening.instruction.type,'static_text');
- assert.match(by.opening.instruction.text,/Stephen Storey.*Bellview.*recorded and transcribed/);
- assert.equal(by.opening.skip_response_edge.destination_node_id,'discovery');assert.equal(by.opening.edges.length,0);assert.doesNotMatch(by.opening.instruction.text,/AI assistant|\?|consent|permission/i);
+ assert.match(by.opening.instruction.text,/assistant_name.*automated assistant.*Bellview.*recorded and transcribed/);
+ assert.equal(by.opening.skip_response_edge.destination_node_id,'discovery');assert.equal(by.opening.edges.length,0);assert.doesNotMatch(by.opening.instruction.text,/\?|consent|permission/i);
  assert.equal(by.receptionist.edges[0].destination_node_id,'transfer_reset_recipient');
  assert.equal(typeof by.product_question.global_node_setting.condition,'string');assert.equal(flow.default_dynamic_variables.processing_consent,undefined);
  for(const id of ['dnc','declined','wrong_number','support','payment_privacy']) assert.ok(by[id].global_node_setting);

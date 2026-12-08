@@ -8,11 +8,14 @@ import {approvedPricing} from './facts.mjs';
 
 // These assertions verify compiled speech boundaries and native routing inputs,
 // not the model's interpretation of those inputs.
-test('fixed discovery and website steps contain only their one-stage spoken question',()=>{
+test('conditional prospect discovery and fixed website guidance retain their stage boundaries',()=>{
  for(const variant of ['A','B','C']) {
   const b=build(variant),by=Object.fromEntries(b.flow.nodes.map(n=>[n.id,n]));
-  assert.equal(by.discovery.instruction.type,'static_text');
-  assert.equal(by.discovery.instruction.text,'Have you finished your continuing education for this renewal?');
+  assert.equal(by.discovery.instruction.type,'prompt');
+  assert.match(by.discovery.instruction.text,/Have you finished your CE for this renewal/);
+  assert.match(by.discovery.instruction.text,/prospect_renewal_verified is exactly true/);
+  assert.match(by.discovery.instruction.text,/intended prospect rather than staff/);
+  assert.doesNotMatch(by.discovery.instruction.text,/December|\$79|final exam/);
   assert.equal(by.opening.skip_response_edge.destination_node_id,'discovery');
   for(const id of ['website','website_retry']){
    assert.equal(by[id].instruction.type,'static_text');

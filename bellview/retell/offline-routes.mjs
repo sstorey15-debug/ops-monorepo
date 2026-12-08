@@ -13,7 +13,9 @@ export function replay({start='reset_recipient',choices=[],variables={},extracti
    return {trace,variables:state,end:id,closing:n.instruction};
   }
   if(n.type==='extract_dynamic_variables') {
-   for(const v of n.variables) {const value=v.choices?.length===1?v.choices[0]:extractions[n.id]?.[v.name];if(!v.choices?.includes(value))throw new Error('Ambiguous control value');state[v.name]=value;}
+   // Note captures do not decide routes. Tests must supply semantic evidence
+   // explicitly; an absent capture stays empty/unknown, never inferred locally.
+   for(const v of n.variables) {const value=v.choices?.length===1?v.choices[0]:extractions[n.id]?.[v.name]??(v.name.startsWith('bv_')?bundle.flow.default_dynamic_variables[v.name]:undefined);if(v.type==='string'?typeof value!=='string':!v.choices?.includes(value))throw new Error('Ambiguous control value');state[v.name]=value;}
    id=n.else_edge.destination_node_id;continue;
   }
   if(n.type==='branch'){id=n.edges.find(e=>equationMatches(e.transition_condition,state))?.destination_node_id??n.else_edge.destination_node_id;continue;}

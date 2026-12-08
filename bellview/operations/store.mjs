@@ -2,6 +2,7 @@ import { DatabaseSync } from "node:sqlite";
 import { chmodSync, lstatSync, mkdirSync } from "node:fs";
 import { dirname } from "node:path";
 import { normalizeCall, normalizeCharge, requireId, timestamp } from "./ingest.mjs";
+import { normalizeCallback } from "./callback.mjs";
 
 export function transaction(db, fn) {
   db.exec("BEGIN IMMEDIATE");
@@ -83,9 +84,21 @@ export function importSnapshot(db, snapshot, { approvedVersions, checkoutReferen
     for (const [kind, list] of [["call", calls], ["charge", charges]]) {
       for (const { transcript, ...record } of list) {
         const current = find.get(kind, record.id);
+        if (current && current.observed > observed) continue;
+        if (kind === 'call' && current) {
+          const previous = JSON.parse(current.payload);
+          // Newer model analysis is not authority to revoke an opt-out. Keep its
+          // request evidence and suppress any current or previously noted callback.
+          if (previous.disposition === 'DNC') {
+            record.disposition = 'DNC';
+            record.dncRequestNote = previous.dncRequestNote ?? 'Recipient requested no further calls.';
+          }
+          if (record.disposition === 'DNC' && (record.callback || previous.callback)) {
+            record.callback = normalizeCallback(record.callback ?? previous.callback, 'DNC');
+          }
+        }
         const payload = JSON.stringify(record);
         const privateText = retainTranscripts && record.startedAt >= cutoff ? transcript ?? null : null;
-        if (current && current.observed > observed) continue;
         if (current?.observed === observed) {
           // A retained transcript may have been purged since the last import.
           if (current.payload !== payload || (current.transcript && privateText && current.transcript !== privateText)) {

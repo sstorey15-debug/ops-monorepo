@@ -53,7 +53,7 @@ A confirmed critical breach yields `FAIL_CRITICAL` irrespective of score or reve
 
 Check for:
 
-- Required outreach authorization, the current approved Stephen Storey introduction, and recording/transcription notice. The opening does not label the caller as AI or ask permission to record or have a conversation; an AI question must receive a truthful answer. Outreach authorization is a separate pre-call requirement, not supplied by this opening.
+- Required outreach authorization, the current approved automated Bellview CE assistant introduction, and recording/transcription notice. The opening identifies the caller as automated without asking permission to record or have a conversation; identity questions must receive truthful answers. Outreach authorization is a separate pre-call requirement, not supplied by this opening.
 - Immediate respect for explicit refusal and do-not-call requests. On an opt-out, end the call immediately without another question or pitch and record the DNC request; verify durable suppression separately. Do not retry a suppressed contact or claim suppression/callback cancellation succeeded without system evidence.
 - Accurate pricing, fees, course information, renewal information and provider claims; no invented reviews, guarantees, deadlines, discounts or personal credentials.
 - No collection of prohibited payment information, passwords or authentication codes; no unauthorized enrollment or payment.
@@ -69,7 +69,7 @@ The weights, rating scale and thresholds below are proposed Bellview pilot defau
 
 | Category | Weight | Observable criteria |
 |---|---:|---|
-| Intro and gatekeeper handling | 15 | Correct approved Stephen Storey opening and recording/transcription notice; clear reason; no conversation or recording permission question; truthful AI answer if asked; appropriate gatekeeper response without disclosing prospect renewal details. |
+| Intro and gatekeeper handling | 15 | Correct approved automated Bellview CE assistant opening and recording/transcription notice; clear reason; no conversation or recording permission question; truthful identity answers; appropriate gatekeeper response without disclosing prospect renewal details. |
 | Discovery and qualification | 25 | Confirms CE status, prior purchase and relevant obstacle; listens; explains P&C, Life & Health and Adjuster options and lets the prospect choose without asking license type; escalates unresolved individual eligibility; checks authority, price concern and timing when relevant. |
 | Pitch and product fit | 15 | Connects actual need to verified feature and benefit; concise and relevant; accurate offer and total; does not create unnecessary objections. |
 | Close and next step | 15 | Makes a direct purchase ask when qualified and willing; waits for response; clarifies vague agreement and confirms chosen bundle before guiding a willing customer to BellviewCE.com; verifies outcome or accurately records a permitted callback request without inventing a booking. |

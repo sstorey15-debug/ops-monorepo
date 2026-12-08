@@ -66,7 +66,9 @@ export function resolveDestination(bundle,destination,extracted={}) {
   if(n.skip_response_edge){if(n.instruction.type!=='static_text')throw new Error('Automatic node must be static in local harness');spoken.push(n.instruction.text);destination=n.skip_response_edge.destination_node_id;continue;}
   if(n.type==='branch'){destination=n.edges.find(e=>equationMatches(e.transition_condition,state))?.destination_node_id??n.else_edge.destination_node_id;continue;}
   if(n.type!=='extract_dynamic_variables') return {node:n,trace,variables,...(spoken.length?{spoken}: {})};
-  for(const v of n.variables) {const value=v.choices?.length===1?v.choices[0]:extracted[v.name];if(!v.choices?.includes(value))throw new Error('Ambiguous control value');variables[v.name]=value;state[v.name]=value;}
+  // Free-form note captures remain explicitly supplied or empty in local checks;
+  // these defaults do not claim that an LLM extracted their meaning correctly.
+  for(const v of n.variables) {const value=v.choices?.length===1?v.choices[0]:extracted[v.name]??(v.name.startsWith('bv_')?bundle.flow.default_dynamic_variables[v.name]:undefined);if(v.type==='string'?typeof value!=='string':!v.choices?.includes(value))throw new Error('Ambiguous control value');variables[v.name]=value;state[v.name]=value;}
   destination=n.else_edge.destination_node_id;
  }
  throw new Error('Control cycle');

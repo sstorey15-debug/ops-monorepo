@@ -12,6 +12,7 @@
  * and never from a shell profile, so agent sessions don't inherit it. Settings come from voice-config.json:
  * "retell": { "from_number": "+1…", "agent_id": "…", "agent_version": 7 }.
  */
+import { prospectVariables } from './prospect-context.mjs';
 export const RETELL_API = "https://api.retellai.com";
 export const KEY_ENV = "RETELL_DIAL_KEY";
 
@@ -21,7 +22,7 @@ export function checkSettings(s = {}) {
   return s;
 }
 
-export function buildRequest({ phone, contact_id, purpose, script_id, correlation_id }, s) {
+export function buildRequest({ phone, contact_id, purpose, script_id, correlation_id, prospect }, s) {
   return {
     from_number: s.from_number,
     to_number: phone,
@@ -30,6 +31,7 @@ export function buildRequest({ phone, contact_id, purpose, script_id, correlatio
     idempotency_key: `kit-${correlation_id}`,
     honor_internal_dnc: true,
     metadata: { correlation_id, contact_id, purpose, script_id, source: "agent-team-kit/dispatch-batch" },
+    retell_llm_dynamic_variables: prospectVariables(prospect, s, contact_id),
   };
 }
 

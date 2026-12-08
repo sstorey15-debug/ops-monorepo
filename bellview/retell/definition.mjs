@@ -312,5 +312,7 @@ export function definition(variant) {
   for(const n of nodes.filter(n=>!n.type&&!n.skipNext)) if(!n.edges.some(e=>e.to==='dnc')) n.edges.push(edge('dnc',dncCondition,'Please remove me from your calling list.'));
   const pending=nodes.find(n=>n.id==='payment_pending');
   if(!pending.edges.some(e=>e.to==='completed')) pending.edges.push(edge('completed',nodes.find(n=>n.id==='completed').global,'I already completed all my required CE coursework for this renewal.'));
+  const discovery=nodes.find(n=>n.id==='discovery');
+  if(!discovery.edges.some(e=>e.to==='declined')) discovery.edges.push(edge('declined',nodes.find(n=>n.id==='declined').global,'I do not want this call recorded. Please end this conversation.'));
   return nodes;
 }

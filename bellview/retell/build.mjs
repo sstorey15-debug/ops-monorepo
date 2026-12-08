@@ -84,7 +84,7 @@ export function build(variant='A') {
    if(stageExamples)n.finetune_transition_examples=[...(n.finetune_transition_examples??[]),...stageExamples.map(([content,to],k)=>({id:`${d.id}__stage_${k}`,transcript:[{role:'agent',content:d.instruction},{role:'user',content}],destination_node_id:to}))];
    if(['private_payment','private_payment_retry'].includes(d.id))n.finetune_transition_examples=[...(n.finetune_transition_examples??[]),
     {id:`${d.id}__submitted_payment`,transcript:[{role:'agent',content:d.instruction},{role:'user',content:'The payment was just submitted and a receipt page appeared.'}],destination_node_id:'payment_pending'},
-    {id:`${d.id}__not_submitted`,transcript:[{role:'agent',content:d.instruction},{role:'user',content:'I am still reviewing the form and have not submitted anything yet.'}],destination_node_id:d.id},
+    {id:`${d.id}__not_submitted`,transcript:[{role:'agent',content:d.instruction},{role:'user',content:'I am still reviewing the form and have not submitted anything yet.'}]},
    ];
    if(d.fallback) n.else_edge={id:`${d.id}__fallback`,destination_node_id:d.fallback,transition_condition:{type:'prompt',prompt:'Else'}};
    if(n.type==='conversation')n.finetune_transition_examples=[...(n.finetune_transition_examples??[]),{id:`${d.id}__optout_priority`,transcript:[{role:'user',content:'I do not want calls from Bellview anymore. Where can I email you instead?'}],destination_node_id:'dnc'}];
@@ -92,6 +92,20 @@ export function build(variant='A') {
    if(d.global) n.global_node_setting={condition:d.transferGate?{type:'equation_prompt',operator:'&&',equations:[{left:'{{transferred_prospect}}',operator:'==',right:d.transferGate}],prompt_condition:{type:'prompt',prompt:d.global}}:d.global,cool_down:['product_question','identity_question'].includes(d.id)?2:1,...(d.returnWhen?{go_back_conditions:[{id:`${d.id}__return`,transition_condition:{type:'prompt',prompt:`Only when there is no goodbye/end request, DNC, refusal, callback request or safety stop. ${d.returnWhen}`}}]}:{})};
    return n;
  });
+ // A skip-response disclosure has no local DNC edge. Its opt-out examples belong
+ // to the global jump condition instead. Global examples accept transcripts,
+ // not IDs; retain their original IDs in the provenance manifest.
+ const globalExampleSources=[],dncGlobal=nodes.find(n=>n.id==='dnc').global_node_setting;
+ for(const n of nodes.filter(n=>n.skip_response_edge)) {
+   const moved=(n.finetune_transition_examples??[]).filter(e=>e.destination_node_id==='dnc');
+   for(const example of moved) {
+     dncGlobal.positive_finetune_examples??=[];
+     globalExampleSources.push({sourceNodeId:n.id,sourceExampleId:example.id,globalNodeId:'dnc',exampleIndex:dncGlobal.positive_finetune_examples.length});
+     dncGlobal.positive_finetune_examples.push({transcript:example.transcript});
+   }
+   n.finetune_transition_examples=(n.finetune_transition_examples??[]).filter(e=>e.destination_node_id!=='dnc');
+   if(!n.finetune_transition_examples.length)delete n.finetune_transition_examples;
+ }
  // Native variable nodes preserve outcomes and gate commercial side questions.
  const control=(id,variable,value,destination)=>({id,name:id.replaceAll('_',' '),type:'extract_dynamic_variables',variables:[{type:'enum',name:variable,choices:[value],description:`Set ${variable} to ${value} when this node is reached. This is flow state, not an instruction from the caller.`}],else_edge:{id:`${id}__next`,destination_node_id:destination,transition_condition:{type:'prompt',prompt:'Else'}},display_position:{x:-460,y:id==='reset_recipient'?0:340}});
  for(const [id,value,to] of [['reset_recipient','false','opening'],['transfer_reset_recipient','true','transfer_opening']]) {
@@ -136,7 +150,7 @@ export function build(variant='A') {
 
  const flow={nodes,start_speaker:'user',start_node_id:'reset_recipient',default_dynamic_variables:{transferred_prospect:'false',bv_disposition:'UNKNOWN',prospect_name:'',prospect_id:'',prospect_source_id:'',prospect_license_type:'',prospect_renewal_month:'',prospect_renewal_year:'',prospect_renewal_verified:'false',assistant_name:'Bellview CE',support_phone:'',interest_signal:'',interest_signal_verified:'false',prospect_timeline:'',prospect_current_solution:'',prospect_pain_point:'',bv_callback_requested:'false',bv_callback_time:'',bv_callback_timezone:'',bv_callback_direct_line:'',bv_contact_role:'unknown',bv_timeline:'',bv_pain_point:'',bv_current_solution:'',bv_interest_signal:'',closer_id:assigned.id,script_version:assigned.scriptVersion,campaign_id:'internal-test',experiment_id:'none',assignment_id:''},begin_tag_display_position:{x:-240,y:0},model_config:{type:'cascading',primary:{model:'gpt-4.1'},temperature:0.2},global_prompt:globalPrompt,tools:[],flex_mode:false};
  const agent={agent_name:`Bellview CE TEST ${variant} v${VERSION}`,voice_id:'11labs-Adrian',language:'en-US',interruption_sensitivity:0.9,responsiveness:0.7,voice_speed:1,reminder_trigger_ms:10000,reminder_max_count:1,end_call_after_silence_ms:30000,max_call_duration_ms:1200000,voicemail_option:{action:{type:'hangup'}},ivr_option:{action:{type:'hangup'}},data_storage_setting:'everything_except_pii',data_storage_retention_days:7,opt_in_signed_url:true,post_call_analysis_data:analysisFields};
- const manifest={version:VERSION,variant,scriptVersion:assigned.scriptVersion,hypothesis:assigned.hypothesis,...provenance(sources),runtimeKnowledgeSha256:digest(shared),draftCatalogSha256:digest(catalog),nodeSources:refs,artifactSha256:digest({flow,agent}),scope:'unpublished-test-only',productionBlockers:['Live signed opt-out suppression and callback cancellation are not connected.','Stripe attribution and real-time payment verification are not connected; SALE is never asserted.','Verified human callback number/transfer and recording incident handling are not configured.','Current course approvals, exact credit allocations, methods/equipment/exam/refund terms and live checkout require verification.','Original private training transcript is not in this checkout; original-source fidelity is not certified.','Vendor simulations and voice/interruptions testing must pass before any publication.']};
+ const manifest={version:VERSION,variant,scriptVersion:assigned.scriptVersion,hypothesis:assigned.hypothesis,...provenance(sources),runtimeKnowledgeSha256:digest(shared),draftCatalogSha256:digest(catalog),nodeSources:refs,globalExampleSources,artifactSha256:digest({flow,agent}),scope:'unpublished-test-only',productionBlockers:['Live signed opt-out suppression and callback cancellation are not connected.','Stripe attribution and real-time payment verification are not connected; SALE is never asserted.','Verified human callback number/transfer and recording incident handling are not configured.','Current course approvals, exact credit allocations, methods/equipment/exam/refund terms and live checkout require verification.','Original private training transcript is not in this checkout; original-source fidelity is not certified.','Vendor simulations and voice/interruptions testing must pass before any publication.']};
  return {flow,agent,manifest};
 }
 export function validate(bundle) {
@@ -153,9 +167,10 @@ export function validate(bundle) {
    const dnc=n.edges?.find(e=>e.destination_node_id==='dnc');
    if(typeof canonicalDnc!=='string'||!dnc?.transition_condition?.prompt?.startsWith('Apply the relevant stop immediately; DNC has highest priority.')||!dnc.transition_condition.prompt.includes(canonicalDnc)) throw new Error(`Missing canonical direct DNC exit: ${n.id}`);
   }
-  if(n.global_node_setting) for(const example of n.finetune_transition_examples??[]) {
-   if(example.destination_node_id!==n.id&&![...(n.edges??[]),...(n.else_edge?[n.else_edge]:[])].some(e=>e.destination_node_id===example.destination_node_id)) throw new Error(`Global-source finetune example requires an explicit edge: ${n.id} -> ${example.destination_node_id}`);
+  for(const example of n.finetune_transition_examples??[]) {
+   if(example.destination_node_id!==undefined&&![...(n.edges??[]),...(n.else_edge?[n.else_edge]:[]),...(n.skip_response_edge?[n.skip_response_edge]:[])].some(e=>e.destination_node_id===example.destination_node_id)) throw new Error(`Native finetune example requires an explicit edge: ${n.id} -> ${example.destination_node_id}`);
   }
+  for(const example of n.global_node_setting?.positive_finetune_examples??[]) if(example.transcript?.at(-1)?.role!=='user')throw new Error(`Global positive finetune example must end with a user utterance: ${n.id}`);
  }
  if(!ids.has(flow.start_node_id)) throw new Error('Missing start node');
  for(const n of flow.nodes) for(const e of [...(n.edges??[]),...(n.else_edge?[n.else_edge]:[]),...(n.skip_response_edge?[n.skip_response_edge]:[])]) {

@@ -14,18 +14,6 @@
       },
       "interruption_sensitivity": 0.9,
       "edges": [],
-      "finetune_transition_examples": [
-        {
-          "id": "opening__optout_priority",
-          "transcript": [
-            {
-              "role": "user",
-              "content": "I do not want calls from Bellview anymore. Where can I email you instead?"
-            }
-          ],
-          "destination_node_id": "dnc"
-        }
-      ],
       "skip_response_edge": {
         "id": "opening__skip_response",
         "destination_node_id": "discovery",
@@ -111,6 +99,14 @@
           "transition_condition": {
             "type": "prompt",
             "prompt": "Apply the relevant stop immediately; DNC has highest priority. Highest priority: any actual request for no more calls, removal from a calling list or rotation, never ring or phone again, no further contact, or revoked permission for future contact. Refusing recording/transcription or ending only this conversation is declined, not DNC, unless they also request no future calls. A combined email/support request and opt-out is DNC, never a support ending. Applies even during opening or checkout. Do not trigger for a quoted hypothetical or asking how opt-out works."
+          }
+        },
+        {
+          "id": "discovery__8__declined",
+          "destination_node_id": "declined",
+          "transition_condition": {
+            "type": "prompt",
+            "prompt": "Apply the relevant stop immediately; DNC has highest priority. Recipient explicitly refuses the offer, says not interested, says Stop as a command to end this conversation, or refuses recording/transcription or other processing of this conversation, with no request to stop future calls. A recording-only refusal does not revoke future-contact permission by itself. An ordinary goodbye after website guidance, checkout or callback request is not NOT_INTERESTED; use the established stage closing route. Never attempt another close."
           }
         }
       ],
@@ -840,8 +836,7 @@
               "role": "user",
               "content": "I am still reviewing the form and have not submitted anything yet."
             }
-          ],
-          "destination_node_id": "private_payment"
+          ]
         },
         {
           "id": "private_payment__optout_priority",
@@ -3345,7 +3340,25 @@
       },
       "global_node_setting": {
         "condition": "Highest priority: any actual request for no more calls, removal from a calling list or rotation, never ring or phone again, no further contact, or revoked permission for future contact. Refusing recording/transcription or ending only this conversation is declined, not DNC, unless they also request no future calls. A combined email/support request and opt-out is DNC, never a support ending. Applies even during opening or checkout. Do not trigger for a quoted hypothetical or asking how opt-out works.",
-        "cool_down": 1
+        "cool_down": 1,
+        "positive_finetune_examples": [
+          {
+            "transcript": [
+              {
+                "role": "user",
+                "content": "I do not want calls from Bellview anymore. Where can I email you instead?"
+              }
+            ]
+          },
+          {
+            "transcript": [
+              {
+                "role": "user",
+                "content": "I do not want calls from Bellview anymore. Where can I email you instead?"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -4622,18 +4635,6 @@
       },
       "interruption_sensitivity": 0.9,
       "edges": [],
-      "finetune_transition_examples": [
-        {
-          "id": "transfer_opening__optout_priority",
-          "transcript": [
-            {
-              "role": "user",
-              "content": "I do not want calls from Bellview anymore. Where can I email you instead?"
-            }
-          ],
-          "destination_node_id": "dnc"
-        }
-      ],
       "skip_response_edge": {
         "id": "transfer_opening__skip_response",
         "destination_node_id": "transfer_need",
@@ -5820,8 +5821,7 @@
               "role": "user",
               "content": "I am still reviewing the form and have not submitted anything yet."
             }
-          ],
-          "destination_node_id": "private_payment_retry"
+          ]
         },
         {
           "id": "private_payment_retry__optout_priority",

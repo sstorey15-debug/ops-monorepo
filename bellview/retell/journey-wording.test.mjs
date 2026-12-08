@@ -99,7 +99,7 @@ test('private payment speech requests only non-sensitive status without promisin
    assert.equal(by[id].instruction.text,'Please follow the checkout instructions privately when you are ready. If you have already submitted payment, do not submit it again. Do not say payment details aloud. I cannot verify payment or enrollment. Let me know only whether you submitted it or encountered an error.');
    assert.ok(by[id].edges.some(e=>e.destination_node_id==='payment_pending'));
    assert.ok(by[id].finetune_transition_examples.some(e=>e.destination_node_id==='payment_pending'&&e.id.endsWith('__submitted_payment')));
-   assert.ok(by[id].finetune_transition_examples.some(e=>e.destination_node_id===id&&e.id.endsWith('__not_submitted')));
+   assert.ok(by[id].finetune_transition_examples.some(e=>!Object.hasOwn(e,'destination_node_id')&&e.id.endsWith('__not_submitted')));
   }
  }
 });

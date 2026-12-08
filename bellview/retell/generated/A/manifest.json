@@ -1065,7 +1065,21 @@
       }
     ]
   },
-  "artifactSha256": "cdb6017da66806505f164b443fecedb2cf298dd1309b3352274bbef320f0b726",
+  "globalExampleSources": [
+    {
+      "sourceNodeId": "opening",
+      "sourceExampleId": "opening__optout_priority",
+      "globalNodeId": "dnc",
+      "exampleIndex": 0
+    },
+    {
+      "sourceNodeId": "transfer_opening",
+      "sourceExampleId": "transfer_opening__optout_priority",
+      "globalNodeId": "dnc",
+      "exampleIndex": 1
+    }
+  ],
+  "artifactSha256": "f786e013813b6085b6664a3bee11ea43651a9ff1157c1dfc49b62a12d41bff25",
   "scope": "unpublished-test-only",
   "productionBlockers": [
     "Live signed opt-out suppression and callback cancellation are not connected.",

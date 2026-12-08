@@ -24,7 +24,7 @@ test('each ordinary conversation node has a canonical direct opt-out exit, inclu
  for(const variant of ['A','B','C']) {
   const b=build(variant),canonical=b.flow.nodes.find(n=>n.id==='dnc').global_node_setting.condition;
   for(const n of b.flow.nodes.filter(n=>n.type==='conversation')) {
-   if(n.skip_response_edge){assert.deepEqual(n.edges,[]);assert.ok(n.finetune_transition_examples.some(e=>e.destination_node_id==='dnc'));continue;}
+   if(n.skip_response_edge){assert.deepEqual(n.edges,[]);assert.equal(n.finetune_transition_examples,undefined);assert.ok(b.manifest.globalExampleSources.some(e=>e.sourceNodeId===n.id&&e.globalNodeId==='dnc'));continue;}
    const edge=n.edges.find(e=>e.destination_node_id==='dnc');assert.ok(edge,n.id);assert.match(edge.transition_condition.prompt,/Apply the relevant stop immediately; DNC has highest priority/);assert.ok(edge.transition_condition.prompt.includes(canonical));
    const r=replay({start:n.id,choices:[{to:'dnc'}]},b);assert.equal(r.variables.bv_disposition,'DNC',n.id);assert.deepEqual(r.trace.slice(-2),['dnc','finish_dnc']);
   }
@@ -35,7 +35,19 @@ test('native examples authored on global nodes have explicit executable destinat
  const b=build(),pending=b.flow.nodes.find(n=>n.id==='payment_pending');
  assert.ok(pending.global_node_setting);assert.ok(pending.finetune_transition_examples.some(e=>e.destination_node_id==='completed'));
  assert.ok(pending.edges.some(e=>e.destination_node_id==='completed'));
- for(const n of b.flow.nodes.filter(n=>n.global_node_setting)) for(const example of n.finetune_transition_examples??[]) assert.ok(example.destination_node_id===n.id||n.edges.some(e=>e.destination_node_id===example.destination_node_id),`${n.id} -> ${example.destination_node_id}`);
+ for(const n of b.flow.nodes) for(const example of n.finetune_transition_examples??[]) assert.ok(example.destination_node_id===undefined||[...(n.edges??[]),...(n.else_edge?[n.else_edge]:[])].some(e=>e.destination_node_id===example.destination_node_id),`${n.id} -> ${example.destination_node_id}`);
  assert.equal(replay({start:'payment_pending',choices:[{to:'completed'}]},b).variables.bv_disposition,'CE_COMPLETED');
- pending.edges=pending.edges.filter(e=>e.destination_node_id!=='completed');assert.throws(()=>validate(b),/Global-source finetune example requires an explicit edge/);
+ pending.edges=pending.edges.filter(e=>e.destination_node_id!=='completed');assert.throws(()=>validate(b),/Native finetune example requires an explicit edge/);
+});
+test('global opening opt-outs and destination-free payment stays preserve all authored examples',()=>{
+ for(const variant of ['A','B','C']) {
+  const b=build(variant),by=Object.fromEntries(b.flow.nodes.map(n=>[n.id,n])),globals=by.dnc.global_node_setting.positive_finetune_examples;
+  assert.equal(globals.length,2);assert.deepEqual(b.manifest.globalExampleSources.map(x=>x.sourceExampleId),['opening__optout_priority','transfer_opening__optout_priority']);
+  for(const example of globals){assert.deepEqual(Object.keys(example),['transcript']);assert.deepEqual(example.transcript,[{role:'user',content:'I do not want calls from Bellview anymore. Where can I email you instead?'}]);}
+  assert.equal(b.flow.nodes.reduce((count,n)=>count+(n.finetune_transition_examples?.length??0)+(n.global_node_setting?.positive_finetune_examples?.length??0),0),96);
+  for(const id of ['private_payment','private_payment_retry']) {const stay=by[id].finetune_transition_examples.find(e=>e.id.endsWith('__not_submitted'));assert.ok(stay);assert.ok(!Object.hasOwn(stay,'destination_node_id'));assert.ok(!by[id].edges.some(e=>e.destination_node_id===id));}
+  const refusal=by.discovery.edges.find(e=>e.destination_node_id==='declined');assert.ok(refusal.transition_condition.prompt.includes(by.declined.global_node_setting.condition));
+ }
+ const wrongGlobal=build();wrongGlobal.flow.nodes.find(n=>n.id==='dnc').global_node_setting.positive_finetune_examples[0].transcript.at(-1).role='agent';assert.throws(()=>validate(wrongGlobal),/must end with a user utterance/);
+ const falseSelf=build();falseSelf.flow.nodes.find(n=>n.id==='private_payment').finetune_transition_examples.find(e=>e.id.endsWith('__not_submitted')).destination_node_id='private_payment';assert.throws(()=>validate(falseSelf),/Native finetune example requires an explicit edge/);
 });

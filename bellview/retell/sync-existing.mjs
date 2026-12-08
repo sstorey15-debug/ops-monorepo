@@ -17,6 +17,34 @@ const DEFINITIVE_REJECTIONS = new Set([400,401,402,403,404,409,422,429]);
 const scope = 'bellview-existing-sales-dialogue';
 class SyncError extends Error { constructor(message) { super(message); this.name='SyncError'; } }
 
+// Diagnostic evidence belongs only in the 0600 journal, never the CLI summary.
+// Bound depth/entries/text and redact credential-bearing fields before saving.
+function privateVendorError(error) {
+  let remaining=8192,truncated=false;const seen=new WeakSet();
+  const clean=(value,depth=0)=>{
+    if (typeof value==='string') {
+      const text=value.replace(/\bBearer\s+[^\s"',;]+/gi,'Bearer [REDACTED]');
+      const result=text.slice(0,Math.max(0,Math.min(2048,remaining)));
+      remaining-=result.length;truncated||=result.length<text.length;return result;
+    }
+    if (value===null||typeof value==='boolean'||typeof value==='number') return value;
+    if (!value||typeof value!=='object') return undefined;
+    if (depth>=5||remaining<=0||seen.has(value)) {truncated=true;return '[truncated]';}
+    seen.add(value);const entries=Object.entries(value);truncated||=entries.length>32;
+    const result=Array.isArray(value)?[]:{};
+    for (const [key,item] of entries.slice(0,32)) {
+      if (remaining<=0) {truncated=true;break;}
+      remaining-=key.length;
+      result[key]=/authorization|cookie|api[_-]?key|access[_-]?token|refresh[_-]?token|password|secret/i.test(key)?'[REDACTED]':clean(item,depth+1);
+    }
+    return result;
+  };
+  let requestId;
+  try {requestId=error.request_id??error.requestID??error.headers?.get?.('x-request-id')??error.headers?.['x-request-id']??error.error?.request_id;} catch { /* optional header evidence */ }
+  const diagnostic=clean({name:error.name,status:Number.isInteger(error.status)?error.status:null,request_id:requestId,message:error.message,error:error.error??error.body??error.response?.data});
+  diagnostic.truncated=truncated;return diagnostic;
+}
+
 function canonical(value) {
   if (Array.isArray(value)) return value.map(canonical);
   if (value && typeof value === 'object') return Object.fromEntries(Object.keys(value).sort().map(key=>[key,canonical(value[key])]));
@@ -280,11 +308,13 @@ export async function syncExisting({client,bundle,targets=SALES_TARGETS,statePat
       try {
         updated=await client.conversationFlow.update(target.flowId,{...patch,version:target.flowVersion},{maxRetries:0});
       } catch (error) {
-        if (DEFINITIVE_REJECTIONS.has(error.status)) {
+        const status=Number.isInteger(error.status)&&error.status>=100&&error.status<=599?error.status:undefined;
+        if (DEFINITIVE_REJECTIONS.has(status)) {
           delete state.pending;run.status=run.results.length?'partially-applied':'rejected';
         } else run.status='uncertain';
-        run.errorCode=error.status??'NETWORK_OR_TIMEOUT';save(statePath,state);
-        throw new SyncError(`Flow update failed (${error.status??'network/timeout'}); ${state.pending?'reconcile the private journal before retrying':'the rejection and any completed targets were retained'}`);
+        run.errorCode=status??'NETWORK_OR_TIMEOUT';run.diagnosticCode=status?`RETELL_HTTP_${status}`:'RETELL_MUTATION_UNCERTAIN';
+        run.vendorError=privateVendorError(error);save(statePath,state);
+        throw new SyncError(`Flow update failed (${status??'network/timeout'}); ${state.pending?'reconcile the private journal before retrying':'the rejection and any completed targets were retained'}. Private diagnostic: ${run.diagnosticCode}`);
       }
       if (updated.conversation_flow_id!==target.flowId||updated.version!==target.flowVersion) throw new SyncError('Unexpected update identity/version; preserve state and reconcile without rebinding');
       state.pending.phase='readback';save(statePath,state);

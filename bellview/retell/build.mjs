@@ -141,6 +141,7 @@ export function build(variant='A') {
 }
 export function validate(bundle) {
  const {flow,manifest}=bundle; const ids=new Set(), edges=new Set();
+ const canonicalDnc=flow.nodes.find(n=>n.id==='dnc')?.global_node_setting?.condition;
  for(const n of flow.nodes) {
   if(ids.has(n.id)) throw new Error('Duplicate node');ids.add(n.id);
   if(!['conversation','end','extract_dynamic_variables','branch'].includes(n.type)) throw new Error('Unexpected tool node');
@@ -148,6 +149,13 @@ export function validate(bundle) {
   if(!manifest.nodeSources[n.id]?.length) throw new Error('Missing source provenance');
   if(n.skip_response_edge&&((n.edges?.length??0)||n.else_edge||n.skip_response_edge.transition_condition.prompt!=='Skip response'))throw new Error('Invalid automatic disclosure transition');
   if(n.global_node_setting&&n.global_node_setting.cool_down<1) throw new Error('Retell global cooldown minimum is one transition');
+  if(n.type==='conversation'&&!n.skip_response_edge) {
+   const dnc=n.edges?.find(e=>e.destination_node_id==='dnc');
+   if(typeof canonicalDnc!=='string'||!dnc?.transition_condition?.prompt?.startsWith('Apply the relevant stop immediately; DNC has highest priority.')||!dnc.transition_condition.prompt.includes(canonicalDnc)) throw new Error(`Missing canonical direct DNC exit: ${n.id}`);
+  }
+  if(n.global_node_setting) for(const example of n.finetune_transition_examples??[]) {
+   if(example.destination_node_id!==n.id&&![...(n.edges??[]),...(n.else_edge?[n.else_edge]:[])].some(e=>e.destination_node_id===example.destination_node_id)) throw new Error(`Global-source finetune example requires an explicit edge: ${n.id} -> ${example.destination_node_id}`);
+  }
  }
  if(!ids.has(flow.start_node_id)) throw new Error('Missing start node');
  for(const n of flow.nodes) for(const e of [...(n.edges??[]),...(n.else_edge?[n.else_edge]:[]),...(n.skip_response_edge?[n.skip_response_edge]:[])]) {

@@ -20,3 +20,22 @@ test('DNC captures disposition before hangup and produces a do-not-call note eve
  const note=reviewFromRetell({collected_dynamic_variables:r.variables,call_analysis:{custom_analysis_data:{disposition:'INTERESTED',do_not_call:false}}});assert.equal(note.disposition,'DNC');assert.equal(note.context.do_not_call,true);assert.equal(note.context.dnc_request_note,'Recipient requested no further calls.');
  const specified=reviewFromRetell({call_analysis:{custom_analysis_data:{do_not_call:true,dnc_request_note:'Asked for no more calls.'}}});assert.equal(specified.context.dnc_request_note,'Asked for no more calls.');
 });
+test('each ordinary conversation node has a canonical direct opt-out exit, including global interruptions',()=>{
+ for(const variant of ['A','B','C']) {
+  const b=build(variant),canonical=b.flow.nodes.find(n=>n.id==='dnc').global_node_setting.condition;
+  for(const n of b.flow.nodes.filter(n=>n.type==='conversation')) {
+   if(n.skip_response_edge){assert.deepEqual(n.edges,[]);assert.ok(n.finetune_transition_examples.some(e=>e.destination_node_id==='dnc'));continue;}
+   const edge=n.edges.find(e=>e.destination_node_id==='dnc');assert.ok(edge,n.id);assert.match(edge.transition_condition.prompt,/Apply the relevant stop immediately; DNC has highest priority/);assert.ok(edge.transition_condition.prompt.includes(canonical));
+   const r=replay({start:n.id,choices:[{to:'dnc'}]},b);assert.equal(r.variables.bv_disposition,'DNC',n.id);assert.deepEqual(r.trace.slice(-2),['dnc','finish_dnc']);
+  }
+ }
+ const invalid=build(),faq=invalid.flow.nodes.find(n=>n.id==='identity_question');faq.edges=faq.edges.filter(e=>e.destination_node_id!=='dnc');assert.throws(()=>validate(invalid),/Missing canonical direct DNC exit/);
+});
+test('native examples authored on global nodes have explicit executable destination edges',()=>{
+ const b=build(),pending=b.flow.nodes.find(n=>n.id==='payment_pending');
+ assert.ok(pending.global_node_setting);assert.ok(pending.finetune_transition_examples.some(e=>e.destination_node_id==='completed'));
+ assert.ok(pending.edges.some(e=>e.destination_node_id==='completed'));
+ for(const n of b.flow.nodes.filter(n=>n.global_node_setting)) for(const example of n.finetune_transition_examples??[]) assert.ok(example.destination_node_id===n.id||n.edges.some(e=>e.destination_node_id===example.destination_node_id),`${n.id} -> ${example.destination_node_id}`);
+ assert.equal(replay({start:'payment_pending',choices:[{to:'completed'}]},b).variables.bv_disposition,'CE_COMPLETED');
+ pending.edges=pending.edges.filter(e=>e.destination_node_id!=='completed');assert.throws(()=>validate(b),/Global-source finetune example requires an explicit edge/);
+});

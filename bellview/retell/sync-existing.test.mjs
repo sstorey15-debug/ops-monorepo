@@ -171,11 +171,35 @@ test('concurrent draft edits after snapshot are detected before mutation',async 
 test('network-uncertain writes preserve pending evidence and cannot be blindly retried',async t=>{
   const f=fixture(t);
   f.hooks.afterUpdate=()=>{throw new Error('SENSITIVE_VENDOR_RESPONSE');};
-  await assert.rejects(()=>f.run(),/reconcile the private journal/);
+  await assert.rejects(()=>f.run(),error=>{
+    assert.match(error.message,/reconcile the private journal/);assert.doesNotMatch(error.message,/SENSITIVE_VENDOR_RESPONSE/);return true;
+  });
   assert.equal(f.journal().pending.phase,'update');assert.equal(f.mutations().length,1);
-  assert.doesNotMatch(readFileSync(f.statePath,'utf8'),/SENSITIVE_VENDOR_RESPONSE/);
+  assert.equal(f.journal().runs[0].vendorError.message,'SENSITIVE_VENDOR_RESPONSE');
+  assert.equal(f.journal().runs[0].diagnosticCode,'RETELL_MUTATION_UNCERTAIN');
   delete f.hooks.afterUpdate;
   await assert.rejects(()=>f.run(),/no blind retry/);assert.equal(f.mutations().length,1);
+});
+
+test('vendor rejection diagnostics are bounded, private and absent from public errors and summaries',async t=>{
+  const f=fixture(t);
+  f.hooks.beforeUpdate=()=>{
+    const error=new Error('PRIVATE_VALIDATION_DETAIL');error.status=400;
+    error.headers=new Headers({'x-request-id':'private_request_123'});
+    error.error={detail:'Invalid node property',api_key:'DO_NOT_PERSIST',authorization:'Bearer DO_NOT_PERSIST',huge:'x'.repeat(100000),nested:{reason:'PRIVATE_NESTED_DETAIL'}};
+    throw error;
+  };
+  await assert.rejects(()=>f.run(),error=>{
+    assert.match(error.message,/RETELL_HTTP_400/);assert.doesNotMatch(error.message,/PRIVATE_|private_request|DO_NOT_PERSIST/);return true;
+  });
+  const diagnostic=f.journal().runs[0].vendorError;
+  assert.equal(diagnostic.request_id,'private_request_123');assert.equal(diagnostic.message,'PRIVATE_VALIDATION_DETAIL');
+  assert.equal(diagnostic.error.detail,'Invalid node property');assert.equal(diagnostic.error.api_key,'[REDACTED]');
+  assert.equal(diagnostic.truncated,true);assert.ok(JSON.stringify(diagnostic).length<16000);
+  assert.equal(statSync(f.statePath).mode&0o777,0o600);assert.doesNotMatch(JSON.stringify(diagnostic),/DO_NOT_PERSIST/);
+  delete f.hooks.beforeUpdate;
+  const publicResult=await f.run({dryRun:true});
+  assert.doesNotMatch(JSON.stringify(publicResult),/PRIVATE_|private_request|vendorError|DO_NOT_PERSIST/);
 });
 
 test('definitive partial rejection retains successes and resumes only the remaining target',async t=>{

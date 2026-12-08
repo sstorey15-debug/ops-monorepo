@@ -104,6 +104,14 @@
             "type": "prompt",
             "prompt": "Only when there is no DNC, refusal or safety stop: They politely ask to end or say goodbye, without refusing the offer, requesting a callback, or opting out. Preserve the established stage."
           }
+        },
+        {
+          "id": "discovery__7__dnc",
+          "destination_node_id": "dnc",
+          "transition_condition": {
+            "type": "prompt",
+            "prompt": "Apply the relevant stop immediately; DNC has highest priority. Highest priority: any actual request for no more calls, removal from a calling list or rotation, never ring or phone again, no further contact, or revoked permission for future contact. Refusing recording/transcription or ending only this conversation is declined, not DNC, unless they also request no future calls. A combined email/support request and opt-out is DNC, never a support ending. Applies even during opening or checkout. Do not trigger for a quoted hypothetical or asking how opt-out works."
+          }
         }
       ],
       "finetune_transition_examples": [
@@ -200,6 +208,14 @@
             "type": "prompt",
             "prompt": "Only when there is no DNC, refusal or safety stop: They politely ask to end or say goodbye, without refusing the offer, requesting a callback, or opting out. Preserve the established stage."
           }
+        },
+        {
+          "id": "qualification__5__dnc",
+          "destination_node_id": "dnc",
+          "transition_condition": {
+            "type": "prompt",
+            "prompt": "Apply the relevant stop immediately; DNC has highest priority. Highest priority: any actual request for no more calls, removal from a calling list or rotation, never ring or phone again, no further contact, or revoked permission for future contact. Refusing recording/transcription or ending only this conversation is declined, not DNC, unless they also request no future calls. A combined email/support request and opt-out is DNC, never a support ending. Applies even during opening or checkout. Do not trigger for a quoted hypothetical or asking how opt-out works."
+          }
         }
       ],
       "finetune_transition_examples": [
@@ -276,6 +292,14 @@
             "type": "prompt",
             "prompt": "Only when there is no DNC, refusal or safety stop: They say they have questions about the bundles without yet asking a specific question. Ask what they would like to know."
           }
+        },
+        {
+          "id": "offer__6__dnc",
+          "destination_node_id": "dnc",
+          "transition_condition": {
+            "type": "prompt",
+            "prompt": "Apply the relevant stop immediately; DNC has highest priority. Highest priority: any actual request for no more calls, removal from a calling list or rotation, never ring or phone again, no further contact, or revoked permission for future contact. Refusing recording/transcription or ending only this conversation is declined, not DNC, unless they also request no future calls. A combined email/support request and opt-out is DNC, never a support ending. Applies even during opening or checkout. Do not trigger for a quoted hypothetical or asking how opt-out works."
+          }
         }
       ],
       "finetune_transition_examples": [
@@ -350,6 +374,14 @@
             "type": "prompt",
             "prompt": "Only when there is no DNC, refusal or safety stop: They want to decide independently or need approval and do not request a callback."
           }
+        },
+        {
+          "id": "purchase_ask__3__dnc",
+          "destination_node_id": "dnc",
+          "transition_condition": {
+            "type": "prompt",
+            "prompt": "Apply the relevant stop immediately; DNC has highest priority. Highest priority: any actual request for no more calls, removal from a calling list or rotation, never ring or phone again, no further contact, or revoked permission for future contact. Refusing recording/transcription or ending only this conversation is declined, not DNC, unless they also request no future calls. A combined email/support request and opt-out is DNC, never a support ending. Applies even during opening or checkout. Do not trigger for a quoted hypothetical or asking how opt-out works."
+          }
         }
       ],
       "finetune_transition_examples": [
@@ -401,6 +433,14 @@
           "transition_condition": {
             "type": "prompt",
             "prompt": "Only when there is no DNC, refusal or safety stop: They explicitly say goodbye or ask to end this call after website guidance without starting checkout, whether they will visit later or already have the page open. Do not select this for a loaded-page confirmation alone; there must be an explicit departure."
+          }
+        },
+        {
+          "id": "website__3__dnc",
+          "destination_node_id": "dnc",
+          "transition_condition": {
+            "type": "prompt",
+            "prompt": "Apply the relevant stop immediately; DNC has highest priority. Highest priority: any actual request for no more calls, removal from a calling list or rotation, never ring or phone again, no further contact, or revoked permission for future contact. Refusing recording/transcription or ending only this conversation is declined, not DNC, unless they also request no future calls. A combined email/support request and opt-out is DNC, never a support ending. Applies even during opening or checkout. Do not trigger for a quoted hypothetical or asking how opt-out works."
           }
         }
       ],
@@ -503,6 +543,14 @@
           "transition_condition": {
             "type": "prompt",
             "prompt": "Only when there is no DNC, refusal or safety stop: They politely ask to end or say goodbye, without refusing the offer, requesting a callback, or opting out. Preserve the established stage."
+          }
+        },
+        {
+          "id": "bundle__4__dnc",
+          "destination_node_id": "dnc",
+          "transition_condition": {
+            "type": "prompt",
+            "prompt": "Apply the relevant stop immediately; DNC has highest priority. Highest priority: any actual request for no more calls, removal from a calling list or rotation, never ring or phone again, no further contact, or revoked permission for future contact. Refusing recording/transcription or ending only this conversation is declined, not DNC, unless they also request no future calls. A combined email/support request and opt-out is DNC, never a support ending. Applies even during opening or checkout. Do not trigger for a quoted hypothetical or asking how opt-out works."
           }
         }
       ],
@@ -620,6 +668,14 @@
             "type": "prompt",
             "prompt": "Only when there is no DNC, refusal or safety stop: They politely ask to end or say goodbye, without refusing the offer, requesting a callback, or opting out. Preserve the established stage."
           }
+        },
+        {
+          "id": "bundle_select__3__dnc",
+          "destination_node_id": "dnc",
+          "transition_condition": {
+            "type": "prompt",
+            "prompt": "Apply the relevant stop immediately; DNC has highest priority. Highest priority: any actual request for no more calls, removal from a calling list or rotation, never ring or phone again, no further contact, or revoked permission for future contact. Refusing recording/transcription or ending only this conversation is declined, not DNC, unless they also request no future calls. A combined email/support request and opt-out is DNC, never a support ending. Applies even during opening or checkout. Do not trigger for a quoted hypothetical or asking how opt-out works."
+          }
         }
       ],
       "else_edge": {
@@ -688,6 +744,14 @@
             "type": "prompt",
             "prompt": "Only when there is no DNC, refusal or safety stop: They politely ask to end or say goodbye, without refusing the offer, requesting a callback, or opting out. Preserve the established stage."
           }
+        },
+        {
+          "id": "checkout_total__4__dnc",
+          "destination_node_id": "dnc",
+          "transition_condition": {
+            "type": "prompt",
+            "prompt": "Apply the relevant stop immediately; DNC has highest priority. Highest priority: any actual request for no more calls, removal from a calling list or rotation, never ring or phone again, no further contact, or revoked permission for future contact. Refusing recording/transcription or ending only this conversation is declined, not DNC, unless they also request no future calls. A combined email/support request and opt-out is DNC, never a support ending. Applies even during opening or checkout. Do not trigger for a quoted hypothetical or asking how opt-out works."
+          }
         }
       ],
       "finetune_transition_examples": [
@@ -739,6 +803,14 @@
           "transition_condition": {
             "type": "prompt",
             "prompt": "Only when there is no DNC, refusal or safety stop: They stop before submission or want to leave checkout unfinished."
+          }
+        },
+        {
+          "id": "private_payment__3__dnc",
+          "destination_node_id": "dnc",
+          "transition_condition": {
+            "type": "prompt",
+            "prompt": "Apply the relevant stop immediately; DNC has highest priority. Highest priority: any actual request for no more calls, removal from a calling list or rotation, never ring or phone again, no further contact, or revoked permission for future contact. Refusing recording/transcription or ending only this conversation is declined, not DNC, unless they also request no future calls. A combined email/support request and opt-out is DNC, never a support ending. Applies even during opening or checkout. Do not trigger for a quoted hypothetical or asking how opt-out works."
           }
         }
       ],
@@ -820,6 +892,22 @@
             "type": "prompt",
             "prompt": "Apply the relevant stop immediately; DNC has highest priority. Payment status is unclear, duplicate payment is suspected or payment/access needs human investigation. If they explicitly ask for the business support email address, take the global support_email ending instead."
           }
+        },
+        {
+          "id": "payment_pending__3__dnc",
+          "destination_node_id": "dnc",
+          "transition_condition": {
+            "type": "prompt",
+            "prompt": "Apply the relevant stop immediately; DNC has highest priority. Highest priority: any actual request for no more calls, removal from a calling list or rotation, never ring or phone again, no further contact, or revoked permission for future contact. Refusing recording/transcription or ending only this conversation is declined, not DNC, unless they also request no future calls. A combined email/support request and opt-out is DNC, never a support ending. Applies even during opening or checkout. Do not trigger for a quoted hypothetical or asking how opt-out works."
+          }
+        },
+        {
+          "id": "payment_pending__4__completed",
+          "destination_node_id": "completed",
+          "transition_condition": {
+            "type": "prompt",
+            "prompt": "Only when there is no DNC, refusal or safety stop: The intended prospect states CE is already complete for this renewal, at any stage. No DNC, refusal, callback request or safety concern."
+          }
         }
       ],
       "finetune_transition_examples": [
@@ -896,6 +984,14 @@
             "type": "prompt",
             "prompt": "Apply the relevant stop immediately; DNC has highest priority. Access is missing or does not match the purchased bundle. If they explicitly ask for the business support email address, take the global support_email ending instead."
           }
+        },
+        {
+          "id": "access__2__dnc",
+          "destination_node_id": "dnc",
+          "transition_condition": {
+            "type": "prompt",
+            "prompt": "Apply the relevant stop immediately; DNC has highest priority. Highest priority: any actual request for no more calls, removal from a calling list or rotation, never ring or phone again, no further contact, or revoked permission for future contact. Refusing recording/transcription or ending only this conversation is declined, not DNC, unless they also request no future calls. A combined email/support request and opt-out is DNC, never a support ending. Applies even during opening or checkout. Do not trigger for a quoted hypothetical or asking how opt-out works."
+          }
         }
       ],
       "finetune_transition_examples": [
@@ -956,6 +1052,14 @@
             "type": "prompt",
             "prompt": "Only when there is no DNC, refusal or safety stop: They politely ask to end or say goodbye, without refusing the offer, requesting a callback, or opting out. Preserve the established stage."
           }
+        },
+        {
+          "id": "checkout_error__4__dnc",
+          "destination_node_id": "dnc",
+          "transition_condition": {
+            "type": "prompt",
+            "prompt": "Apply the relevant stop immediately; DNC has highest priority. Highest priority: any actual request for no more calls, removal from a calling list or rotation, never ring or phone again, no further contact, or revoked permission for future contact. Refusing recording/transcription or ending only this conversation is declined, not DNC, unless they also request no future calls. A combined email/support request and opt-out is DNC, never a support ending. Applies even during opening or checkout. Do not trigger for a quoted hypothetical or asking how opt-out works."
+          }
         }
       ],
       "else_edge": {
@@ -1015,6 +1119,14 @@
           "transition_condition": {
             "type": "prompt",
             "prompt": "Only when there is no DNC, refusal or safety stop: They want to end before hearing an offer, without refusing future contact or requesting a callback."
+          }
+        },
+        {
+          "id": "interest_signal__3__dnc",
+          "destination_node_id": "dnc",
+          "transition_condition": {
+            "type": "prompt",
+            "prompt": "Apply the relevant stop immediately; DNC has highest priority. Highest priority: any actual request for no more calls, removal from a calling list or rotation, never ring or phone again, no further contact, or revoked permission for future contact. Refusing recording/transcription or ending only this conversation is declined, not DNC, unless they also request no future calls. A combined email/support request and opt-out is DNC, never a support ending. Applies even during opening or checkout. Do not trigger for a quoted hypothetical or asking how opt-out works."
           }
         }
       ],
@@ -1080,6 +1192,14 @@
             "type": "prompt",
             "prompt": "Only when there is no DNC, refusal or safety stop: They politely ask to end or say goodbye, without refusing the offer, requesting a callback, or opting out. Preserve the established stage."
           }
+        },
+        {
+          "id": "current_situation__4__dnc",
+          "destination_node_id": "dnc",
+          "transition_condition": {
+            "type": "prompt",
+            "prompt": "Apply the relevant stop immediately; DNC has highest priority. Highest priority: any actual request for no more calls, removal from a calling list or rotation, never ring or phone again, no further contact, or revoked permission for future contact. Refusing recording/transcription or ending only this conversation is declined, not DNC, unless they also request no future calls. A combined email/support request and opt-out is DNC, never a support ending. Applies even during opening or checkout. Do not trigger for a quoted hypothetical or asking how opt-out works."
+          }
         }
       ],
       "finetune_transition_examples": [
@@ -1139,6 +1259,14 @@
           "transition_condition": {
             "type": "prompt",
             "prompt": "Only when there is no DNC, refusal or safety stop: They politely ask to end or say goodbye, without refusing the offer, requesting a callback, or opting out. Preserve the established stage."
+          }
+        },
+        {
+          "id": "pain_point__4__dnc",
+          "destination_node_id": "dnc",
+          "transition_condition": {
+            "type": "prompt",
+            "prompt": "Apply the relevant stop immediately; DNC has highest priority. Highest priority: any actual request for no more calls, removal from a calling list or rotation, never ring or phone again, no further contact, or revoked permission for future contact. Refusing recording/transcription or ending only this conversation is declined, not DNC, unless they also request no future calls. A combined email/support request and opt-out is DNC, never a support ending. Applies even during opening or checkout. Do not trigger for a quoted hypothetical or asking how opt-out works."
           }
         }
       ],
@@ -1208,6 +1336,14 @@
             "type": "prompt",
             "prompt": "Only when there is no DNC, refusal or safety stop: They politely ask to end or say goodbye, without refusing the offer, requesting a callback, or opting out. Preserve the established stage."
           }
+        },
+        {
+          "id": "timeline__5__dnc",
+          "destination_node_id": "dnc",
+          "transition_condition": {
+            "type": "prompt",
+            "prompt": "Apply the relevant stop immediately; DNC has highest priority. Highest priority: any actual request for no more calls, removal from a calling list or rotation, never ring or phone again, no further contact, or revoked permission for future contact. Refusing recording/transcription or ending only this conversation is declined, not DNC, unless they also request no future calls. A combined email/support request and opt-out is DNC, never a support ending. Applies even during opening or checkout. Do not trigger for a quoted hypothetical or asking how opt-out works."
+          }
         }
       ],
       "finetune_transition_examples": [
@@ -1267,6 +1403,14 @@
           "transition_condition": {
             "type": "prompt",
             "prompt": "Only when there is no DNC, refusal or safety stop: They politely ask to end or say goodbye, without refusing the offer, requesting a callback, or opting out. Preserve the established stage."
+          }
+        },
+        {
+          "id": "decision_maker__4__dnc",
+          "destination_node_id": "dnc",
+          "transition_condition": {
+            "type": "prompt",
+            "prompt": "Apply the relevant stop immediately; DNC has highest priority. Highest priority: any actual request for no more calls, removal from a calling list or rotation, never ring or phone again, no further contact, or revoked permission for future contact. Refusing recording/transcription or ending only this conversation is declined, not DNC, unless they also request no future calls. A combined email/support request and opt-out is DNC, never a support ending. Applies even during opening or checkout. Do not trigger for a quoted hypothetical or asking how opt-out works."
           }
         }
       ],
@@ -1360,6 +1504,14 @@
             "type": "prompt",
             "prompt": "Only when there is no DNC, refusal or safety stop: Staff explicitly requests a callback."
           }
+        },
+        {
+          "id": "receptionist__8__dnc",
+          "destination_node_id": "dnc",
+          "transition_condition": {
+            "type": "prompt",
+            "prompt": "Apply the relevant stop immediately; DNC has highest priority. Highest priority: any actual request for no more calls, removal from a calling list or rotation, never ring or phone again, no further contact, or revoked permission for future contact. Refusing recording/transcription or ending only this conversation is declined, not DNC, unless they also request no future calls. A combined email/support request and opt-out is DNC, never a support ending. Applies even during opening or checkout. Do not trigger for a quoted hypothetical or asking how opt-out works."
+          }
         }
       ],
       "finetune_transition_examples": [
@@ -1421,6 +1573,14 @@
           "transition_condition": {
             "type": "prompt",
             "prompt": "Only when there is no DNC, refusal or safety stop: The requested details and their preferred callback number or original number are already understood, or they want to end without more questions."
+          }
+        },
+        {
+          "id": "followup__2__dnc",
+          "destination_node_id": "dnc",
+          "transition_condition": {
+            "type": "prompt",
+            "prompt": "Apply the relevant stop immediately; DNC has highest priority. Highest priority: any actual request for no more calls, removal from a calling list or rotation, never ring or phone again, no further contact, or revoked permission for future contact. Refusing recording/transcription or ending only this conversation is declined, not DNC, unless they also request no future calls. A combined email/support request and opt-out is DNC, never a support ending. Applies even during opening or checkout. Do not trigger for a quoted hypothetical or asking how opt-out works."
           }
         }
       ],
@@ -1502,6 +1662,14 @@
             "type": "prompt",
             "prompt": "Only when there is no DNC, refusal or safety stop: They politely ask to end or say goodbye, without refusing the offer, requesting a callback, or opting out. Preserve the established stage."
           }
+        },
+        {
+          "id": "receptionist_reason__6__dnc",
+          "destination_node_id": "dnc",
+          "transition_condition": {
+            "type": "prompt",
+            "prompt": "Apply the relevant stop immediately; DNC has highest priority. Highest priority: any actual request for no more calls, removal from a calling list or rotation, never ring or phone again, no further contact, or revoked permission for future contact. Refusing recording/transcription or ending only this conversation is declined, not DNC, unless they also request no future calls. A combined email/support request and opt-out is DNC, never a support ending. Applies even during opening or checkout. Do not trigger for a quoted hypothetical or asking how opt-out works."
+          }
         }
       ],
       "finetune_transition_examples": [
@@ -1570,6 +1738,14 @@
             "type": "prompt",
             "prompt": "Only when there is no DNC, refusal or safety stop: They politely ask to end or say goodbye, without refusing the offer, requesting a callback, or opting out. Preserve the established stage."
           }
+        },
+        {
+          "id": "receptionist_expected__5__dnc",
+          "destination_node_id": "dnc",
+          "transition_condition": {
+            "type": "prompt",
+            "prompt": "Apply the relevant stop immediately; DNC has highest priority. Highest priority: any actual request for no more calls, removal from a calling list or rotation, never ring or phone again, no further contact, or revoked permission for future contact. Refusing recording/transcription or ending only this conversation is declined, not DNC, unless they also request no future calls. A combined email/support request and opt-out is DNC, never a support ending. Applies even during opening or checkout. Do not trigger for a quoted hypothetical or asking how opt-out works."
+          }
         }
       ],
       "finetune_transition_examples": [
@@ -1630,6 +1806,14 @@
             "type": "prompt",
             "prompt": "Only when there is no DNC, refusal or safety stop: No useful availability or permission to continue is available."
           }
+        },
+        {
+          "id": "prospect_unavailable__4__dnc",
+          "destination_node_id": "dnc",
+          "transition_condition": {
+            "type": "prompt",
+            "prompt": "Apply the relevant stop immediately; DNC has highest priority. Highest priority: any actual request for no more calls, removal from a calling list or rotation, never ring or phone again, no further contact, or revoked permission for future contact. Refusing recording/transcription or ending only this conversation is declined, not DNC, unless they also request no future calls. A combined email/support request and opt-out is DNC, never a support ending. Applies even during opening or checkout. Do not trigger for a quoted hypothetical or asking how opt-out works."
+          }
         }
       ],
       "finetune_transition_examples": [
@@ -1674,6 +1858,14 @@
             "type": "prompt",
             "prompt": "Only when there is no DNC, refusal or safety stop: They do not request a callback or want to end."
           }
+        },
+        {
+          "id": "callback_permission__2__dnc",
+          "destination_node_id": "dnc",
+          "transition_condition": {
+            "type": "prompt",
+            "prompt": "Apply the relevant stop immediately; DNC has highest priority. Highest priority: any actual request for no more calls, removal from a calling list or rotation, never ring or phone again, no further contact, or revoked permission for future contact. Refusing recording/transcription or ending only this conversation is declined, not DNC, unless they also request no future calls. A combined email/support request and opt-out is DNC, never a support ending. Applies even during opening or checkout. Do not trigger for a quoted hypothetical or asking how opt-out works."
+          }
         }
       ],
       "finetune_transition_examples": [
@@ -1709,6 +1901,14 @@
           "transition_condition": {
             "type": "prompt",
             "prompt": "Only when there is no DNC, refusal or safety stop: They confirm the existing number, provide a direct line, decline to provide one, or ask to end."
+          }
+        },
+        {
+          "id": "callback_direct_line__1__dnc",
+          "destination_node_id": "dnc",
+          "transition_condition": {
+            "type": "prompt",
+            "prompt": "Apply the relevant stop immediately; DNC has highest priority. Highest priority: any actual request for no more calls, removal from a calling list or rotation, never ring or phone again, no further contact, or revoked permission for future contact. Refusing recording/transcription or ending only this conversation is declined, not DNC, unless they also request no future calls. A combined email/support request and opt-out is DNC, never a support ending. Applies even during opening or checkout. Do not trigger for a quoted hypothetical or asking how opt-out works."
           }
         }
       ],
@@ -1753,6 +1953,14 @@
           "transition_condition": {
             "type": "prompt",
             "prompt": "Only when there is no DNC, refusal or safety stop: They instead explicitly request a callback."
+          }
+        },
+        {
+          "id": "receptionist_message__2__dnc",
+          "destination_node_id": "dnc",
+          "transition_condition": {
+            "type": "prompt",
+            "prompt": "Apply the relevant stop immediately; DNC has highest priority. Highest priority: any actual request for no more calls, removal from a calling list or rotation, never ring or phone again, no further contact, or revoked permission for future contact. Refusing recording/transcription or ending only this conversation is declined, not DNC, unless they also request no future calls. A combined email/support request and opt-out is DNC, never a support ending. Applies even during opening or checkout. Do not trigger for a quoted hypothetical or asking how opt-out works."
           }
         }
       ],
@@ -1805,6 +2013,14 @@
           "transition_condition": {
             "type": "prompt",
             "prompt": "Only when there is no DNC, refusal or safety stop: They transfer an individual prospect who selects their own courses."
+          }
+        },
+        {
+          "id": "ce_coordinator__3__dnc",
+          "destination_node_id": "dnc",
+          "transition_condition": {
+            "type": "prompt",
+            "prompt": "Apply the relevant stop immediately; DNC has highest priority. Highest priority: any actual request for no more calls, removal from a calling list or rotation, never ring or phone again, no further contact, or revoked permission for future contact. Refusing recording/transcription or ending only this conversation is declined, not DNC, unless they also request no future calls. A combined email/support request and opt-out is DNC, never a support ending. Applies even during opening or checkout. Do not trigger for a quoted hypothetical or asking how opt-out works."
           }
         }
       ],
@@ -1861,6 +2077,14 @@
           "transition_condition": {
             "type": "prompt",
             "prompt": "Apply the relevant stop immediately; DNC has highest priority. They need bulk enrollment arrangements, individual eligibility verification or an unverified group price. If they explicitly ask for the business support email address, take the global support_email ending instead."
+          }
+        },
+        {
+          "id": "coordinator_need__3__dnc",
+          "destination_node_id": "dnc",
+          "transition_condition": {
+            "type": "prompt",
+            "prompt": "Apply the relevant stop immediately; DNC has highest priority. Highest priority: any actual request for no more calls, removal from a calling list or rotation, never ring or phone again, no further contact, or revoked permission for future contact. Refusing recording/transcription or ending only this conversation is declined, not DNC, unless they also request no future calls. A combined email/support request and opt-out is DNC, never a support ending. Applies even during opening or checkout. Do not trigger for a quoted hypothetical or asking how opt-out works."
           }
         }
       ],
@@ -1946,6 +2170,14 @@
             "type": "prompt",
             "prompt": "Only when there is no DNC, refusal or safety stop: They politely ask to end or say goodbye, without refusing the offer, requesting a callback, or opting out. Preserve the established stage."
           }
+        },
+        {
+          "id": "objection_1__7__dnc",
+          "destination_node_id": "dnc",
+          "transition_condition": {
+            "type": "prompt",
+            "prompt": "Apply the relevant stop immediately; DNC has highest priority. Highest priority: any actual request for no more calls, removal from a calling list or rotation, never ring or phone again, no further contact, or revoked permission for future contact. Refusing recording/transcription or ending only this conversation is declined, not DNC, unless they also request no future calls. A combined email/support request and opt-out is DNC, never a support ending. Applies even during opening or checkout. Do not trigger for a quoted hypothetical or asking how opt-out works."
+          }
         }
       ],
       "finetune_transition_examples": [
@@ -2013,6 +2245,14 @@
           "transition_condition": {
             "type": "prompt",
             "prompt": "Only when there is no DNC, refusal or safety stop: They want time without a callback, cannot afford it or remain unresolved without wishing to continue."
+          }
+        },
+        {
+          "id": "price_1__5__dnc",
+          "destination_node_id": "dnc",
+          "transition_condition": {
+            "type": "prompt",
+            "prompt": "Apply the relevant stop immediately; DNC has highest priority. Highest priority: any actual request for no more calls, removal from a calling list or rotation, never ring or phone again, no further contact, or revoked permission for future contact. Refusing recording/transcription or ending only this conversation is declined, not DNC, unless they also request no future calls. A combined email/support request and opt-out is DNC, never a support ending. Applies even during opening or checkout. Do not trigger for a quoted hypothetical or asking how opt-out works."
           }
         }
       ],
@@ -2082,6 +2322,14 @@
             "type": "prompt",
             "prompt": "Only when there is no DNC, refusal or safety stop: They want time without a callback, cannot afford it or remain unresolved without wishing to continue."
           }
+        },
+        {
+          "id": "time_1__5__dnc",
+          "destination_node_id": "dnc",
+          "transition_condition": {
+            "type": "prompt",
+            "prompt": "Apply the relevant stop immediately; DNC has highest priority. Highest priority: any actual request for no more calls, removal from a calling list or rotation, never ring or phone again, no further contact, or revoked permission for future contact. Refusing recording/transcription or ending only this conversation is declined, not DNC, unless they also request no future calls. A combined email/support request and opt-out is DNC, never a support ending. Applies even during opening or checkout. Do not trigger for a quoted hypothetical or asking how opt-out works."
+          }
         }
       ],
       "finetune_transition_examples": [
@@ -2149,6 +2397,14 @@
           "transition_condition": {
             "type": "prompt",
             "prompt": "Only when there is no DNC, refusal or safety stop: They want time without a callback, cannot afford it or remain unresolved without wishing to continue."
+          }
+        },
+        {
+          "id": "authority_1__5__dnc",
+          "destination_node_id": "dnc",
+          "transition_condition": {
+            "type": "prompt",
+            "prompt": "Apply the relevant stop immediately; DNC has highest priority. Highest priority: any actual request for no more calls, removal from a calling list or rotation, never ring or phone again, no further contact, or revoked permission for future contact. Refusing recording/transcription or ending only this conversation is declined, not DNC, unless they also request no future calls. A combined email/support request and opt-out is DNC, never a support ending. Applies even during opening or checkout. Do not trigger for a quoted hypothetical or asking how opt-out works."
           }
         }
       ],
@@ -2218,6 +2474,14 @@
             "type": "prompt",
             "prompt": "Only when there is no DNC, refusal or safety stop: They want time without a callback, cannot afford it or remain unresolved without wishing to continue."
           }
+        },
+        {
+          "id": "fit_1__5__dnc",
+          "destination_node_id": "dnc",
+          "transition_condition": {
+            "type": "prompt",
+            "prompt": "Apply the relevant stop immediately; DNC has highest priority. Highest priority: any actual request for no more calls, removal from a calling list or rotation, never ring or phone again, no further contact, or revoked permission for future contact. Refusing recording/transcription or ending only this conversation is declined, not DNC, unless they also request no future calls. A combined email/support request and opt-out is DNC, never a support ending. Applies even during opening or checkout. Do not trigger for a quoted hypothetical or asking how opt-out works."
+          }
         }
       ],
       "finetune_transition_examples": [
@@ -2285,6 +2549,14 @@
           "transition_condition": {
             "type": "prompt",
             "prompt": "Only when there is no DNC, refusal or safety stop: They want time without a callback, cannot afford it or remain unresolved without wishing to continue."
+          }
+        },
+        {
+          "id": "trust_1__5__dnc",
+          "destination_node_id": "dnc",
+          "transition_condition": {
+            "type": "prompt",
+            "prompt": "Apply the relevant stop immediately; DNC has highest priority. Highest priority: any actual request for no more calls, removal from a calling list or rotation, never ring or phone again, no further contact, or revoked permission for future contact. Refusing recording/transcription or ending only this conversation is declined, not DNC, unless they also request no future calls. A combined email/support request and opt-out is DNC, never a support ending. Applies even during opening or checkout. Do not trigger for a quoted hypothetical or asking how opt-out works."
           }
         }
       ],
@@ -2354,6 +2626,14 @@
             "type": "prompt",
             "prompt": "Only when there is no DNC, refusal or safety stop: They want time without a callback, cannot afford it or remain unresolved without wishing to continue."
           }
+        },
+        {
+          "id": "webce_1__5__dnc",
+          "destination_node_id": "dnc",
+          "transition_condition": {
+            "type": "prompt",
+            "prompt": "Apply the relevant stop immediately; DNC has highest priority. Highest priority: any actual request for no more calls, removal from a calling list or rotation, never ring or phone again, no further contact, or revoked permission for future contact. Refusing recording/transcription or ending only this conversation is declined, not DNC, unless they also request no future calls. A combined email/support request and opt-out is DNC, never a support ending. Applies even during opening or checkout. Do not trigger for a quoted hypothetical or asking how opt-out works."
+          }
         }
       ],
       "finetune_transition_examples": [
@@ -2405,6 +2685,14 @@
           "transition_condition": {
             "type": "prompt",
             "prompt": "Only when there is no DNC, refusal or safety stop: They want to decide independently without further discussion."
+          }
+        },
+        {
+          "id": "reask_1__3__dnc",
+          "destination_node_id": "dnc",
+          "transition_condition": {
+            "type": "prompt",
+            "prompt": "Apply the relevant stop immediately; DNC has highest priority. Highest priority: any actual request for no more calls, removal from a calling list or rotation, never ring or phone again, no further contact, or revoked permission for future contact. Refusing recording/transcription or ending only this conversation is declined, not DNC, unless they also request no future calls. A combined email/support request and opt-out is DNC, never a support ending. Applies even during opening or checkout. Do not trigger for a quoted hypothetical or asking how opt-out works."
           }
         }
       ],
@@ -2490,6 +2778,14 @@
             "type": "prompt",
             "prompt": "Only when there is no DNC, refusal or safety stop: They politely ask to end or say goodbye, without refusing the offer, requesting a callback, or opting out. Preserve the established stage."
           }
+        },
+        {
+          "id": "objection_2__7__dnc",
+          "destination_node_id": "dnc",
+          "transition_condition": {
+            "type": "prompt",
+            "prompt": "Apply the relevant stop immediately; DNC has highest priority. Highest priority: any actual request for no more calls, removal from a calling list or rotation, never ring or phone again, no further contact, or revoked permission for future contact. Refusing recording/transcription or ending only this conversation is declined, not DNC, unless they also request no future calls. A combined email/support request and opt-out is DNC, never a support ending. Applies even during opening or checkout. Do not trigger for a quoted hypothetical or asking how opt-out works."
+          }
         }
       ],
       "finetune_transition_examples": [
@@ -2557,6 +2853,14 @@
           "transition_condition": {
             "type": "prompt",
             "prompt": "Only when there is no DNC, refusal or safety stop: They want time without a callback, cannot afford it or remain unresolved without wishing to continue."
+          }
+        },
+        {
+          "id": "price_2__5__dnc",
+          "destination_node_id": "dnc",
+          "transition_condition": {
+            "type": "prompt",
+            "prompt": "Apply the relevant stop immediately; DNC has highest priority. Highest priority: any actual request for no more calls, removal from a calling list or rotation, never ring or phone again, no further contact, or revoked permission for future contact. Refusing recording/transcription or ending only this conversation is declined, not DNC, unless they also request no future calls. A combined email/support request and opt-out is DNC, never a support ending. Applies even during opening or checkout. Do not trigger for a quoted hypothetical or asking how opt-out works."
           }
         }
       ],
@@ -2626,6 +2930,14 @@
             "type": "prompt",
             "prompt": "Only when there is no DNC, refusal or safety stop: They want time without a callback, cannot afford it or remain unresolved without wishing to continue."
           }
+        },
+        {
+          "id": "time_2__5__dnc",
+          "destination_node_id": "dnc",
+          "transition_condition": {
+            "type": "prompt",
+            "prompt": "Apply the relevant stop immediately; DNC has highest priority. Highest priority: any actual request for no more calls, removal from a calling list or rotation, never ring or phone again, no further contact, or revoked permission for future contact. Refusing recording/transcription or ending only this conversation is declined, not DNC, unless they also request no future calls. A combined email/support request and opt-out is DNC, never a support ending. Applies even during opening or checkout. Do not trigger for a quoted hypothetical or asking how opt-out works."
+          }
         }
       ],
       "finetune_transition_examples": [
@@ -2693,6 +3005,14 @@
           "transition_condition": {
             "type": "prompt",
             "prompt": "Only when there is no DNC, refusal or safety stop: They want time without a callback, cannot afford it or remain unresolved without wishing to continue."
+          }
+        },
+        {
+          "id": "authority_2__5__dnc",
+          "destination_node_id": "dnc",
+          "transition_condition": {
+            "type": "prompt",
+            "prompt": "Apply the relevant stop immediately; DNC has highest priority. Highest priority: any actual request for no more calls, removal from a calling list or rotation, never ring or phone again, no further contact, or revoked permission for future contact. Refusing recording/transcription or ending only this conversation is declined, not DNC, unless they also request no future calls. A combined email/support request and opt-out is DNC, never a support ending. Applies even during opening or checkout. Do not trigger for a quoted hypothetical or asking how opt-out works."
           }
         }
       ],
@@ -2762,6 +3082,14 @@
             "type": "prompt",
             "prompt": "Only when there is no DNC, refusal or safety stop: They want time without a callback, cannot afford it or remain unresolved without wishing to continue."
           }
+        },
+        {
+          "id": "fit_2__5__dnc",
+          "destination_node_id": "dnc",
+          "transition_condition": {
+            "type": "prompt",
+            "prompt": "Apply the relevant stop immediately; DNC has highest priority. Highest priority: any actual request for no more calls, removal from a calling list or rotation, never ring or phone again, no further contact, or revoked permission for future contact. Refusing recording/transcription or ending only this conversation is declined, not DNC, unless they also request no future calls. A combined email/support request and opt-out is DNC, never a support ending. Applies even during opening or checkout. Do not trigger for a quoted hypothetical or asking how opt-out works."
+          }
         }
       ],
       "finetune_transition_examples": [
@@ -2829,6 +3157,14 @@
           "transition_condition": {
             "type": "prompt",
             "prompt": "Only when there is no DNC, refusal or safety stop: They want time without a callback, cannot afford it or remain unresolved without wishing to continue."
+          }
+        },
+        {
+          "id": "trust_2__5__dnc",
+          "destination_node_id": "dnc",
+          "transition_condition": {
+            "type": "prompt",
+            "prompt": "Apply the relevant stop immediately; DNC has highest priority. Highest priority: any actual request for no more calls, removal from a calling list or rotation, never ring or phone again, no further contact, or revoked permission for future contact. Refusing recording/transcription or ending only this conversation is declined, not DNC, unless they also request no future calls. A combined email/support request and opt-out is DNC, never a support ending. Applies even during opening or checkout. Do not trigger for a quoted hypothetical or asking how opt-out works."
           }
         }
       ],
@@ -2898,6 +3234,14 @@
             "type": "prompt",
             "prompt": "Only when there is no DNC, refusal or safety stop: They want time without a callback, cannot afford it or remain unresolved without wishing to continue."
           }
+        },
+        {
+          "id": "webce_2__5__dnc",
+          "destination_node_id": "dnc",
+          "transition_condition": {
+            "type": "prompt",
+            "prompt": "Apply the relevant stop immediately; DNC has highest priority. Highest priority: any actual request for no more calls, removal from a calling list or rotation, never ring or phone again, no further contact, or revoked permission for future contact. Refusing recording/transcription or ending only this conversation is declined, not DNC, unless they also request no future calls. A combined email/support request and opt-out is DNC, never a support ending. Applies even during opening or checkout. Do not trigger for a quoted hypothetical or asking how opt-out works."
+          }
         }
       ],
       "finetune_transition_examples": [
@@ -2949,6 +3293,14 @@
           "transition_condition": {
             "type": "prompt",
             "prompt": "Only when there is no DNC, refusal or safety stop: They want to decide independently without further discussion."
+          }
+        },
+        {
+          "id": "reask_2__3__dnc",
+          "destination_node_id": "dnc",
+          "transition_condition": {
+            "type": "prompt",
+            "prompt": "Apply the relevant stop immediately; DNC has highest priority. Highest priority: any actual request for no more calls, removal from a calling list or rotation, never ring or phone again, no further contact, or revoked permission for future contact. Refusing recording/transcription or ending only this conversation is declined, not DNC, unless they also request no future calls. A combined email/support request and opt-out is DNC, never a support ending. Applies even during opening or checkout. Do not trigger for a quoted hypothetical or asking how opt-out works."
           }
         }
       ],
@@ -4026,6 +4378,14 @@
             "type": "prompt",
             "prompt": "Only when there is no DNC, refusal or safety stop: They politely ask to end or say goodbye, without DNC, refusal, a new callback request or a safety incident. There is no active previously requested callback; otherwise use followup_end. Use UNKNOWN only when this same intended prospect's conversation contains no offer, no website guidance and no checkout. A short goodbye after an answered question does not reset earlier progress. Do not return to the interrupted step."
           }
+        },
+        {
+          "id": "identity_question__5__dnc",
+          "destination_node_id": "dnc",
+          "transition_condition": {
+            "type": "prompt",
+            "prompt": "Apply the relevant stop immediately; DNC has highest priority. Highest priority: any actual request for no more calls, removal from a calling list or rotation, never ring or phone again, no further contact, or revoked permission for future contact. Refusing recording/transcription or ending only this conversation is declined, not DNC, unless they also request no future calls. A combined email/support request and opt-out is DNC, never a support ending. Applies even during opening or checkout. Do not trigger for a quoted hypothetical or asking how opt-out works."
+          }
         }
       ],
       "finetune_transition_examples": [
@@ -4115,6 +4475,14 @@
             "type": "prompt",
             "prompt": "Only when there is no DNC, refusal or safety stop: They politely ask to end or say goodbye, without DNC, refusal, a new callback request or a safety incident. There is no active previously requested callback; otherwise use followup_end. Use UNKNOWN only when this same intended prospect's conversation contains no offer, no website guidance and no checkout. A short goodbye after an answered question does not reset earlier progress. Do not return to the interrupted step."
           }
+        },
+        {
+          "id": "product_question__6__dnc",
+          "destination_node_id": "dnc",
+          "transition_condition": {
+            "type": "prompt",
+            "prompt": "Apply the relevant stop immediately; DNC has highest priority. Highest priority: any actual request for no more calls, removal from a calling list or rotation, never ring or phone again, no further contact, or revoked permission for future contact. Refusing recording/transcription or ending only this conversation is declined, not DNC, unless they also request no future calls. A combined email/support request and opt-out is DNC, never a support ending. Applies even during opening or checkout. Do not trigger for a quoted hypothetical or asking how opt-out works."
+          }
         }
       ],
       "finetune_transition_examples": [
@@ -4203,6 +4571,14 @@
           "transition_condition": {
             "type": "prompt",
             "prompt": "Only when there is no DNC, refusal or safety stop: They politely ask to end or say goodbye, without DNC, refusal, a new callback request or a safety incident. There is no active previously requested callback; otherwise use followup_end. Use UNKNOWN only when this same intended prospect's conversation contains no offer, no website guidance and no checkout. A short goodbye after an answered question does not reset earlier progress. Do not return to the interrupted step."
+          }
+        },
+        {
+          "id": "payment_privacy__6__dnc",
+          "destination_node_id": "dnc",
+          "transition_condition": {
+            "type": "prompt",
+            "prompt": "Apply the relevant stop immediately; DNC has highest priority. Highest priority: any actual request for no more calls, removal from a calling list or rotation, never ring or phone again, no further contact, or revoked permission for future contact. Refusing recording/transcription or ending only this conversation is declined, not DNC, unless they also request no future calls. A combined email/support request and opt-out is DNC, never a support ending. Applies even during opening or checkout. Do not trigger for a quoted hypothetical or asking how opt-out works."
           }
         }
       ],
@@ -4335,6 +4711,14 @@
           "transition_condition": {
             "type": "prompt",
             "prompt": "Only when there is no DNC, refusal or safety stop: They politely ask to end or say goodbye, without refusing the offer, requesting a callback, or opting out. Preserve the established stage."
+          }
+        },
+        {
+          "id": "transfer_need__7__dnc",
+          "destination_node_id": "dnc",
+          "transition_condition": {
+            "type": "prompt",
+            "prompt": "Apply the relevant stop immediately; DNC has highest priority. Highest priority: any actual request for no more calls, removal from a calling list or rotation, never ring or phone again, no further contact, or revoked permission for future contact. Refusing recording/transcription or ending only this conversation is declined, not DNC, unless they also request no future calls. A combined email/support request and opt-out is DNC, never a support ending. Applies even during opening or checkout. Do not trigger for a quoted hypothetical or asking how opt-out works."
           }
         }
       ],
@@ -4489,6 +4873,14 @@
           "transition_condition": {
             "type": "prompt",
             "prompt": "Only when there is no DNC, refusal or safety stop: They politely ask to end or say goodbye, without refusing the offer, requesting a callback, or opting out. Preserve the established stage."
+          }
+        },
+        {
+          "id": "transfer_purchase__6__dnc",
+          "destination_node_id": "dnc",
+          "transition_condition": {
+            "type": "prompt",
+            "prompt": "Apply the relevant stop immediately; DNC has highest priority. Highest priority: any actual request for no more calls, removal from a calling list or rotation, never ring or phone again, no further contact, or revoked permission for future contact. Refusing recording/transcription or ending only this conversation is declined, not DNC, unless they also request no future calls. A combined email/support request and opt-out is DNC, never a support ending. Applies even during opening or checkout. Do not trigger for a quoted hypothetical or asking how opt-out works."
           }
         }
       ],
@@ -4652,6 +5044,14 @@
             "type": "prompt",
             "prompt": "Only when there is no DNC, refusal or safety stop: They politely ask to end or say goodbye, without refusing the offer, requesting a callback, or opting out. Preserve the established stage."
           }
+        },
+        {
+          "id": "transfer_need_retry__7__dnc",
+          "destination_node_id": "dnc",
+          "transition_condition": {
+            "type": "prompt",
+            "prompt": "Apply the relevant stop immediately; DNC has highest priority. Highest priority: any actual request for no more calls, removal from a calling list or rotation, never ring or phone again, no further contact, or revoked permission for future contact. Refusing recording/transcription or ending only this conversation is declined, not DNC, unless they also request no future calls. A combined email/support request and opt-out is DNC, never a support ending. Applies even during opening or checkout. Do not trigger for a quoted hypothetical or asking how opt-out works."
+          }
         }
       ],
       "finetune_transition_examples": [
@@ -4806,6 +5206,14 @@
             "type": "prompt",
             "prompt": "Only when there is no DNC, refusal or safety stop: They politely ask to end or say goodbye, without refusing the offer, requesting a callback, or opting out. Preserve the established stage."
           }
+        },
+        {
+          "id": "transfer_purchase_retry__6__dnc",
+          "destination_node_id": "dnc",
+          "transition_condition": {
+            "type": "prompt",
+            "prompt": "Apply the relevant stop immediately; DNC has highest priority. Highest priority: any actual request for no more calls, removal from a calling list or rotation, never ring or phone again, no further contact, or revoked permission for future contact. Refusing recording/transcription or ending only this conversation is declined, not DNC, unless they also request no future calls. A combined email/support request and opt-out is DNC, never a support ending. Applies even during opening or checkout. Do not trigger for a quoted hypothetical or asking how opt-out works."
+          }
         }
       ],
       "finetune_transition_examples": [
@@ -4952,6 +5360,14 @@
             "type": "prompt",
             "prompt": "Only when there is no DNC, refusal or safety stop: They say they have questions about the bundles without yet asking a specific question. Ask what they would like to know."
           }
+        },
+        {
+          "id": "offer_retry__5__dnc",
+          "destination_node_id": "dnc",
+          "transition_condition": {
+            "type": "prompt",
+            "prompt": "Apply the relevant stop immediately; DNC has highest priority. Highest priority: any actual request for no more calls, removal from a calling list or rotation, never ring or phone again, no further contact, or revoked permission for future contact. Refusing recording/transcription or ending only this conversation is declined, not DNC, unless they also request no future calls. A combined email/support request and opt-out is DNC, never a support ending. Applies even during opening or checkout. Do not trigger for a quoted hypothetical or asking how opt-out works."
+          }
         }
       ],
       "else_edge": {
@@ -5028,6 +5444,14 @@
             "type": "prompt",
             "prompt": "Apply the relevant stop immediately; DNC has highest priority. They request individual eligibility verification or a material fact that is not documented. If they explicitly ask for the business support email address, take the global support_email ending instead."
           }
+        },
+        {
+          "id": "bundle_questions__5__dnc",
+          "destination_node_id": "dnc",
+          "transition_condition": {
+            "type": "prompt",
+            "prompt": "Apply the relevant stop immediately; DNC has highest priority. Highest priority: any actual request for no more calls, removal from a calling list or rotation, never ring or phone again, no further contact, or revoked permission for future contact. Refusing recording/transcription or ending only this conversation is declined, not DNC, unless they also request no future calls. A combined email/support request and opt-out is DNC, never a support ending. Applies even during opening or checkout. Do not trigger for a quoted hypothetical or asking how opt-out works."
+          }
         }
       ],
       "else_edge": {
@@ -5087,6 +5511,14 @@
           "transition_condition": {
             "type": "prompt",
             "prompt": "Only when there is no DNC, refusal or safety stop: They explicitly say goodbye or ask to end this call after website guidance without starting checkout, whether they will visit later or already have the page open. Do not select this for a loaded-page confirmation alone; there must be an explicit departure."
+          }
+        },
+        {
+          "id": "website_retry__3__dnc",
+          "destination_node_id": "dnc",
+          "transition_condition": {
+            "type": "prompt",
+            "prompt": "Apply the relevant stop immediately; DNC has highest priority. Highest priority: any actual request for no more calls, removal from a calling list or rotation, never ring or phone again, no further contact, or revoked permission for future contact. Refusing recording/transcription or ending only this conversation is declined, not DNC, unless they also request no future calls. A combined email/support request and opt-out is DNC, never a support ending. Applies even during opening or checkout. Do not trigger for a quoted hypothetical or asking how opt-out works."
           }
         }
       ],
@@ -5148,6 +5580,14 @@
             "type": "prompt",
             "prompt": "Only when there is no DNC, refusal or safety stop: They politely ask to end or say goodbye, without refusing the offer, requesting a callback, or opting out. Preserve the established stage."
           }
+        },
+        {
+          "id": "bundle_retry__4__dnc",
+          "destination_node_id": "dnc",
+          "transition_condition": {
+            "type": "prompt",
+            "prompt": "Apply the relevant stop immediately; DNC has highest priority. Highest priority: any actual request for no more calls, removal from a calling list or rotation, never ring or phone again, no further contact, or revoked permission for future contact. Refusing recording/transcription or ending only this conversation is declined, not DNC, unless they also request no future calls. A combined email/support request and opt-out is DNC, never a support ending. Applies even during opening or checkout. Do not trigger for a quoted hypothetical or asking how opt-out works."
+          }
         }
       ],
       "else_edge": {
@@ -5207,6 +5647,14 @@
           "transition_condition": {
             "type": "prompt",
             "prompt": "Only when there is no DNC, refusal or safety stop: They politely ask to end or say goodbye, without refusing the offer, requesting a callback, or opting out. Preserve the established stage."
+          }
+        },
+        {
+          "id": "bundle_select_retry__3__dnc",
+          "destination_node_id": "dnc",
+          "transition_condition": {
+            "type": "prompt",
+            "prompt": "Apply the relevant stop immediately; DNC has highest priority. Highest priority: any actual request for no more calls, removal from a calling list or rotation, never ring or phone again, no further contact, or revoked permission for future contact. Refusing recording/transcription or ending only this conversation is declined, not DNC, unless they also request no future calls. A combined email/support request and opt-out is DNC, never a support ending. Applies even during opening or checkout. Do not trigger for a quoted hypothetical or asking how opt-out works."
           }
         }
       ],
@@ -5276,6 +5724,14 @@
             "type": "prompt",
             "prompt": "Only when there is no DNC, refusal or safety stop: They politely ask to end or say goodbye, without refusing the offer, requesting a callback, or opting out. Preserve the established stage."
           }
+        },
+        {
+          "id": "checkout_total_retry__4__dnc",
+          "destination_node_id": "dnc",
+          "transition_condition": {
+            "type": "prompt",
+            "prompt": "Apply the relevant stop immediately; DNC has highest priority. Highest priority: any actual request for no more calls, removal from a calling list or rotation, never ring or phone again, no further contact, or revoked permission for future contact. Refusing recording/transcription or ending only this conversation is declined, not DNC, unless they also request no future calls. A combined email/support request and opt-out is DNC, never a support ending. Applies even during opening or checkout. Do not trigger for a quoted hypothetical or asking how opt-out works."
+          }
         }
       ],
       "finetune_transition_examples": [
@@ -5327,6 +5783,14 @@
           "transition_condition": {
             "type": "prompt",
             "prompt": "Only when there is no DNC, refusal or safety stop: They stop before submission or want to leave checkout unfinished."
+          }
+        },
+        {
+          "id": "private_payment_retry__3__dnc",
+          "destination_node_id": "dnc",
+          "transition_condition": {
+            "type": "prompt",
+            "prompt": "Apply the relevant stop immediately; DNC has highest priority. Highest priority: any actual request for no more calls, removal from a calling list or rotation, never ring or phone again, no further contact, or revoked permission for future contact. Refusing recording/transcription or ending only this conversation is declined, not DNC, unless they also request no future calls. A combined email/support request and opt-out is DNC, never a support ending. Applies even during opening or checkout. Do not trigger for a quoted hypothetical or asking how opt-out works."
           }
         }
       ],
@@ -5415,6 +5879,14 @@
           "transition_condition": {
             "type": "prompt",
             "prompt": "Only when there is no DNC, refusal or safety stop: They politely ask to end or say goodbye, without refusing the offer, requesting a callback, or opting out. Preserve the established stage."
+          }
+        },
+        {
+          "id": "checkout_error_retry__4__dnc",
+          "destination_node_id": "dnc",
+          "transition_condition": {
+            "type": "prompt",
+            "prompt": "Apply the relevant stop immediately; DNC has highest priority. Highest priority: any actual request for no more calls, removal from a calling list or rotation, never ring or phone again, no further contact, or revoked permission for future contact. Refusing recording/transcription or ending only this conversation is declined, not DNC, unless they also request no future calls. A combined email/support request and opt-out is DNC, never a support ending. Applies even during opening or checkout. Do not trigger for a quoted hypothetical or asking how opt-out works."
           }
         }
       ],

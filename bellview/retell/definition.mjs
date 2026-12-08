@@ -305,5 +305,12 @@ export function definition(variant) {
   for(const n of nodes) for(const e of n.edges) if(e.to==='support') e.when+=' If they explicitly ask for the business support email address, take the global support_email ending instead.';
   const staff=nodes.find(n=>n.id==='receptionist');staff.global='The current speaker newly identifies themselves as office staff or a receptionist, not the intended license holder or authorized CE coordinator. No DNC, refusal or safety stop; quoted statements about somebody else do not qualify. Do not re-enter after that staff identity was acknowledged or while a receptionist/message/unavailable/coordinator pathway is active.';staff.transferGate='false';
   const again=nodes.find(n=>n.id==='staff_end');again.global='After transfer, the current speaker identifies themselves as another ordinary staff member rather than the intended license holder or authorized CE coordinator. A newly identified CE coordinator uses ce_coordinator instead. Quoted or historical staff statements are not current identity. An explicit callback request takes followup instead. No DNC, refusal, callback request or safety stop.';again.transferGate='true';
+  // Keep native transition examples backed by actual exits, including while
+  // answering a global interruption. Automatic disclosures keep one skip edge;
+  // their DNC interruption remains available through the global condition.
+  const dncCondition=nodes.find(n=>n.id==='dnc').global;
+  for(const n of nodes.filter(n=>!n.type&&!n.skipNext)) if(!n.edges.some(e=>e.to==='dnc')) n.edges.push(edge('dnc',dncCondition,'Please remove me from your calling list.'));
+  const pending=nodes.find(n=>n.id==='payment_pending');
+  if(!pending.edges.some(e=>e.to==='completed')) pending.edges.push(edge('completed',nodes.find(n=>n.id==='completed').global,'I already completed all my required CE coursework for this renewal.'));
   return nodes;
 }

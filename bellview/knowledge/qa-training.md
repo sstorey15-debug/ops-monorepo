@@ -129,7 +129,7 @@ Source: 45:06–1:10:33; 3:12:10–3:13:53.
 
 Look for value confirmation when useful, main-concern identification, AAA (Acknowledge, Associate, Ask), and a relevant universal or specific response. Approved universal techniques: reason, hypothetical, zoom-out, 1–10 and best/worst case. These are alternatives, not a required sequence. Judge whether the selected response addresses the actual concern. Re-ask only if genuinely appropriate and within approved loop limits. A clear no is not a missed objection-handling opportunity.
 
-For WebCE: identify the prospect's actual experience before using comparisons. Review themes are not verified verbatim evidence; do not reward invented quotes, statistics, or competitor claims. Use current approved facts about Bellview. A satisfied competitor customer can decline without further pressure.
+For current-provider objections, distinguish an existing provider from courses already purchased or CE already completed. Assess whether the closer listened to the prospect's actual need and used a relevant, verified Bellview fact. Do not reward invented pain points, unsupported comparisons or pressure to switch. A satisfied customer who declines comparison must be allowed to end without another pitch.
 
 ### Voice delivery
 

@@ -51,7 +51,7 @@ test('Automated opening, automatic discovery, recipient reset and global stop pr
 });
 test('objection graph has at most two re-asks, permits direct acceptance, and never embeds false paid examples',()=>{
  const {flow}=build();
- for(const n of flow.nodes.filter(n=>/^(price|time|authority|fit|trust|webce)_[12]$/.test(n.id))) {
+ for(const n of flow.nodes.filter(n=>/^(price|time|authority|fit|trust|current_provider)_[12]$/.test(n.id))) {
   assert.ok(n.edges.some(e=>e.destination_node_id==='website'));
   assert.match(n.instruction.text,/Do not make a purchase ask/);
  }

@@ -70,31 +70,21 @@ If they coordinate it:
 
 Confirm the decision maker and purchase authorization. Do not collect unnecessary personal details.
 
-## 3. WebCE objection branch
+## 3. Current-provider objection branch
 
-Use only when the prospect mentions WebCE. Begin with discovery, not criticism.
+Use this branch when the prospect says they already use a CE provider. Establish current purchase status before discussing options; do not assume that a familiar provider means the prospect has purchased courses or is dissatisfied.
 
-“Got you. How has your experience with WebCE been?”
+“Got you. Have you already purchased your courses for this renewal, or is that who you normally use?”
 
-If satisfied: “That's good. Is there anything you would want to be different about your CE experience this time?” If nothing, respect their preference and do not force a comparison.
+If already purchased everything needed, thank them and end without encouraging a duplicate purchase. If they raise a remaining need or individual eligibility question, follow the qualification and support rules.
 
-If dissatisfied: “What specifically has been the biggest issue for you?”
+If still looking and willing to compare: “What matters most to you when choosing your CE this time?”
 
-Use the prospect's own experience, not historical review paraphrases, as the basis for discussion. The underlying review evidence has not been approved for customer-facing claims. Do not tell a prospect what reviewers supposedly reported. The following are neutral follow-up questions, used only when the prospect raises the concern.
+Listen to their actual answer. Acknowledge it, explain a relevant verified Bellview fact, and answer any remaining question. Do not invent a concern or make an unsupported comparison. If they are satisfied with their current provider and decline, respect their preference and end.
 
-| Prospect-raised concern | Neutral follow-up question |
-|---|---|
-| Login interruptions or lost progress | What happened when you tried to resume? |
-| Slow or long coursework | Which part of your experience was inconvenient? |
-| Exams or confusing questions | What about the testing experience was difficult? |
-| Reading or narration | What course format works best for you? |
-| Time limits | What specifically was difficult about the timing? |
+For questions about total cost, state the approved tuition, reporting fee and full total. For questions about format or course requirements, use current product knowledge: a final exam is required, exact ethics allocations are unverified, and required study and participation rules apply. Refer unanswered material questions to human support.
 
-After their answer, acknowledge the concern, identify the verified Bellview feature that addresses it, then ask for the sale. If no verified feature addresses it, do not claim superiority.
-
-Example: “I understand. It sounds like [confirmed concern] is the main thing you'd like to avoid. [Verified relevant Bellview feature.] Would you like to get your courses set up today?”
-
-Do not claim WebCE has universally poor service, that Bellview is faster, that Bellview has no exam, or that its platform never interrupts unless the relevant claim is verified and approved. Do not imply required CE study hours can be bypassed.
+When the prospect wants options, explain the three bundles and let them choose. Once their concern is resolved and they remain interested, use the assigned purchase ask and offer to stay while they complete checkout privately on BellviewCE.com. Do not add another ask after a refusal.
 
 ## 4. Other objections
 
@@ -137,7 +127,7 @@ Capture chosen bundle, CE status, renewal timing and current provider only when 
 
 ## 7. Release notes and unresolved facts
 
-- Source: founder's supplied script; shared sales training transcript; historical user-provided WebCE review themes. Exact review wording was not recovered.
+- Source: founder's supplied script, shared sales training transcript and current approved Bellview product knowledge.
 - The supplied human script states four ethics hours and no final exam. Later product-knowledge confirmations state ethics varies by bundle and final exam is required. Do not speak the older claims; defer to the approved product file. Verify bundle details before deployment.
 - $79 and $110.20 are retained from the supplied control script; the checkout total and fee must be verified against the current offer. No price change is authorized here.
 - Human email close was replaced with live website checkout. Personal claims about insurance experience were removed because an AI agent cannot truthfully make them.

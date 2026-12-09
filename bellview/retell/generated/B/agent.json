@@ -1,5 +1,5 @@
 {
-  "agent_name": "Bellview CE TEST B v1.2.0",
+  "agent_name": "Bellview CE TEST B v1.2.1",
   "voice_id": "11labs-Adrian",
   "language": "en-US",
   "interruption_sensitivity": 0.9,
@@ -80,7 +80,7 @@
       "type": "string",
       "name": "objections",
       "required": false,
-      "description": "Comma-separated supported codes only: PRICE, CURRENT_PROVIDER_WEBCE, CURRENT_PROVIDER_OTHER, ALREADY_PURCHASED, ALREADY_COMPLETED, NO_TIME, TRUST_OR_LEGITIMACY, COURSE_FORMAT_OR_EXAM, REPORTING_CONCERNS, EMPLOYER_PROVIDES_CE, NOT_DUE, PAYMENT_OR_CHECKOUT_ISSUE, OTHER. Empty if none."
+      "description": "Comma-separated supported codes only: PRICE, CURRENT_PROVIDER_OTHER, ALREADY_PURCHASED, ALREADY_COMPLETED, NO_TIME, TRUST_OR_LEGITIMACY, COURSE_FORMAT_OR_EXAM, REPORTING_CONCERNS, EMPLOYER_PROVIDES_CE, NOT_DUE, PAYMENT_OR_CHECKOUT_ISSUE, OTHER. Empty if none."
     },
     {
       "type": "string",

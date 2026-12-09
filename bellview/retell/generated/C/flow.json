@@ -2151,11 +2151,11 @@
           }
         },
         {
-          "id": "objection_1__5__webce_1",
-          "destination_node_id": "webce_1",
+          "id": "objection_1__5__current_provider_1",
+          "destination_node_id": "current_provider_1",
           "transition_condition": {
             "type": "prompt",
-            "prompt": "Only when there is no DNC, refusal or safety stop: The primary unresolved concern is webce; prospect remains receptive."
+            "prompt": "Only when there is no DNC, refusal or safety stop: The primary unresolved concern is current provider; prospect remains receptive."
           }
         },
         {
@@ -2569,8 +2569,8 @@
       ]
     },
     {
-      "id": "webce_1",
-      "name": "webce 1",
+      "id": "current_provider_1",
+      "name": "current provider 1",
       "type": "conversation",
       "display_position": {
         "x": 2100,
@@ -2578,12 +2578,12 @@
       },
       "instruction": {
         "type": "prompt",
-        "text": "Resolve the webce concern using only confirmed facts. First distinguish already purchased from usual provider. Ask how their own experience was. If satisfied and unwilling to compare, end. If dissatisfied, clarify the actual issue and discuss only verified Bellview features. No review quotations, prevalence claims, superiority, no-exam or speed claims. Read their latest answer first: an explicit request for enrollment guidance goes to website only after this prospect has personally chosen a bundle. If their choice is missing, resolve the concern then use the re-ask node to ask their choice. An already resolved concern goes straight to the re-ask node. Do not ask another review or concern question in either case. Otherwise be brief, listen, and ask whether the answer resolves the concern. Do not make a purchase ask in this node; only clarify and answer. No claims about competitor reviews. No discount checking tool, scheduling tool, regulatory determination or verification tool exists. Respect genuine inability to pay or lack of authority; end or record requested follow-up."
+        "text": "Resolve the current provider concern using only confirmed facts. First distinguish courses already purchased for the current need from a usual provider. Respect satisfaction with an existing provider. If they are open to comparison, ask which CE features or practical needs matter to them and discuss only verified Bellview facts relevant to their answer. If they are not interested, end. Do not steer them toward a complaint, assume dissatisfaction, cite reviews, make unsupported superiority claims, or promise no exam or faster completion. Read their latest answer first: an explicit request for enrollment guidance goes to website only after this prospect has personally chosen a bundle. If their choice is missing, resolve the concern then use the re-ask node to ask their choice. An already resolved concern goes straight to the re-ask node. Do not ask another review or concern question in either case. Otherwise be brief, listen, and ask whether the answer resolves the concern. Do not make a purchase ask in this node; only clarify and answer. No claims about competitor reviews. No discount checking tool, scheduling tool, regulatory determination or verification tool exists. Respect genuine inability to pay or lack of authority; end or record requested follow-up."
       },
       "interruption_sensitivity": 0.9,
       "edges": [
         {
-          "id": "webce_1__0__website",
+          "id": "current_provider_1__0__website",
           "destination_node_id": "website",
           "transition_condition": {
             "type": "prompt",
@@ -2591,7 +2591,7 @@
           }
         },
         {
-          "id": "webce_1__1__reask_1",
+          "id": "current_provider_1__1__reask_1",
           "destination_node_id": "reask_1",
           "transition_condition": {
             "type": "prompt",
@@ -2599,7 +2599,7 @@
           }
         },
         {
-          "id": "webce_1__2__support",
+          "id": "current_provider_1__2__support",
           "destination_node_id": "support",
           "transition_condition": {
             "type": "prompt",
@@ -2607,7 +2607,7 @@
           }
         },
         {
-          "id": "webce_1__3__followup",
+          "id": "current_provider_1__3__followup",
           "destination_node_id": "followup",
           "transition_condition": {
             "type": "prompt",
@@ -2615,7 +2615,7 @@
           }
         },
         {
-          "id": "webce_1__4__interested",
+          "id": "current_provider_1__4__interested",
           "destination_node_id": "interested",
           "transition_condition": {
             "type": "prompt",
@@ -2623,7 +2623,7 @@
           }
         },
         {
-          "id": "webce_1__5__dnc",
+          "id": "current_provider_1__5__dnc",
           "destination_node_id": "dnc",
           "transition_condition": {
             "type": "prompt",
@@ -2633,7 +2633,7 @@
       ],
       "finetune_transition_examples": [
         {
-          "id": "webce_1__optout_priority",
+          "id": "current_provider_1__optout_priority",
           "transcript": [
             {
               "role": "user",
@@ -2759,11 +2759,11 @@
           }
         },
         {
-          "id": "objection_2__5__webce_2",
-          "destination_node_id": "webce_2",
+          "id": "objection_2__5__current_provider_2",
+          "destination_node_id": "current_provider_2",
           "transition_condition": {
             "type": "prompt",
-            "prompt": "Only when there is no DNC, refusal or safety stop: The primary unresolved concern is webce; prospect remains receptive."
+            "prompt": "Only when there is no DNC, refusal or safety stop: The primary unresolved concern is current provider; prospect remains receptive."
           }
         },
         {
@@ -3177,8 +3177,8 @@
       ]
     },
     {
-      "id": "webce_2",
-      "name": "webce 2",
+      "id": "current_provider_2",
+      "name": "current provider 2",
       "type": "conversation",
       "display_position": {
         "x": 2800,
@@ -3186,12 +3186,12 @@
       },
       "instruction": {
         "type": "prompt",
-        "text": "Resolve the webce concern using only confirmed facts. First distinguish already purchased from usual provider. Ask how their own experience was. If satisfied and unwilling to compare, end. If dissatisfied, clarify the actual issue and discuss only verified Bellview features. No review quotations, prevalence claims, superiority, no-exam or speed claims. Read their latest answer first: an explicit request for enrollment guidance goes to website only after this prospect has personally chosen a bundle. If their choice is missing, resolve the concern then use the re-ask node to ask their choice. An already resolved concern goes straight to the re-ask node. Do not ask another review or concern question in either case. Otherwise be brief, listen, and ask whether the answer resolves the concern. Do not make a purchase ask in this node; only clarify and answer. No claims about competitor reviews. No discount checking tool, scheduling tool, regulatory determination or verification tool exists. Respect genuine inability to pay or lack of authority; end or record requested follow-up."
+        "text": "Resolve the current provider concern using only confirmed facts. First distinguish courses already purchased for the current need from a usual provider. Respect satisfaction with an existing provider. If they are open to comparison, ask which CE features or practical needs matter to them and discuss only verified Bellview facts relevant to their answer. If they are not interested, end. Do not steer them toward a complaint, assume dissatisfaction, cite reviews, make unsupported superiority claims, or promise no exam or faster completion. Read their latest answer first: an explicit request for enrollment guidance goes to website only after this prospect has personally chosen a bundle. If their choice is missing, resolve the concern then use the re-ask node to ask their choice. An already resolved concern goes straight to the re-ask node. Do not ask another review or concern question in either case. Otherwise be brief, listen, and ask whether the answer resolves the concern. Do not make a purchase ask in this node; only clarify and answer. No claims about competitor reviews. No discount checking tool, scheduling tool, regulatory determination or verification tool exists. Respect genuine inability to pay or lack of authority; end or record requested follow-up."
       },
       "interruption_sensitivity": 0.9,
       "edges": [
         {
-          "id": "webce_2__0__website",
+          "id": "current_provider_2__0__website",
           "destination_node_id": "website",
           "transition_condition": {
             "type": "prompt",
@@ -3199,7 +3199,7 @@
           }
         },
         {
-          "id": "webce_2__1__reask_2",
+          "id": "current_provider_2__1__reask_2",
           "destination_node_id": "reask_2",
           "transition_condition": {
             "type": "prompt",
@@ -3207,7 +3207,7 @@
           }
         },
         {
-          "id": "webce_2__2__support",
+          "id": "current_provider_2__2__support",
           "destination_node_id": "support",
           "transition_condition": {
             "type": "prompt",
@@ -3215,7 +3215,7 @@
           }
         },
         {
-          "id": "webce_2__3__followup",
+          "id": "current_provider_2__3__followup",
           "destination_node_id": "followup",
           "transition_condition": {
             "type": "prompt",
@@ -3223,7 +3223,7 @@
           }
         },
         {
-          "id": "webce_2__4__interested",
+          "id": "current_provider_2__4__interested",
           "destination_node_id": "interested",
           "transition_condition": {
             "type": "prompt",
@@ -3231,7 +3231,7 @@
           }
         },
         {
-          "id": "webce_2__5__dnc",
+          "id": "current_provider_2__5__dnc",
           "destination_node_id": "dnc",
           "transition_condition": {
             "type": "prompt",
@@ -3241,7 +3241,7 @@
       ],
       "finetune_transition_examples": [
         {
-          "id": "webce_2__optout_priority",
+          "id": "current_provider_2__optout_priority",
           "transcript": [
             {
               "role": "user",
@@ -3831,7 +3831,7 @@
         "y": 5850
       },
       "global_node_setting": {
-        "condition": "The intended prospect already purchased courses covering the current need before this call, including from WebCE or another provider. Not payment just submitted during this checkout. No DNC, refusal, callback request or safety concern.",
+        "condition": "The intended prospect already purchased courses covering the current need before this call, including from their current provider. Not payment just submitted during this checkout. No DNC, refusal, callback request or safety concern.",
         "cool_down": 1
       }
     },

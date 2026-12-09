@@ -53,11 +53,11 @@ export function nativeRequest(bundle,spec) {
    if(stage!=='qualification')say('agent',bundle.flow.nodes.find(n=>n.id==='offer').instruction.text);
    if(!['qualification','offer','offer_retry'].includes(stage))say('user','I choose the P&C bundle.');
   }
-  if(/^(objection|price|time|authority|fit|trust|webce|reask)_/.test(base)) {
-   say('user','I am interested, but I have a concern about the price.');
+  if(/^(objection|price|time|authority|fit|trust|current_provider|reask)_/.test(base)) {
+   const category=base.replace(/_[12]$/,'');
+   say('user',category==='current_provider'?'I am interested, but I have a question about staying with my current provider.':'I am interested, but I have a concern about the price.');
    if(base.endsWith('_2')) {say('agent','The first concern is resolved. Would you like to enroll?');say('user','I have one more concern.');}
-   const category=base.split('_')[0];
-   const concern={time:'I am unsure how to fit the coursework into my schedule.',authority:'My agency reimburses me, but I can choose and buy courses myself.',fit:'I prefer online courses; is this online?',trust:'I would like to verify the provider.',webce:'I usually use WebCE, have not purchased this year, and am open to comparing based on my experience.'}[category];
+   const concern={time:'I am unsure how to fit the coursework into my schedule.',authority:'My agency reimburses me, but I can choose and buy courses myself.',fit:'I prefer online courses; is this online?',trust:'I would like to verify the provider.',current_provider:'I usually use another CE provider, have not purchased this year, and am open to comparing features that meet my needs.'}[category];
    if(concern) say('user',concern);
    if(category==='objection') say('agent','What is the main concern?');
    else if(category==='reask') {say('user','That answers my concern. I am still interested.');say('agent','Would you like help enrolling now?');}

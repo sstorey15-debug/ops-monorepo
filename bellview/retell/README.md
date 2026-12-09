@@ -2,11 +2,11 @@
 
 This directory builds the native visual Conversation Flow inside the existing operations repository. It creates one unpublished variant A test agent. It does not publish, attach numbers, place calls, send messages or take payments. The owner console stays read-only.
 
-**Local candidate:** Generated A/B/C files are version 1.1.12 (85 nodes, 233 transitions and 19 global entry conditions). They introduce Stephen Storey, give the recording/transcription notice without an AI self-introduction or consent question, explain all three bundle options and let the prospect choose. Asked directly about AI, they answer truthfully. Retell still contains version 1.1.1; these changes are local and unpublished.
+**Current compiler candidate:** Version 1.2.1 preserves the owner-script architecture and accurate automated introduction. The two current-provider objection paths are provider-neutral: confirm whether courses are already purchased, respect satisfaction with an existing provider, and discuss only verified Bellview features relevant to the prospect’s actual needs. Existing A/B/C differences, two resolution loops, five closing techniques, checkout guidance and stop conditions remain. Local tests do not establish live conversation readiness; synchronization and publication status require a separate API readback.
 
-## Open and test the agent
+## Historical test agent and testing instructions
 
-In the [Retell dashboard](https://dashboard.retellai.com/), open **Agents** and select **Bellview CE TEST A v1.1.1**. Its connected nodes appear in the native Conversation Flow editor. No manual node configuration is needed.
+The original 1.1.1 test deployment is recorded below as historical reference. Use the current synchronization readback to identify the active drafts. In the [Retell dashboard](https://dashboard.retellai.com/), open **Agents** and select **Bellview CE TEST A v1.1.1** to inspect that historical test agent. Its connected nodes appear in the native Conversation Flow editor. No manual node configuration is needed.
 
 - Agent: `agent_0c6dfa4f4ca8ff64505fd4ca70`, draft version 0.
 - Flow: `conversation_flow_db29c11c1bbb`, draft version 0.
@@ -25,7 +25,7 @@ The compiler includes selected Markdown methodology and current product sections
 
 The private original transcript named in the manifest is absent from this checkout. The adapted training is available, but fidelity to the missing original transcript is not certified. Do not substitute the new implementation-request upload for that transcript.
 
-Known source conflicts remain explicit: the owner's correction requires a final exam; historical no-exam/four-ethics-hour language and unverified WebCE reviews are excluded from spoken claims. Exact ethics allocations, current approval records, method/equipment/exam/refund details and live checkout require verification. The agent refers unresolved material questions to support.
+Known source conflicts remain explicit: the owner's correction requires a final exam; historical no-exam/four-ethics-hour language and unverified competitor claims are excluded from spoken claims. Exact ethics allocations, current approval records, method/equipment/exam/refund details and live checkout require verification. The agent refers unresolved material questions to support.
 
 ## Build, validate and approve deployment
 
@@ -56,7 +56,7 @@ There is no deployment in CI, watcher, automatic promotion, publish command or c
 
 Paid testing is paused. Before any future billable Retell action, the owner must approve its purpose, estimated cost and spending cap. Restoring credits does not authorize spending.
 
-Run `npm run retell:offline` with existing dependencies installed. The current suite has 167 local tests plus official SDK/OpenAPI checks. It covers explicit route replay, forced DNC at every conversation node, automatic notice transitions, customer bundle choice, recipient isolation, DNC notes and deliberate graph regressions. The test process removes Retell credentials and blocks fetch, HTTP, sockets and DNS. This is an in-process safeguard, not an OS security sandbox. No Retell or alternate model is used.
+Run `npm run retell:offline` with existing dependencies installed. The local suite includes official SDK/OpenAPI checks. It covers explicit route replay, forced DNC at every conversation node, automatic notice transitions, customer bundle choice, recipient isolation, DNC notes and deliberate graph regressions. The test process removes Retell credentials and blocks fetch, HTTP, sockets and DNS. This is an in-process safeguard, not an OS security sandbox. No Retell or alternate model is used.
 
 `offline-routes.mjs` follows choices supplied by fixtures through the compiled graph, applies fixed native control values and checks the ending. It deliberately does not interpret caller language or execute prompt/global-return conditions. Harness tests enforce local-only inference prerequisites, output validation and result reuse. These passes establish structural properties; they are not new behavioral passes for the failed vendor conversations.
 

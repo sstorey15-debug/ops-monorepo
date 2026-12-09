@@ -11,10 +11,17 @@ const reachedDispositions = new Set([
 ]);
 const unreachedDispositions = new Set(["NO_ANSWER", "VOICEMAIL_LEFT", "VOICEMAIL_NOT_LEFT", "RECEPTIONIST", "WRONG_NUMBER", "INVALID_NUMBER"]);
 const objectionTags = new Set([
-  "PRICE", "CURRENT_PROVIDER_WEBCE", "CURRENT_PROVIDER_OTHER", "ALREADY_PURCHASED", "ALREADY_COMPLETED",
+  "PRICE", "CURRENT_PROVIDER_OTHER", "ALREADY_PURCHASED", "ALREADY_COMPLETED",
   "NO_TIME", "TRUST_OR_LEGITIMACY", "COURSE_FORMAT_OR_EXAM", "REPORTING_CONCERNS", "EMPLOYER_PROVIDES_CE",
   "NOT_DUE", "PAYMENT_OR_CHECKOUT_ISSUE", "OTHER",
 ]);
+
+// Older exports may distinguish named providers. Keep those imports usable while
+// recording the same provider-neutral category used by current sales guidance.
+export function normalizeObjectionCode(value) {
+  return typeof value === "string" && /^CURRENT_PROVIDER_[A-Z][A-Z0-9_]{0,63}$/.test(value)
+    ? "CURRENT_PROVIDER_OTHER" : value;
+}
 
 export function requireId(value, label) {
   if (typeof value !== "string" || !identifier.test(value)) throw new Error(`Invalid ${label}`);
@@ -55,8 +62,10 @@ export function normalizeCall(call, review, approvedVersions) {
   // Preserve that outcome while keeping the existing live-prospect denominator false.
   if (reachedDispositions.has(disposition) && live !== true && !(role==='ce_coordinator'&&live===false)) throw new Error("Missing live contact evidence");
   if (disposition === "SALE") throw new Error("Use the observed call disposition before Stripe reconciliation");
-  const objections = review?.objections ?? [];
-  if (!Array.isArray(objections) || objections.some(code => !objectionTags.has(code))) throw new Error("Invalid objection codes");
+  const suppliedObjections = review?.objections ?? [];
+  if (!Array.isArray(suppliedObjections)) throw new Error("Invalid objection codes");
+  const objections = suppliedObjections.map(normalizeObjectionCode);
+  if (objections.some(code => !objectionTags.has(code))) throw new Error("Invalid objection codes");
   const transcript = typeof call.transcript === "string" && call.transcript.trim() ? call.transcript : null;
   const callback = normalizeCallback(review?.callback, disposition);
   const dncRequestNote = disposition==='DNC'

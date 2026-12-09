@@ -1,5 +1,6 @@
 import { dispositions } from './build.mjs';
 import { callbackFromRetell, contactRole, boundedCallText } from '../operations/callback.mjs';
+import { normalizeObjectionCode } from '../operations/ingest.mjs';
 // Adapter only: reviewed output fits the existing importSnapshot review contract.
 // Not a webhook or live DNC integration. Unknown evidence stays unknown.
 export function reviewFromRetell(call) {
@@ -7,8 +8,8 @@ export function reviewFromRetell(call) {
  const terminal=call.collected_dynamic_variables?.bv_disposition;
  let disposition=terminal!=='UNKNOWN'&&dispositions.includes(terminal)?terminal:dispositions.includes(a.disposition)?a.disposition:'UNKNOWN';
  if(terminal==='DNC'||a.disposition==='DNC'||a.do_not_call===true) disposition='DNC';
- const tags=new Set(['PRICE','CURRENT_PROVIDER_WEBCE','CURRENT_PROVIDER_OTHER','ALREADY_PURCHASED','ALREADY_COMPLETED','NO_TIME','TRUST_OR_LEGITIMACY','COURSE_FORMAT_OR_EXAM','REPORTING_CONCERNS','EMPLOYER_PROVIDES_CE','NOT_DUE','PAYMENT_OR_CHECKOUT_ISSUE','OTHER']);
- const objections=typeof a.objections==='string'?a.objections.split(',').map(s=>s.trim()).filter(Boolean):[];
+ const tags=new Set(['PRICE','CURRENT_PROVIDER_OTHER','ALREADY_PURCHASED','ALREADY_COMPLETED','NO_TIME','TRUST_OR_LEGITIMACY','COURSE_FORMAT_OR_EXAM','REPORTING_CONCERNS','EMPLOYER_PROVIDES_CE','NOT_DUE','PAYMENT_OR_CHECKOUT_ISSUE','OTHER']);
+ const objections=typeof a.objections==='string'?a.objections.split(',').map(s=>s.trim()).filter(Boolean).map(normalizeObjectionCode):[];
  const unrecognizedObjections=objections.some(t=>!tags.has(t));
  if(unrecognizedObjections&&disposition!=='DNC') throw new Error('Unknown Retell objection tag; review required');
  let liveInsuranceAgent=typeof a.target_agent_reached==='boolean'?a.target_agent_reached:null;

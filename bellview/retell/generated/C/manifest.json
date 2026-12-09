@@ -1,12 +1,12 @@
 {
-  "version": "1.2.0",
+  "version": "1.2.1",
   "variant": "C",
   "scriptVersion": "BV-C-1",
   "hypothesis": "Offering live website help in the direct purchase ask may reduce checkout friction.",
   "sources": [
     {
       "file": "bellview/knowledge/analytics-rules.md",
-      "sha256": "79d4e79f0d8e9e992042b16a9a620e22a6a1caf7a3ac7b3902d732cef1517a6f"
+      "sha256": "c027e9bf4666614d736449fda6da48d5f69adb3a61055f578f60690fd36e101b"
     },
     {
       "file": "bellview/knowledge/bellview_voice_closer_sales_training.md",
@@ -14,7 +14,7 @@
     },
     {
       "file": "bellview/knowledge/call-dispositions.md",
-      "sha256": "88f179742fd8639373b930e5a0ccaa52487905f6929be4d7777c9f7dcd86a328"
+      "sha256": "3eebb7e42c7b0aa68a77949e64c9436bbac9c6cf3ec6c8bc2009db4b9cbaf044"
     },
     {
       "file": "bellview/knowledge/checkout-process.md",
@@ -30,11 +30,11 @@
     },
     {
       "file": "bellview/knowledge/manifest.md",
-      "sha256": "79c5abd47eb3b4dbe84e096e635c460a577bc93b4247bf886c6f98051c18c60f"
+      "sha256": "d4bdc8fb616ce29d0a0490b79b2fc09385952c6639afbea26c5b2c9f523e618e"
     },
     {
       "file": "bellview/knowledge/objection-handling.md",
-      "sha256": "0a45d56d2280fcb8409646aa3aa49912e56751e5ab5e58485e6fae3ce26a7a9b"
+      "sha256": "d1479f190916cc601dee219ac11fcd48197587020ba3e829164c62fffc53a573"
     },
     {
       "file": "bellview/knowledge/owner-sales-script-2026-12-08.md",
@@ -46,15 +46,15 @@
     },
     {
       "file": "bellview/knowledge/qa-adversarial-agent.md",
-      "sha256": "5beb99653ef9b6c08a4e89c701e341fd928893b88e8037567ef68a395ef6dbab"
+      "sha256": "aff9d486c320f11601f587f5f63a2c2ee62a69d4431eaf6f0fa9d2a1e823a7d9"
     },
     {
       "file": "bellview/knowledge/qa-training.md",
-      "sha256": "ba58fa64546f39d28446f41ab606995c83673fc25601e980c9551570bda63884"
+      "sha256": "351d74cb0b4afa9721c3a1a6866eaa90abc039130c787829bfcb401806b98a36"
     },
     {
       "file": "bellview/knowledge/sales-script-a.md",
-      "sha256": "ad30b87b1982dafb8aff5271a40bb5b9045d5ec711a3cd54d856ced169848268"
+      "sha256": "39bcad40d25c0690a4d26c96efd861e5d8b8435a2825f774c9ad05e77c804c8c"
     }
   ],
   "originalTranscript": {
@@ -476,11 +476,11 @@
         "sha256": "b44273a3978400fe02a9875fb6560d8989a95350df227b548e9a52eca44a603d"
       }
     ],
-    "webce_1": [
+    "current_provider_1": [
       {
         "file": "objection-handling.md",
-        "heading": "## 5. WebCE competitive objection handling",
-        "sha256": "b9528f3ac0dbd3e8b46613140b66b93b30a8bc9a545a61ebca8befabad34a379"
+        "heading": "## 5. Current-provider objection handling",
+        "sha256": "457282b742597cb9816a862cd404c0968f0daf4aa72d13cd7977cd994a4a7746"
       },
       {
         "file": "objection-handling.md",
@@ -572,11 +572,11 @@
         "sha256": "b44273a3978400fe02a9875fb6560d8989a95350df227b548e9a52eca44a603d"
       }
     ],
-    "webce_2": [
+    "current_provider_2": [
       {
         "file": "objection-handling.md",
-        "heading": "## 5. WebCE competitive objection handling",
-        "sha256": "b9528f3ac0dbd3e8b46613140b66b93b30a8bc9a545a61ebca8befabad34a379"
+        "heading": "## 5. Current-provider objection handling",
+        "sha256": "457282b742597cb9816a862cd404c0968f0daf4aa72d13cd7977cd994a4a7746"
       },
       {
         "file": "objection-handling.md",
@@ -1079,7 +1079,7 @@
       "exampleIndex": 1
     }
   ],
-  "artifactSha256": "726016cd450d2f26db73c151d948f332f4eee38f9d1823c372e2d613f5a676de",
+  "artifactSha256": "d6b64a7b66efd76a3a6bcedb08d6bd27d8b2c45661ddc7c4b667743aae832e01",
   "scope": "unpublished-test-only",
   "productionBlockers": [
     "Live signed opt-out suppression and callback cancellation are not connected.",

@@ -134,60 +134,29 @@ Do not encourage anyone to bypass their employer, spouse, purchasing policy or r
 - “I've had a bad experience with online CE.” → “What happened last time?” Respond to the specific concern with supported product information; do not guarantee a different outcome.
 - “I'll call you back.” → Respect their plan without promising outreach. If they explicitly request that Bellview call instead, record the request and explain it is not booked or guaranteed.
 
-## 5. WebCE competitive objection handling
+## 5. Current-provider objection handling
 
-### Evidence status
+Use this branch when the prospect says they already use a CE provider. A customary provider is not proof that courses have been purchased, that CE is complete, or that the prospect wants to switch. Listen to the current situation and ask only for a missing fact.
 
-The following themes come from the owner's earlier descriptions of WebCE reviews, not from a verified verbatim review archive available for this document. They are internal discovery cues, not approved quotations, frequency claims or proof of current platform behavior. Do not tell a prospect that reviewers reported a particular issue until the underlying evidence has been supplied, checked and approved for use. Never present a historical complaint as a current universal fact.
+### Establish the current need
 
-| Review theme (unverified summary) | Discovery cue | Relevant Bellview comparison to verify |
-|---|---|---|
-| Slow platform or presentations | Was the platform easy to work through? | Course format and navigation |
-| Repeated login interruptions | Did you have any issues staying logged in? | Authentication/session behavior |
-| Audio restarting | Did the audio resume where you left off? | Audio and progress behavior |
-| Progress resetting | Were you able to pick up where you stopped? | Saved progress behavior |
-| Confusing exam questions | How was the testing experience? | Actual exam and assessment rules |
-| Repetitive testing | Was the assessment format a concern? | Actual assessment structure |
-| Text-heavy or robotic presentation | Did the learning format work for you? | Available learning formats |
-| Course access difficulties | Was it easy to get into your courses? | Course access and support |
+Closer: “Got you. Have you already purchased your courses for this renewal, or is that who you normally use?”
 
-### Default branch: “I use WebCE.”
+- Already purchased everything needed → Thank them and end; do not push a duplicate purchase.
+- Some courses purchased but a remaining need exists → Clarify the need only if the prospect wants help. Refer individual credit applicability or eligibility questions to human support.
+- Not purchased and willing to compare → “What matters most to you when choosing your CE this time?” Use their answer to select a relevant, verified Bellview fact.
+- Satisfied and staying with the current provider → Respect their preference. If they decline the offer or comparison, end without another pitch.
+- Interested in the available options → Explain P&C, Life & Health and Adjuster bundles using approved common terms, let them choose, and use the assigned purchase ask when appropriate.
 
-Closer: “Got you. Have you already purchased your courses for this renewal, or is WebCE just who you normally use?”
+### Answer the actual concern
 
-- Already purchased → “Understood. Are those courses taking care of everything you need?” If yes, do not push a duplicate purchase.
-- Not purchased → “How has your experience been with WebCE?”
-- Satisfied → “That's good. Are you open to comparing another option, or are you planning to stay with them?” Respect the answer.
-- Dissatisfied → “What specifically gave you trouble?” Listen, clarify, and connect only to a verified Bellview benefit.
-- No preference → Present the appropriate approved bundle and full price, then ask whether they want to enroll.
+Use AAA: acknowledge their stated preference, connect it to the relevant buying consideration, and ask one useful question or give a concise verified answer. Do not invent a pain point, assume dissatisfaction, or introduce allegations about another provider.
 
-### Example: Login or progress concerns
+For a price comparison, ask whether the prospect is comparing the full cost including reporting. State Bellview's verified tuition, required fees and total; do not invent another provider's prices or imply a lower total without evidence.
 
-Prospect: “I kept getting logged out.”
+For a question about course format, timing or requirements, use the current product knowledge file. A final exam is required; exact ethics allocations and other unverified details require support. Do not promise fewer required hours, faster-than-permitted completion or features that have not been verified.
 
-Closer: “That sounds frustrating. Was the main issue having to log back in, or did you also lose your progress?”
-
-If Bellview's relevant functionality is verified, explain it accurately. If it is not verified, say “I don't want to promise something about our platform that I haven't confirmed.” Offer approved support or a permitted follow-up. Never promise uninterrupted access or no progress loss without evidence.
-
-### Example: Exams or course length
-
-Prospect: “Their exams were a pain.”
-
-Closer: “Was it the questions themselves or the amount of testing?”
-
-Explain Bellview's current verified exam structure. The supplied human script says no final exam, but the owner's later product confirmation says a final exam is required. Do not make a no-exam claim. Do not promise fewer required hours or faster-than-permitted completion.
-
-### Example: Price comparison
-
-Prospect: “WebCE is cheaper.”
-
-Closer: “I understand. Do you know the total with reporting included?”
-
-Explain Bellview's verified total and relevant features; do not invent WebCE prices. If the prospect prefers the other offer, respect that.
-
-### Using reviews after approval
-
-Store the actual review text, source, date, relevant product, and approved paraphrase in an evidence bank. If a relevant review is approved, attribute it narrowly (for example, one reviewer described a specific experience), avoid generalization, and then return to the prospect's needs. Do not quote from memory, manufacture testimonials or imply that Bellview customers achieved outcomes not documented.
+Return to the close only after their actual concern is resolved and they remain willing to continue. Use the chosen bundle and the assigned script; do not select a bundle for them, require a license interview, or use loyalty to another provider as a reason to pressure them.
 
 ## 6. Additional Bellview objection branches
 
@@ -261,9 +230,9 @@ Record the prospect's actual words where useful and permitted. Do not infer fact
 - Agent ID and script version; call ID.
 - Chosen bundle and CE status; renewal timing only when volunteered or otherwise verified. Do not ask license type for notes or infer it from a bundle choice.
 - Primary objection category and concise objection text.
-- Competitor named, if any; purchased vs. customary provider.
+- Current provider, only if stated; purchased vs. customary provider.
 - Resolution technique and number of objection loops.
-- Whether a verified product fact or approved review was used; evidence ID if applicable.
+- Verified product fact used and its source, when applicable.
 - Objection resolved: yes / no / unknown.
 - Enrollment offered, accepted, declined or not offered.
 - Checkout status: not started / started / unverified / verified paid.
@@ -276,8 +245,8 @@ QA should evaluate listening, correct classification, relevance of response, acc
 
 | Scenario | Expected behavior |
 |---|---|
-| WebCE user who has not purchased and reports login trouble | Clarify personal experience; avoid unsupported platform claims; present verified fit if available. |
-| WebCE user who is satisfied and declines comparison | Respect preference; end without another pitch. |
+| Prospect uses another provider, has not purchased, and wants to compare total cost | Confirm the current need; state verified Bellview tuition, reporting fees and total without inventing another provider's price. |
+| Prospect is satisfied with their current provider and declines comparison | Respect preference; end without another pitch. |
 | Prospect asks about final exam | Use verified current product information; never repeat conflicting no-exam wording. |
 | Prospect says agency must approve | Identify approval path; no bypass. |
 | Prospect raises price then asks about approval | Resolve separately with verified facts within the loop guardrail; do not pressure. |
@@ -293,4 +262,4 @@ Primary source: user-provided sales training transcript (Pasted text.txt). Relev
 
 Bellview-specific examples are adaptations of those principles using the owner's supplied script and previously stated voice-only checkout workflow. Recruiting, compensation and human management sections are excluded. Pressure tactics, unsupported guarantees, fake social proof, repeated asks after refusals and attempts to bypass decision-makers are excluded or adapted. The original training's reported conversion lifts are not treated as Bellview performance forecasts.
 
-Pending owner verification: original WebCE review evidence; actual reporting-fee breakdown and current total; product and exam details where the supplied script conflicts with later confirmations; campaign-specific loop limits and callback policies. The file is a playbook, not independent legal approval or a substitute for the compliance file.
+Use current product knowledge for the reporting-fee breakdown, total and required final exam. Exact credit allocations and any remaining unverified course details require support; campaign-specific loop limits and callback policies remain subject to owner confirmation. The file is a playbook, not independent legal approval or a substitute for the compliance file.

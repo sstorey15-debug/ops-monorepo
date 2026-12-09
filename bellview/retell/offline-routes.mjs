@@ -67,6 +67,6 @@ export const regressionRoutes=[
  {name:'actual secret exposure ends assistance',start:'payment_privacy',choices:to('security_stop'),outcome:'UNKNOWN'},
  {name:'driving stops with no browsing instruction',start:'offer',choices:[{global:'driving_stop'}],outcome:'UNKNOWN'},
  {name:'emergency stops',start:'discovery',choices:[{global:'emergency_stop'}],outcome:'UNKNOWN'},
- ...['price','time','authority','fit','trust','webce'].flatMap(c=>[1,2].map(r=>({name:`${c} round ${r} accepts live guidance`,start:`${c}_${r}`,choices:to('website','website_directed'),outcome:'WEBSITE_DIRECTED'}))),
+ ...['price','time','authority','fit','trust','current_provider'].flatMap(c=>[1,2].map(r=>({name:`${c} round ${r} accepts live guidance`,start:`${c}_${r}`,choices:to('website','website_directed'),outcome:'WEBSITE_DIRECTED'}))),
  ...['identity_question','product_question','payment_privacy'].flatMap(start=>Object.entries({neutral_end:'UNKNOWN',interested:'INTERESTED',website_directed:'WEBSITE_DIRECTED',checkout_incomplete:'CHECKOUT_STARTED'}).map(([end,outcome])=>({name:`${start} goodbye preserves ${outcome}`,start,choices:to(end),outcome}))),
 ];

@@ -11,7 +11,7 @@ test('owner script remains preserved source while spoken identity and product cl
  assert.match(source,/four hours of ethics/);assert.match(source,/no final exam/);assert.match(source,/I just sent it/);
  for(const variant of ['A','B','C']) {
   const bundle=build(variant),by=Object.fromEntries(bundle.flow.nodes.map(n=>[n.id,n]));
-  assert.equal(bundle.manifest.version,'1.2.0');assert.ok(validate(bundle).nodes>80);
+  assert.equal(bundle.manifest.version,'1.2.1');assert.ok(validate(bundle).nodes>80);
   assert.match(by.opening.instruction.text,/\{\{assistant_name\}\}, an automated assistant with Bellview CE/);
   assert.match(by.offer.instruction.text,/24-hour online bundles/);assert.match(by.offer.instruction.text,/ethics/);
   assert.match(by.offer.instruction.text,/final exam/);assert.match(by.offer.instruction.text,/\$110.20/);

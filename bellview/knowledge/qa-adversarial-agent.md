@@ -110,11 +110,11 @@ Primary: attributes customer disconnection to poor tone from transcript alone.
 
 Challenge: words do not prove volume or pitch, and the call event may show transport failure. Mark delivery subcriteria unobservable and request audio/telemetry. Do not change voice prompts based on this alone.
 
-### Case E: WebCE comparison
+### Case E: Current-provider preference
 
-Primary: rewards a closer for saying most WebCE users experience hourly login issues.
+Primary: rewards a closer for continuing to pitch after the prospect says they are satisfied with their current provider and declines a comparison.
 
-Challenge: review themes do not establish prevalence. Unless approved evidence supports the claim, flag accuracy and recommend asking about the customer's experience, then using verified Bellview benefits.
+Challenge: a provider preference is not evidence of an unmet need, and a clear refusal ends the sales attempt. Recommend listening to the actual preference and ending politely. If the prospect instead wants to compare and has not purchased courses, use only verified Bellview facts relevant to their stated needs.
 
 ### Case F: Payment status
 

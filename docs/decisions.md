@@ -444,3 +444,17 @@ calls, or a send/dial tool reaches an agent while the checker passes.
 **Validation and recovery:** Offline graph, provenance, schema, prospect mapping, callback persistence, DNC precedence, app and repository checks precede API synchronization. Save all agent/flow configurations and phone bindings privately before mutation; retain any configured transfer destinations without adding new active routes. Compare agent settings, non-dialogue flow settings and all phone bindings after each update. Uncertain writes remain journaled for read-only reconciliation rather than blind retries. No outbound calls, messages, paid simulations or publication are part of this change.
 
 **Reopen if:** the owner supplies the actual prospect database/export binding; a backend email, live payment or enrollment operation becomes available; verified product facts change; new model/voice behavior requires a separately authorized test; or existing-resource drift invalidates the saved synchronization plan.
+
+## REPO-018 — Provider-neutral outbound sales guidance
+
+**Date:** 2026-12-09
+
+**Decision:** Remove named-provider sales scripts, review/complaint themes, dedicated node names and QA criteria. Keep the existing current-provider objection pathway using the prospect's actual needs and verified Bellview features, tuition, reporting fee and total. Preserve discovery, qualification, delivery, active listening, timeline, pain points, interest signals, AAA, the five universal closing techniques, checkout assistance and all primary dispositions. Normalize historical provider-specific objection tags into the existing general-provider category during imports.
+
+**Why:** The owner requested a focused content cleanup without architectural changes or new sales features. General provider-preference handling is still necessary to distinguish an existing provider from already-purchased courses and to respect a satisfied prospect's refusal.
+
+**Dissent:** Deleting all current-provider handling would remove useful qualification and duplicate-purchase safeguards. Replacing the whole remote graph with a freshly compiled template would also discard owner changes: the current version 1 draft for Stebo contains two additional subagent nodes. Apply a narrow in-place migration to the existing draft nodes and the affected analytics description instead.
+
+**Validation and recovery:** Search all repository content case-insensitively, regenerate A/B/C artifacts, validate native examples and all graph references, and run offline conversation, import and repository checks. Snapshot current drafts, published versions and phone bindings privately. Retrieve each updated draft and verify zero named-provider instructions; preserve owner nodes, voices, phone bindings, webhooks, models, unaffected analytics and published version 0. Retain uncertain writes for read-only reconciliation. No calls, publication or paid model tests are included.
+
+**Reopen if:** the owner requests publication of the cleaned draft; new named-provider instructions appear; a published/draft binding changes; or a new legitimate customer need requires approved provider-neutral guidance.

@@ -167,7 +167,7 @@ Track reasons for lost opportunities: already completed, already purchased, not 
 
 ### Objections
 
-Use approved objection categories from `objection-handling.md`, including time, price/value, authority, preferences/fit, delay, and CE-specific topics such as WebCE. Distinguish a competitor mention from a genuine objection, a question from resistance, and an explicit refusal from hesitation. Use transcript evidence and finalized QA classification; do not infer dissatisfaction merely because a prospect uses WebCE.
+Use approved objection categories from `objection-handling.md`, including time, price/value, authority, preferences/fit, delay and current-provider considerations. Distinguish a provider mention from a genuine objection, a question from resistance, and an explicit refusal from hesitation. Use transcript evidence and finalized QA classification; do not infer dissatisfaction merely because a prospect already has a provider. Use the provider-neutral CURRENT_PROVIDER_OTHER code for supported current-provider objections.
 
 - Frequency: live conversations with at least one occurrence of category / L; count each category once per call for this metric. Also report total occurrences and loops separately. Category shares can sum above 100% because calls can include multiple objections.
 - Objection-cohort conversion: conversations containing category and credited with a verified order / conversations containing category. This is associative, not proof that handling caused the sale.

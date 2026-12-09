@@ -1,8 +1,8 @@
-# Bellview CE native Retell test agent
+# Bellview CE native Retell sales agents
 
-This directory builds the native visual Conversation Flow inside the existing operations repository. It creates one unpublished variant A test agent. It does not publish, attach numbers, place calls, send messages or take payments. The owner console stays read-only.
+This directory builds and synchronizes native visual Conversation Flows inside the existing operations repository. The dedicated unified command updates and publishes the four existing sales agents under the owner’s explicit authorization. It does not attach numbers, place calls, send messages or take payments. The owner console stays read-only. The older test deployment command remains draft-only.
 
-**Current compiler candidate:** Version 1.2.2 preserves the owner-script architecture and uses Stephen Storey as the fixed spoken automated-assistant name. The two current-provider objection paths are provider-neutral: confirm whether courses are already purchased, respect satisfaction with an existing provider, and discuss only verified Bellview features relevant to the prospect’s actual needs. The owner selected the same variant A script and 98-node architecture for every existing sales agent; B/C remain undeployed experiment candidates. Two resolution loops, five closing techniques, checkout guidance and stop conditions remain. Local tests do not establish live conversation readiness; synchronization and publication status require a separate API readback.
+**Current compiler candidate:** Version 1.2.3 separates universal global rules from stage-specific node guidance, preserves the owner-script architecture and uses Stephen Storey as the fixed spoken automated-assistant name. The two current-provider objection paths are provider-neutral: confirm whether courses are already purchased, respect satisfaction with an existing provider, and discuss only verified Bellview features relevant to the prospect’s actual needs. The owner selected the same variant A script and 98-node architecture for every existing sales agent; B/C remain undeployed experiment candidates. Two resolution loops, five closing techniques, checkout guidance and stop conditions remain. Local tests do not establish live conversation readiness; synchronization and publication status require a separate API readback.
 
 ## Shared architecture on existing sales agents
 
@@ -32,6 +32,8 @@ The generator keeps universal rules in `GLOBAL_PROMPT` (`global-prompt.mjs`) and
 Use this dedicated command for the owner-authorized common architecture. The older
 `retell:sync-existing` operation preserves dormant transfer nodes and its original
 draft bindings; it cannot remove the reviewed template remnants or publish.
+
+Current delivery evidence and the complete modified-file list: [unified sales report](unified-sales-report.md) and [API delivery results](unified-sales-delivery.json).
 
 ## Historical test agent and testing instructions
 

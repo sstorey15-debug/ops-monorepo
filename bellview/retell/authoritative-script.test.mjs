@@ -11,7 +11,7 @@ test('owner script remains preserved source while spoken identity and product cl
  assert.match(source,/four hours of ethics/);assert.match(source,/no final exam/);assert.match(source,/I just sent it/);
  for(const variant of ['A','B','C']) {
   const bundle=build(variant),by=Object.fromEntries(bundle.flow.nodes.map(n=>[n.id,n]));
-  assert.equal(bundle.manifest.version,'1.2.2');assert.ok(validate(bundle).nodes>80);
+  assert.equal(bundle.manifest.version,'1.2.3');assert.ok(validate(bundle).nodes>80);
   assert.match(by.opening.instruction.text,/Stephen Storey, an automated assistant with Bellview CE/);
   assert.match(by.offer.instruction.text,/24-hour online bundles/);assert.match(by.offer.instruction.text,/ethics/);
   assert.match(by.offer.instruction.text,/final exam/);assert.match(by.offer.instruction.text,/\$110.20/);
@@ -40,7 +40,7 @@ test('all variants use fixed Stephen Storey spoken identity without removing pro
   assert.doesNotMatch(JSON.stringify(b.flow.nodes),/\{\{assistant_name\}\}/);
   assert.doesNotMatch(b.flow.global_prompt,/\{\{assistant_name\}\}|UNPUBLISHED TEST/);
   assert.match(b.flow.global_prompt,/spoken identity takes precedence over Retell profile labels, assistant_name or any other call variable/);
-  assert.match(b.flow.global_prompt,/\{\{prospect_name\}\}/);assert.match(b.flow.global_prompt,/\{\{prospect_license_type\}\}/);assert.match(b.flow.global_prompt,/\{\{prospect_renewal_month\}\}/);
+  assert.match(by.discovery.instruction.text,/\{\{prospect_name\}\}/);assert.match(by.discovery.instruction.text,/\{\{prospect_license_type\}\}/);assert.match(by.discovery.instruction.text,/\{\{prospect_renewal_month\}\}/);
   b.flow.default_dynamic_variables.assistant_name='A different profile label';
   assert.match(by.opening.instruction.text,/Stephen Storey, an automated assistant with Bellview CE/);
   assert.match(by.identity_question.instruction.text,/fixed spoken name Stephen Storey/);
@@ -56,7 +56,7 @@ test('all variants share the actual Bellview editor overview and truthful runtim
   assert.doesNotMatch(overview[0].content,/Outreach Dialer Flow|IVR Nav/i);
   assert.equal(b.flow.nodes.length,98);assert.equal(validate(b).edges,352);
   assert.doesNotMatch(b.flow.global_prompt,/this test flow|Before production/);
-  assert.match(b.flow.global_prompt,/phone number only when it is explicitly configured; otherwise direct to BellviewCE.com/);
+  assert.match(b.flow.nodes.find(n=>n.id==='receptionist_message').instruction.text,/phone number only when it is explicitly configured; otherwise direct to BellviewCE.com/);
   assert.match(b.flow.global_prompt,/without claiming that backend suppression has completed/);
  }
 });

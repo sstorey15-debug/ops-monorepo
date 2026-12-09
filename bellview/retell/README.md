@@ -15,8 +15,8 @@ then publishes each pinned numeric version in place and retrieves it again.
 ```sh
 npm run retell:build
 npm run retell:offline
-npm run retell:sync-unified -- --dry-run
-npm run retell:sync-unified -- --apply
+npm run retell:sync-unified -- --dry-run --state "$PWD/voice/operations/retell/unified-sales-2026-12-09/lean-prompt-sync.json"
+npm run retell:sync-unified -- --apply --state "$PWD/voice/operations/retell/unified-sales-2026-12-09/lean-prompt-sync.json"
 ```
 
 `--apply` publishes all four reviewed existing drafts. It creates no agents,
@@ -26,6 +26,8 @@ runtime. The private journal is
 alternative absolute private path. A dry run pins its reviewed versions. Concurrent
 changes, unexpected template content or an uncertain mutation stop execution for
 read-only reconciliation. Do not delete a pending marker and retry blindly.
+
+The generator keeps universal rules in `GLOBAL_PROMPT` (`global-prompt.mjs`) and stage-specific sales guidance in `definition.mjs` plus the module’s node-scoped `stageGuidance` function. Global-scope regression tests prevent reintroducing product tables, discovery scripts, closing techniques or checkout dialogue globally. The repository’s sales-training source is named `bellview_voice_closer_sales_training.md`; there is no separate `sales-training.md`.
 
 Use this dedicated command for the owner-authorized common architecture. The older
 `retell:sync-existing` operation preserves dormant transfer nodes and its original

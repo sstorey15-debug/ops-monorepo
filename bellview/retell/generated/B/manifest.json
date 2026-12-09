@@ -1,5 +1,5 @@
 {
-  "version": "1.2.2",
+  "version": "1.2.3",
   "variant": "B",
   "scriptVersion": "BV-B-1",
   "hypothesis": "A brief confirmed recap before the offer may improve perceived relevance.",
@@ -438,6 +438,16 @@
         "file": "objection-handling.md",
         "heading": "## 2. Objection triage and response loop",
         "sha256": "b44273a3978400fe02a9875fb6560d8989a95350df227b548e9a52eca44a603d"
+      },
+      {
+        "file": "product-knowledge.md",
+        "heading": "## 4. Bundle selection",
+        "sha256": "6056f72f4920017aa0b44aaa80f77ab372cc87b687b490fa4cf4ae4eb4a524e5"
+      },
+      {
+        "file": "product-knowledge.md",
+        "heading": "## 6. Learning experience",
+        "sha256": "b2de6f2a7c6c0ec09c4b1da9dbdb7d624b32190a09be7e17276e54c27d7dae20"
       }
     ],
     "authority_1": [
@@ -462,6 +472,16 @@
         "file": "objection-handling.md",
         "heading": "## 2. Objection triage and response loop",
         "sha256": "b44273a3978400fe02a9875fb6560d8989a95350df227b548e9a52eca44a603d"
+      },
+      {
+        "file": "product-knowledge.md",
+        "heading": "## 4. Bundle selection",
+        "sha256": "6056f72f4920017aa0b44aaa80f77ab372cc87b687b490fa4cf4ae4eb4a524e5"
+      },
+      {
+        "file": "product-knowledge.md",
+        "heading": "## 6. Learning experience",
+        "sha256": "b2de6f2a7c6c0ec09c4b1da9dbdb7d624b32190a09be7e17276e54c27d7dae20"
       }
     ],
     "trust_1": [
@@ -486,6 +506,16 @@
         "file": "objection-handling.md",
         "heading": "## 2. Objection triage and response loop",
         "sha256": "b44273a3978400fe02a9875fb6560d8989a95350df227b548e9a52eca44a603d"
+      },
+      {
+        "file": "product-knowledge.md",
+        "heading": "## 4. Bundle selection",
+        "sha256": "6056f72f4920017aa0b44aaa80f77ab372cc87b687b490fa4cf4ae4eb4a524e5"
+      },
+      {
+        "file": "product-knowledge.md",
+        "heading": "## 6. Learning experience",
+        "sha256": "b2de6f2a7c6c0ec09c4b1da9dbdb7d624b32190a09be7e17276e54c27d7dae20"
       }
     ],
     "reask_1": [
@@ -534,6 +564,16 @@
         "file": "objection-handling.md",
         "heading": "## 2. Objection triage and response loop",
         "sha256": "b44273a3978400fe02a9875fb6560d8989a95350df227b548e9a52eca44a603d"
+      },
+      {
+        "file": "product-knowledge.md",
+        "heading": "## 4. Bundle selection",
+        "sha256": "6056f72f4920017aa0b44aaa80f77ab372cc87b687b490fa4cf4ae4eb4a524e5"
+      },
+      {
+        "file": "product-knowledge.md",
+        "heading": "## 6. Learning experience",
+        "sha256": "b2de6f2a7c6c0ec09c4b1da9dbdb7d624b32190a09be7e17276e54c27d7dae20"
       }
     ],
     "authority_2": [
@@ -558,6 +598,16 @@
         "file": "objection-handling.md",
         "heading": "## 2. Objection triage and response loop",
         "sha256": "b44273a3978400fe02a9875fb6560d8989a95350df227b548e9a52eca44a603d"
+      },
+      {
+        "file": "product-knowledge.md",
+        "heading": "## 4. Bundle selection",
+        "sha256": "6056f72f4920017aa0b44aaa80f77ab372cc87b687b490fa4cf4ae4eb4a524e5"
+      },
+      {
+        "file": "product-knowledge.md",
+        "heading": "## 6. Learning experience",
+        "sha256": "b2de6f2a7c6c0ec09c4b1da9dbdb7d624b32190a09be7e17276e54c27d7dae20"
       }
     ],
     "trust_2": [
@@ -582,6 +632,16 @@
         "file": "objection-handling.md",
         "heading": "## 2. Objection triage and response loop",
         "sha256": "b44273a3978400fe02a9875fb6560d8989a95350df227b548e9a52eca44a603d"
+      },
+      {
+        "file": "product-knowledge.md",
+        "heading": "## 4. Bundle selection",
+        "sha256": "6056f72f4920017aa0b44aaa80f77ab372cc87b687b490fa4cf4ae4eb4a524e5"
+      },
+      {
+        "file": "product-knowledge.md",
+        "heading": "## 6. Learning experience",
+        "sha256": "b2de6f2a7c6c0ec09c4b1da9dbdb7d624b32190a09be7e17276e54c27d7dae20"
       }
     ],
     "reask_2": [
@@ -747,6 +807,21 @@
         "file": "compliance.md",
         "heading": "## 4. Prospect qualification and checkout (BELLVIEW POLICY)",
         "sha256": "aba0f1a28aed3c0a912c7852a4932ba749c579bba42b0a7e857fc5af5888a5f6"
+      },
+      {
+        "file": "product-knowledge.md",
+        "heading": "## 4. Bundle selection",
+        "sha256": "6056f72f4920017aa0b44aaa80f77ab372cc87b687b490fa4cf4ae4eb4a524e5"
+      },
+      {
+        "file": "product-knowledge.md",
+        "heading": "## 6. Learning experience",
+        "sha256": "b2de6f2a7c6c0ec09c4b1da9dbdb7d624b32190a09be7e17276e54c27d7dae20"
+      },
+      {
+        "file": "product-knowledge.md",
+        "heading": "## 8. Completion, credit reporting and certificates",
+        "sha256": "51f88837eb3df55ddc791886b24b79f510fee66fab6ec15838f4313b2209911d"
       }
     ],
     "payment_privacy": [
@@ -1079,7 +1154,7 @@
       "exampleIndex": 1
     }
   ],
-  "artifactSha256": "df7933d9490df7abf01af4d80c0dbc711dece8e4424aa8472c5ad5e52e1f6281",
+  "artifactSha256": "467d94691ea3d1db98feba3fe9237a5b00049b9db8181163428a492581b43f8e",
   "scope": "reviewed-sales-dialogue",
   "productionBlockers": [
     "Live signed opt-out suppression and callback cancellation are not connected.",
@@ -1087,6 +1162,6 @@
     "Verified human callback number/transfer and recording incident handling are not configured.",
     "Current course approvals, exact credit allocations, methods/equipment/exam/refund terms and live checkout require verification.",
     "Original private training transcript is not in this checkout; original-source fidelity is not certified.",
-    "Vendor simulations and voice/interruptions testing must pass before any publication."
+    "Live voice/model behavior has not been validated; paid simulations require separate authorization."
   ]
 }

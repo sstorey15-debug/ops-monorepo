@@ -20,7 +20,7 @@ test('provider-neutral objection paths preserve both loops, layout and verified-
  for(const variant of ['A','B','C']) {
   const bundle=build(variant),by=Object.fromEntries(bundle.flow.nodes.map(n=>[n.id,n]));
   const counts=validate(bundle);
-  assert.equal(bundle.manifest.version,'1.2.2');
+  assert.equal(bundle.manifest.version,'1.2.3');
   assert.equal(counts.nodes,98);assert.equal(counts.edges,352);
   for(const round of [1,2]) {
    const id=`current_provider_${round}`,node=by[id];

@@ -29,7 +29,11 @@ test('node provenance cannot append raw methodology instructions to compiled spe
  const b=build(),by=new Map(b.flow.nodes.map(n=>[n.id,n])),prices=approvedPricing(loadSources());
  for(const d of definition('A')){
   const id=d.type==='end'?`finish_${d.id}`:d.id;
-  assert.equal(by.get(id).instruction.text,prices.render(d.instruction),id);
+  if(d.static) assert.equal(by.get(id).instruction.text,prices.render(d.instruction),id);
+  else {
+   assert.ok(by.get(id).instruction.text.startsWith(prices.render(d.instruction)),id);
+   assert.doesNotMatch(by.get(id).instruction.text,/^#{1,6} |Current Markdown source excerpts|Canonical outcomes/m);
+  }
   assert.ok(b.manifest.nodeSources[id].length>0,`${id} retains provenance`);
  }
  assert.doesNotMatch(by.get('qualification').instruction.text,/What type of license are you renewing/);

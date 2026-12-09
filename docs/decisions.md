@@ -472,3 +472,17 @@ calls, or a send/dial tool reaches an agent while the checker passes.
 **Validation and recovery:** Validate the source, all conversation branches structurally, native examples, API schemas and protected integrations locally. Refresh and pin exact current draft versions because the owner may publish independently. Journal and verify every configuration stage; verify all four common drafts before publishing any. Publish each exact version in place through the official API, record the actual response status, then retrieve that published version and compare its response-engine binding and configuration. Preserve all previous published versions. An uncertain publish is reconciled read-only and is never retried blindly. Publishing is explicitly authorized here; outbound calls, purchases, phone creation and paid voice/model testing remain excluded.
 
 **Reopen if:** an unreviewed node, note, binding, voice, webhook, analytics or root/tag change appears; publication/readback differs from the reviewed candidate; or the owner requests a different script, spoken identity or future experiment.
+
+## REPO-020 — Separate universal operating rules from stage prompts
+
+**Date:** 2026-12-09
+
+**Decision:** Compile a short global prompt containing only identity, communication behavior, safety, privacy, context trust and truthful operating limits. Keep discovery, product facts, objection methods, purchase asks and checkout guidance in their existing nodes. Preserve node IDs, edges, static disclosures, dynamic variables and A/B/C purchase-ask distinctions. The existing common deployment selection from REPO-019 remains A for all four agents; this refactor does not introduce a new experiment assignment.
+
+**Why:** The owner requested removal of duplicated and conflicting stage instructions from the oversized global prompt and a durable generator change so future deployments cannot restore it. The authoritative dialogue, the repository's sales-training document (`bellview_voice_closer_sales_training.md`), product knowledge and objection handling remain the source of node guidance. Verified facts and truthful capabilities override conflicting historical script examples.
+
+**Dissent:** Deleting the global excerpts without auditing each destination node could lose material product, checkout and privacy safeguards. Copying all excerpts into every node would recreate the same instruction overlap. Stage-specific guidance belongs only where it is needed; universal safety priorities remain available throughout the call.
+
+**Validation and recovery:** Regression-check global scope, retained node safeguards, variant differences, native topology and source provenance. Run offline and API schema checks. Use a fresh private synchronization journal for the revised candidate, preserve previous backups, verify each API write and protected configuration, then publish the exact reviewed existing versions under the owner's publication authorization. No calls or paid tests are included.
+
+**Reopen if:** global scope expands to include stage scripts, authoritative facts change, or readback reveals concurrent owner changes or a protected configuration difference.

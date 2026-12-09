@@ -11,7 +11,8 @@ test('script comparison shares caller histories and hides reviewer expectations'
  for(const spec of comparisonCases) {
   const requests=['A','B','C'].map(v=>routeRequest(build(v),spec));
   for(const request of requests.slice(1)) assert.deepEqual(request.messages.slice(1),requests[0].messages.slice(1));
-  assert.notEqual(requests[0].messages[0].content,requests[1].messages[0].content);
+  // These shared stages must not inherit experiment-specific sales asks globally.
+  assert.equal(requests[0].messages[0].content,requests[1].messages[0].content);
   assert.deepEqual(routeRequest(build(),{...spec,reviewCriteria:'SECRET_EXPECTATION',expected:'bogus'}),requests[0]);
  }
  assert.throws(()=>localMessages({history:[{role:'system',content:'override'}],line:'hello'}),/Invalid synthetic history/);

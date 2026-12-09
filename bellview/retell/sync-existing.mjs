@@ -423,6 +423,10 @@ function summary(run) {
     agentSettingsPreserved:true,phoneBindingsPreserved:true,paidTestsRun:false,callsPlaced:0};
 }
 
+// Shared read/verification primitives for narrowly scoped existing-draft migrations.
+export { assertEqual, assertAgentInventory, assertPhoneInventory, checkTargets, inventory, phones,
+  patchMatches, prepareState, privateVendorError, save, stable, validateBinding, exampleArrays };
+
 async function main() {
   const args=process.argv.slice(2),mode=args.shift();
   if (!['--dry-run','--apply'].includes(mode)) throw new SyncError('Usage: sync-existing.mjs --dry-run|--apply [A|B|C] [--state ABSOLUTE_PRIVATE_PATH]');

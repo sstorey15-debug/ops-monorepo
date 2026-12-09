@@ -15,7 +15,7 @@ product facts, opt-outs and truthful backend outcomes.
 | “24-hour online bundle” | Supported for P&C, Life & Health and Adjuster bundles. Preserve timing/participation requirements and avoid guaranteeing eligibility for unusual licensing needs. |
 | “$79 … total … $110.20” | Supported by product knowledge §3: $79 tuition plus $31.20 reporting. Disclose the full total; stop for a different live checkout price. |
 | “renewal in December” | No universal renewal month is valid. Use a source-attested month/year from the existing prospect export, only after identifying the intended recipient; otherwise use neutral renewal wording. |
-| “This is Stephen” / “I've been in insurance a long time” | The caller is an automated Bellview CE assistant. Use the existing agent's display name with that disclosure, and remove personal insurance-career claims. |
+| “This is Stephen” / “I've been in insurance a long time” | The caller is an automated Bellview CE assistant. The December 9 owner revision fixes the spoken name to Stephen Storey for every sales agent, regardless of profile labels. Remove personal insurance-career claims. |
 | “this is my first time reaching out” | No reliable first-contact evidence is wired to the flow. State the CE purpose without inventing contact history or an expected appointment. |
 | “I'll send … from my email” / “I just sent it” | No email delivery tool is installed in the repository or any of the four live flow snapshots. Current checkout/product policy also excludes emailed purchase links. Guide the prospect verbally to BellviewCE.com and never claim delivery. |
 | “You're all set” after checkout | No live Stripe payment or LearnWorlds enrollment verification function is installed. Customer-reported completion remains `pending_verification` / `CHECKOUT_STARTED`; never assert paid, enrolled, or active courses. |
@@ -51,8 +51,9 @@ Optional CSV/export columns are `prospect_name`, `prospect_license_type`,
 in the owner's `retell.prospect_context.approved_source_ids` before renewal and
 historical-interest claims are accepted. Attestation flags must be true explicitly.
 Missing values produce neutral dialogue, not a guessed name or December renewal.
-An optional `retell.assistant_name` is trusted configuration; when omitted the
-synchronized agent's own name remains in effect. A support number additionally
+The December 9 revision fixes the spoken identity to Stephen Storey; profile labels
+and the legacy `retell.assistant_name` setting cannot change the dialogue's name.
+A support number additionally
 requires `retell.support_phone_verified: true`. No example setting is activated by
 this change.
 

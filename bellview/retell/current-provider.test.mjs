@@ -6,12 +6,21 @@ import {nativeCases,nativeRequest} from './native-tests.mjs';
 import {conversationScenarios} from './scenarios.mjs';
 import {regressionRoutes,replay} from './offline-routes.mjs';
 import {triage} from './offline-review.mjs';
+import {loadSources} from './sources.mjs';
+import {readFileSync} from 'node:fs';
+
+test('active training, agent guidance and generated runtime contain no retired provider instructions',()=>{
+ const retiredProvider=/webce/i;
+ for(const [name,text] of Object.entries(loadSources()))assert.doesNotMatch(text,retiredProvider,name);
+ for(const name of ['registry.md','runtime-knowledge.md','closer-drafts.json'])assert.doesNotMatch(readFileSync(new URL(`../agents/${name}`,import.meta.url),'utf8'),retiredProvider,name);
+ for(const variant of ['A','B','C'])assert.doesNotMatch(JSON.stringify(build(variant)),retiredProvider,variant);
+});
 
 test('provider-neutral objection paths preserve both loops, layout and verified-needs guidance',()=>{
  for(const variant of ['A','B','C']) {
   const bundle=build(variant),by=Object.fromEntries(bundle.flow.nodes.map(n=>[n.id,n]));
   const counts=validate(bundle);
-  assert.equal(bundle.manifest.version,'1.2.1');
+  assert.equal(bundle.manifest.version,'1.2.2');
   assert.equal(counts.nodes,98);assert.equal(counts.edges,352);
   for(const round of [1,2]) {
    const id=`current_provider_${round}`,node=by[id];

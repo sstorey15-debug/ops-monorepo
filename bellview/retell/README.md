@@ -2,7 +2,34 @@
 
 This directory builds the native visual Conversation Flow inside the existing operations repository. It creates one unpublished variant A test agent. It does not publish, attach numbers, place calls, send messages or take payments. The owner console stays read-only.
 
-**Current compiler candidate:** Version 1.2.1 preserves the owner-script architecture and accurate automated introduction. The two current-provider objection paths are provider-neutral: confirm whether courses are already purchased, respect satisfaction with an existing provider, and discuss only verified Bellview features relevant to the prospect’s actual needs. Existing A/B/C differences, two resolution loops, five closing techniques, checkout guidance and stop conditions remain. Local tests do not establish live conversation readiness; synchronization and publication status require a separate API readback.
+**Current compiler candidate:** Version 1.2.2 preserves the owner-script architecture and uses Stephen Storey as the fixed spoken automated-assistant name. The two current-provider objection paths are provider-neutral: confirm whether courses are already purchased, respect satisfaction with an existing provider, and discuss only verified Bellview features relevant to the prospect’s actual needs. The owner selected the same variant A script and 98-node architecture for every existing sales agent; B/C remain undeployed experiment candidates. Two resolution loops, five closing techniques, checkout guidance and stop conditions remain. Local tests do not establish live conversation readiness; synchronization and publication status require a separate API readback.
+
+## Shared architecture on existing sales agents
+
+The December 9 owner instruction explicitly authorizes correcting and publishing
+Stebo, Estefano, Steph and Stee with the same variant A architecture. The dedicated
+command backs up the latest existing drafts, historical versions, root/tag settings
+and phone bindings. It verifies all four corrected drafts before publishing any,
+then publishes each pinned numeric version in place and retrieves it again.
+
+```sh
+npm run retell:build
+npm run retell:offline
+npm run retell:sync-unified -- --dry-run
+npm run retell:sync-unified -- --apply
+```
+
+`--apply` publishes all four reviewed existing drafts. It creates no agents,
+versions or phone numbers and places no calls. `RETELL_API_KEY` is supplied by the
+runtime. The private journal is
+`voice/operations/retell/unified-sales-2026-12-09/sync.json`; `--state` accepts an
+alternative absolute private path. A dry run pins its reviewed versions. Concurrent
+changes, unexpected template content or an uncertain mutation stop execution for
+read-only reconciliation. Do not delete a pending marker and retry blindly.
+
+Use this dedicated command for the owner-authorized common architecture. The older
+`retell:sync-existing` operation preserves dormant transfer nodes and its original
+draft bindings; it cannot remove the reviewed template remnants or publish.
 
 ## Historical test agent and testing instructions
 
@@ -48,7 +75,7 @@ npm run retell:simulate -- A
 npm run retell:native-test -- A
 ```
 
-There is no deployment in CI, watcher, automatic promotion, publish command or call command. Omitting or mismatching approval stops before network writes. B/C are generated locally to support future experiments; neither has been deployed. Future deployment of either requires separate approval and state. Voice, model, product and controls stay constant; B adds a confirmed recap, C changes the direct ask.
+There is no deployment in CI, watcher, automatic promotion or call command. The original `retell:deploy` command remains an unpublished test workflow; omitting or mismatching its approval stops before network writes. Only the separately authorized `retell:sync-unified -- --apply` command publishes the reviewed existing sales-agent versions. B/C are generated locally to support future experiments; neither has been deployed. Future deployment of either requires separate approval and state. Voice, model, product and controls stay constant; B adds a confirmed recap, C changes the direct ask.
 
 `RETELL_API_KEY` comes only from the environment's secure credential binding. Never put it in source, command arguments, checked-in files, browser code or logs. Read-only authentication and voice availability checks precede writes. Transport uses the fixed official HTTPS API, inherited proxy support, a 30-second timeout, and no automatic mutation retries.
 

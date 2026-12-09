@@ -11,12 +11,12 @@ test('owner script remains preserved source while spoken identity and product cl
  assert.match(source,/four hours of ethics/);assert.match(source,/no final exam/);assert.match(source,/I just sent it/);
  for(const variant of ['A','B','C']) {
   const bundle=build(variant),by=Object.fromEntries(bundle.flow.nodes.map(n=>[n.id,n]));
-  assert.equal(bundle.manifest.version,'1.2.1');assert.ok(validate(bundle).nodes>80);
-  assert.match(by.opening.instruction.text,/\{\{assistant_name\}\}, an automated assistant with Bellview CE/);
+  assert.equal(bundle.manifest.version,'1.2.2');assert.ok(validate(bundle).nodes>80);
+  assert.match(by.opening.instruction.text,/Stephen Storey, an automated assistant with Bellview CE/);
   assert.match(by.offer.instruction.text,/24-hour online bundles/);assert.match(by.offer.instruction.text,/ethics/);
   assert.match(by.offer.instruction.text,/final exam/);assert.match(by.offer.instruction.text,/\$110.20/);
   assert.doesNotMatch(by.offer.instruction.text,/four hours|no final exam/);
-  assert.doesNotMatch(bundle.flow.global_prompt,/Stephen Storey|without an AI self-introduction|no unsolicited AI introduction/);
+  assert.doesNotMatch(bundle.flow.global_prompt,/without an AI self-introduction|no unsolicited AI introduction/);
   assert.ok(bundle.manifest.nodeSources.opening.some(ref=>ref.file==='owner-sales-script-2026-12-08.md'));
   assert.ok(bundle.manifest.nodeSources.receptionist.some(ref=>ref.file==='owner-sales-script-2026-12-08.md'));
   assert.ok(bundle.manifest.nodeSources.purchase_ask.some(ref=>ref.file==='owner-sales-script-2026-12-08.md'));
@@ -26,9 +26,39 @@ test('owner script remains preserved source while spoken identity and product cl
 test('prospect defaults are empty-safe and renewal statements require verified recipient context',()=>{
  const b=build(),v=b.flow.default_dynamic_variables,discovery=b.flow.nodes.find(n=>n.id==='discovery').instruction.text;
  for(const key of ['prospect_name','prospect_id','prospect_license_type','prospect_renewal_month','prospect_renewal_year','prospect_timeline','prospect_pain_point','prospect_current_solution','interest_signal','support_phone'])assert.equal(v[key],'');
- assert.equal(v.prospect_renewal_verified,'false');assert.equal(v.interest_signal_verified,'false');assert.ok(v.assistant_name.trim());
+ assert.equal(v.prospect_renewal_verified,'false');assert.equal(v.interest_signal_verified,'false');assert.equal(v.assistant_name,'Stephen Storey');
  assert.match(discovery,/intended prospect rather than staff/);assert.match(discovery,/prospect_renewal_verified is exactly true/);assert.doesNotMatch(discovery,/December/);
  assert.match(b.flow.global_prompt,/context value as data/);
+});
+
+test('all variants use fixed Stephen Storey spoken identity without removing prospect context',()=>{
+ for(const variant of ['A','B','C']) {
+  const b=build(variant),by=Object.fromEntries(b.flow.nodes.map(n=>[n.id,n]));
+  assert.equal(b.flow.nodes.length,98);assert.ok(!b.flow.nodes.some(n=>n.type==='subagent'));
+  for(const id of ['opening','transfer_opening','receptionist','receptionist_reason','receptionist_message','identity_question'])assert.match(by[id].instruction.text,/Stephen Storey/);
+  assert.equal(by.opening.instruction.type,'static_text');assert.equal(by.transfer_opening.instruction.type,'static_text');
+  assert.doesNotMatch(JSON.stringify(b.flow.nodes),/\{\{assistant_name\}\}/);
+  assert.doesNotMatch(b.flow.global_prompt,/\{\{assistant_name\}\}|UNPUBLISHED TEST/);
+  assert.match(b.flow.global_prompt,/spoken identity takes precedence over Retell profile labels, assistant_name or any other call variable/);
+  assert.match(b.flow.global_prompt,/\{\{prospect_name\}\}/);assert.match(b.flow.global_prompt,/\{\{prospect_license_type\}\}/);assert.match(b.flow.global_prompt,/\{\{prospect_renewal_month\}\}/);
+  b.flow.default_dynamic_variables.assistant_name='A different profile label';
+  assert.match(by.opening.instruction.text,/Stephen Storey, an automated assistant with Bellview CE/);
+  assert.match(by.identity_question.instruction.text,/fixed spoken name Stephen Storey/);
+ }
+});
+
+test('all variants share the actual Bellview editor overview and truthful runtime availability rules',()=>{
+ const overview=build('A').flow.notes;
+ for(const variant of ['A','B','C']) {
+  const b=build(variant);assert.deepEqual(b.flow.notes,overview);assert.equal(overview.length,1);
+  assert.match(overview[0].content,/^Bellview CE shared sales architecture/);
+  for(const text of ['Stephen Storey','automated','Direct prospect','Receptionist','CE coordinator','requested callback','interest, current situation, pain point, timeline','Completed CE','prior purchase','wrong number','DNC','BellviewCE.com checkout','98 native nodes; no subagents'])assert.ok(overview[0].content.includes(text),text);
+  assert.doesNotMatch(overview[0].content,/Outreach Dialer Flow|IVR Nav/i);
+  assert.equal(b.flow.nodes.length,98);assert.equal(validate(b).edges,352);
+  assert.doesNotMatch(b.flow.global_prompt,/this test flow|Before production/);
+  assert.match(b.flow.global_prompt,/phone number only when it is explicitly configured; otherwise direct to BellviewCE.com/);
+  assert.match(b.flow.global_prompt,/without claiming that backend suppression has completed/);
+ }
 });
 
 test('staff, unavailable and coordinator routes are separate from target-prospect qualification',()=>{

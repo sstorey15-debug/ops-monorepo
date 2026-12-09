@@ -7,6 +7,7 @@ import express from "express";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 import { createApi } from "./api.ts";
+import { reportReader } from "./integrations/bellview-read/index.ts";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const PORT = Number(process.env.PORT ?? 3000);
@@ -14,6 +15,27 @@ const HOST = process.env.HOST ?? "0.0.0.0";
 
 const app = express();
 const api = createApi({ env: process.env });
+const sales = reportReader(process.env.BELLVIEW_REPORT_PATH, process.env.BELLVIEW_DASHBOARD_PASSWORD);
+
+app.use("/api", (req, res, next) => {
+  if (sales.authenticated(req.get("authorization"))) {
+    if (process.env.BELLVIEW_REPORT_PATH) res.set("Cache-Control", "private, no-store");
+    next();
+    return;
+  }
+  res.set("WWW-Authenticate", 'Basic realm="Bellview owner console", charset="UTF-8"');
+  res.set("Cache-Control", "private, no-store");
+  res.status(401).json({ error: "Owner authentication required." });
+});
+
+app.get("/api/bellview/report", async (_req, res) => {
+  try {
+    res.json(await sales.read());
+  } catch {
+    res.status(503).json({ error: "The sales report is unavailable." });
+  }
+});
+
 
 app.get("/api/health", (_req, res) => {
   res.json(api.health());

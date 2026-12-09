@@ -1,0 +1,176 @@
+{
+  "agent_name": "Bellview CE TEST B v1.2.3",
+  "voice_id": "11labs-Adrian",
+  "language": "en-US",
+  "interruption_sensitivity": 0.9,
+  "responsiveness": 0.7,
+  "voice_speed": 1,
+  "reminder_trigger_ms": 10000,
+  "reminder_max_count": 1,
+  "end_call_after_silence_ms": 30000,
+  "max_call_duration_ms": 1200000,
+  "voicemail_option": {
+    "action": {
+      "type": "hangup"
+    }
+  },
+  "ivr_option": {
+    "action": {
+      "type": "hangup"
+    }
+  },
+  "data_storage_setting": "everything_except_pii",
+  "data_storage_retention_days": 7,
+  "opt_in_signed_url": true,
+  "post_call_analysis_data": [
+    {
+      "type": "enum",
+      "name": "disposition",
+      "choices": [
+        "NO_ANSWER",
+        "VOICEMAIL_NOT_LEFT",
+        "RECEPTIONIST",
+        "WRONG_NUMBER",
+        "INVALID_NUMBER",
+        "CE_COMPLETED",
+        "CE_PURCHASED",
+        "NOT_DUE",
+        "NOT_INTERESTED",
+        "INTERESTED",
+        "WEBSITE_DIRECTED",
+        "CHECKOUT_STARTED",
+        "FOLLOW_UP",
+        "DNC",
+        "HANG_UP",
+        "TECH_ERROR",
+        "UNKNOWN"
+      ],
+      "description": "Exactly one Bellview outcome. Prefer the terminal bv_disposition collected variable when supported by the transcript; never override a recorded DNC. Preserve the furthest established stage on ordinary goodbye. DNC overrides every outcome. Explicit callback request = FOLLOW_UP, but do not claim booked. Customer-reported payment = CHECKOUT_STARTED, never SALE. Keep established outcome after hangup; UNKNOWN for insufficient evidence. Use native recorded state and transcript evidence under the canonical flow definitions."
+    },
+    {
+      "type": "string",
+      "name": "dnc_request_note",
+      "description": "For a real do-not-call request, provide a short factual note recording the request. Do not claim external suppression was completed. Otherwise return an empty string."
+    },
+    {
+      "type": "boolean",
+      "name": "do_not_call",
+      "description": "True when the native bv_disposition is DNC or the recipient actually requests no future calls/removal/revokes contact permission. Never for a quoted hypothetical. DNC overrides every outcome."
+    },
+    {
+      "type": "boolean",
+      "name": "target_agent_reached",
+      "required": false,
+      "description": "True only if intended licensed prospect participated. Staff, voicemail and wrong person are false. Leave empty if uncertain."
+    },
+    {
+      "type": "enum",
+      "name": "checkout_status",
+      "choices": [
+        "not_started",
+        "in_progress",
+        "abandoned",
+        "declined",
+        "technical_error",
+        "pending_verification"
+      ],
+      "description": "Observed checkout stage. Customer-reported or processing payment is pending_verification. This flow cannot independently verify paid status."
+    },
+    {
+      "type": "string",
+      "name": "objections",
+      "required": false,
+      "description": "Comma-separated supported codes only: PRICE, CURRENT_PROVIDER_OTHER, ALREADY_PURCHASED, ALREADY_COMPLETED, NO_TIME, TRUST_OR_LEGITIMACY, COURSE_FORMAT_OR_EXAM, REPORTING_CONCERNS, EMPLOYER_PROVIDES_CE, NOT_DUE, PAYMENT_OR_CHECKOUT_ISSUE, OTHER. Empty if none."
+    },
+    {
+      "type": "string",
+      "name": "callback_request",
+      "required": false,
+      "description": "Only requested time and timezone when explicitly supplied. A request is not a booking; no invented date or appointment."
+    },
+    {
+      "type": "boolean",
+      "name": "security_incident",
+      "description": "Whether the user actually disclosed a payment credential, password or code. Do not copy the sensitive value into any output."
+    },
+    {
+      "type": "enum",
+      "name": "license_type",
+      "choices": [
+        "Adjuster",
+        "P&C",
+        "Life & Health",
+        "other",
+        "unknown"
+      ],
+      "description": "License category voluntarily stated by the current prospect; unknown when absent. Never infer it from bundle choice, staff statements or the lead list. Do not ask for it."
+    },
+    {
+      "type": "enum",
+      "name": "current_ce_status",
+      "choices": [
+        "completed",
+        "purchased",
+        "needs_ce",
+        "not_due",
+        "unknown"
+      ],
+      "description": "Actual stated CE status for the current renewal period."
+    },
+    {
+      "type": "string",
+      "name": "renewal_timing",
+      "required": false,
+      "description": "Renewal date or month exactly as stated, including uncertainty; do not invent a date."
+    },
+    {
+      "type": "string",
+      "name": "current_provider",
+      "required": false,
+      "description": "Only the provider voluntarily stated by the prospect, otherwise leave empty."
+    },
+    {
+      "type": "enum",
+      "name": "selected_bundle",
+      "choices": [
+        "TX_ADJUSTER",
+        "TX_PC",
+        "TX_LH",
+        "unknown"
+      ],
+      "description": "Bundle personally chosen by the current prospect after any transfer, not staff’s choice and not merely mentioned or suggested. Never derive choice from license category."
+    },
+    {
+      "type": "enum",
+      "name": "sales_stage",
+      "choices": [
+        "not_reached",
+        "reached",
+        "qualified",
+        "interested",
+        "website_directed",
+        "checkout_started",
+        "unknown"
+      ],
+      "description": "Furthest supported stage; no paid stage without authoritative payment verification."
+    },
+    {
+      "type": "boolean",
+      "name": "offer_made",
+      "required": false,
+      "description": "Whether a concrete product offer was actually made; leave empty if evidence is missing."
+    },
+    {
+      "type": "boolean",
+      "name": "direct_purchase_ask",
+      "required": false,
+      "description": "Whether the agent directly asked for enrollment. Do not infer this from interest."
+    },
+    {
+      "type": "string",
+      "name": "resolution_technique",
+      "required": false,
+      "description": "Only observed AAA, reason, hypothetical, zoom-out, readiness scale, or realistic outcomes techniques; do not copy personal or payment information."
+    }
+  ]
+}

@@ -21,3 +21,6 @@ voice/results/
 .worktrees/
 agent-team-kit/tests/.tmp/
 .DS_Store
+
+# Local unapproved native voice-script review snapshots
+voice/scripts/S-bellview-native-*.md

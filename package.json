@@ -1,12 +1,39 @@
 {
   "name": "voice-ops",
   "private": true,
-  "workspaces": ["app"],
+  "workspaces": [
+    "app"
+  ],
   "scripts": {
     "dev": "npm run dev --workspace=voice-ops-console",
     "build": "npm run build --workspace=voice-ops-console",
     "start": "npm run start --workspace=voice-ops-console",
     "lint": "npm run typecheck --workspace=voice-ops-console",
-    "test": "npm run test --workspace=voice-ops-console"
+    "test": "npm run test --workspace=voice-ops-console",
+    "retell:build": "node bellview/retell/build.mjs A && node bellview/retell/build.mjs B && node bellview/retell/build.mjs C",
+    "retell:check": "node --test bellview/retell/*.test.mjs && node bellview/retell/schema-check.mjs && node bellview/retell/openapi-check.mjs",
+    "retell:deploy": "npm run retell:check && node --use-env-proxy bellview/retell/deploy.mjs",
+    "retell:simulate": "npm run retell:check && node --use-env-proxy bellview/retell/simulate.mjs",
+    "retell:plan": "node bellview/retell/plan.mjs",
+    "retell:sync-existing": "node --use-env-proxy bellview/retell/sync-existing.mjs",
+    "retell:sync-unified": "node --use-env-proxy bellview/retell/unified-sales-sync.mjs",
+    "retell:rollback": "npm run retell:check && node --use-env-proxy bellview/retell/rollback.mjs",
+    "retell:native-test": "node --use-env-proxy bellview/retell/native-tests.mjs",
+    "retell:offline": "node --import ./bellview/retell/offline-network-guard.mjs --test bellview/retell/*.test.mjs && node bellview/retell/schema-check.mjs && node --import ./bellview/retell/offline-network-guard.mjs bellview/retell/openapi-check.mjs && node bellview/retell/offline-review.mjs",
+    "retell:local-pilot": "node bellview/retell/local-model.mjs",
+    "retell:local-extended": "node bellview/retell/local-model.mjs --extended",
+    "retell:local-compare": "node bellview/retell/local-comparison.mjs",
+    "retell:local-offers": "node bellview/retell/local-offers.mjs",
+    "retell:local-shared": "node bellview/retell/local-shared.mjs",
+    "retell:local-shared-controls": "node bellview/retell/local-shared.mjs --controls",
+    "retell:local-qualification": "node bellview/retell/local-shared.mjs --qualification",
+    "retell:local-support": "node bellview/retell/local-support.mjs",
+    "retell:local-readiness": "node bellview/retell/local-readiness.mjs",
+    "retell:local-opening": "node bellview/retell/local-opening.mjs"
+  },
+  "devDependencies": {
+    "ajv": "8.17.1",
+    "ajv-draft-04": "1.0.0",
+    "retell-sdk": "6.2.25"
   }
 }

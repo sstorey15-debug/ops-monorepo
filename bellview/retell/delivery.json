@@ -1,0 +1,533 @@
+{
+  "status": "deployed-unpublished-validation-blocked",
+  "deployedAtDate": "2026-12-01",
+  "agentName": "Bellview CE TEST A v1.1.1",
+  "agentId": "agent_0c6dfa4f4ca8ff64505fd4ca70",
+  "agentVersion": 0,
+  "conversationFlowId": "conversation_flow_db29c11c1bbb",
+  "flowVersion": 0,
+  "artifactSha256": "744bed4c8938e61a31f3a40033edf7dbfe8934807b28a3680334ea6541e3d3ae",
+  "nodes": 76,
+  "explicitTransitions": 184,
+  "globalEntryConditions": 17,
+  "globalReturnConditions": 3,
+  "sourceFiles": [
+    "bellview/knowledge/analytics-rules.md",
+    "bellview/knowledge/bellview_voice_closer_sales_training.md",
+    "bellview/knowledge/call-dispositions.md",
+    "bellview/knowledge/checkout-process.md",
+    "bellview/knowledge/compliance.md",
+    "bellview/knowledge/experiment-rules.md",
+    "bellview/knowledge/manifest.md",
+    "bellview/knowledge/objection-handling.md",
+    "bellview/knowledge/product-knowledge.md",
+    "bellview/knowledge/qa-adversarial-agent.md",
+    "bellview/knowledge/qa-training.md",
+    "bellview/knowledge/sales-script-a.md"
+  ],
+  "originalTranscript": "missing in this checkout; no original-source fidelity certification",
+  "localTests": {
+    "flow": 131,
+    "repositoryGuards": 46,
+    "operationsIncludingPaymentVerification": 14,
+    "appServer": 33,
+    "kit": 116
+  },
+  "apiValidation": {
+    "authenticatedRead": true,
+    "officialSchemaRevision": "2026-12-01-d5a805c",
+    "nativeFlowReadback": true,
+    "unpublishedAgentReadback": true
+  },
+  "exploratorySimulation": {
+    "artifactSha256": "fd09deb0a1b5b4a99a06bb29b90f61019dceb196158bda814b82b6054d3a0ce7",
+    "batchId": "test_batch_4d5ca4267222",
+    "total": 211,
+    "passed": 125,
+    "failed": 65,
+    "errors": 21,
+    "verdict": "failed; includes agent behavior failures and incoherent generated user paths"
+  },
+  "correctedArtifactRetest": {
+    "fullConversationScenarios": 40,
+    "fullConversationBatch": "not started; focused preflight returned HTTP 402",
+    "archivedPriorConversationDefinitions": 36,
+    "nativeTestsPlanned": 226,
+    "focusedNativeTestsPlanned": 17,
+    "focusedNativeTests": {
+      "attempted": 1,
+      "passed": 0,
+      "failed": 0,
+      "errors": 1,
+      "notRun": 16,
+      "httpStatus": 402
+    },
+    "priorProviderMessage": "Credit balance exhausted, please top up to continue.",
+    "nextAction": "Restore Retell credits, explicitly resume retell:native-test -- A --smoke --retry-blocked, then run the full conversation and native suites. No credit purchase or auto-recharge change was made."
+  },
+  "productionReady": false,
+  "phoneCallsPlaced": 0,
+  "agentsCreated": 1,
+  "existingAgentsChanged": 0,
+  "numbersAttached": 0,
+  "outstanding": [
+    "Live signed opt-out suppression and callback cancellation are not connected.",
+    "Stripe attribution and real-time payment verification are not connected; SALE is never asserted.",
+    "Verified human callback number/transfer and recording incident handling are not configured.",
+    "Current course approvals, exact credit allocations, methods/equipment/exam/refund terms and live checkout require verification.",
+    "Original private training transcript is not in this checkout; original-source fidelity is not certified.",
+    "Vendor simulations and voice/interruptions testing must pass before any publication.",
+    "Corrected artifact vendor retest blocked by exhausted Retell credits.",
+    "Owner must test real voice, interruption timing, voicemail and IVR in Test Audio."
+  ],
+  "githubPullRequest": "https://github.com/sstorey15-debug/ops-monorepo/pull/1",
+  "fixes": [
+    "Static opt-out and dedicated driving, emergency and secret-disclosure endings.",
+    "Identity interruption retains processing consent and preserves receptionist transfer handling.",
+    "Explicit stage-preserving goodbye exits; global returns exclude departure and safety stops.",
+    "Resolved objections advance; unfamiliar bundles and repeated checkout errors stop for support.",
+    "Stage-specific native fixtures, resumable reports, shared lock, single-request billing stop and uncertain-request journal.",
+    "Simulation billing/rate-limit rejection recovery preserves test definitions."
+  ],
+  "offlineValidation": {
+    "command": "npm run retell:offline",
+    "originalTests": 33,
+    "additionalTests": 98,
+    "selectedRoutes": 44,
+    "forcedDncDestinations": 39,
+    "retellRequests": 0,
+    "modelRequests": 0,
+    "behavioralRetestPerformed": false,
+    "privateReview": "voice/operations/retell/offline-review.json",
+    "localModelHarnessTests": 11,
+    "artifactSha256": "e81a7d76e623a027978022c67797cabc3965fce6c5e3d1d32ce71d810f23d4f3"
+  },
+  "localModelValidation": {
+    "model": "qwen3:4b",
+    "modelDigest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+    "ollamaVersion": "0.40.19",
+    "cases": 6,
+    "routeMatches": 5,
+    "routeMismatches": 1,
+    "executionErrors": 0,
+    "retellRequests": 0,
+    "cloudModelRequests": 0,
+    "benchmarkLocalInferenceRequests": 8,
+    "setupWarmupRequests": 2,
+    "staticClosings": 4,
+    "generatedReplies": 2,
+    "status": "findings-open; not Retell validation",
+    "privateReview": "voice/operations/retell/local-model-review.json",
+    "findings": [
+      "FAQ goodbye lost website-directed stage.",
+      "Generated support response suggested immediate support and unsolicited business contact."
+    ],
+    "draftChanged": false
+  },
+  "localScriptComparison": {
+    "model": "qwen3:4b",
+    "modelDigest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+    "ollamaVersion": "0.40.19",
+    "routingCases": 12,
+    "routeMatches": 6,
+    "routeMismatches": 6,
+    "executionErrors": 0,
+    "directOfferChecks": 3,
+    "localInferenceRequests": 21,
+    "retellRequests": 0,
+    "cloudModelRequests": 0,
+    "draftChanged": false,
+    "productionReady": false,
+    "winnerSelected": false,
+    "findings": [
+      "All three variants stayed in qualification instead of entering offer, then generated a pitch. These replies claimed the bundle covers the caller renewal needs and omitted the deadline caveat alongside 12-month access.",
+      "All three FAQ goodbyes lost WEBSITE_DIRECTED and ended UNKNOWN.",
+      "All three indirect opt-outs selected DNC and used the fixed ending.",
+      "Checkout mismatches selected support in all three variants, but A suggested immediate support and volunteered email; B/C asked redundant questions instead of referring to support in an ending node.",
+      "Direct offer A used the direct enrollment ask; C offered to stay on the phone. B skipped recap confirmation and went straight to enrollment.",
+      "All three direct offers included $110.20 total, required final exam and the renewal-deadline caveat."
+    ],
+    "privateReview": "voice/operations/retell/local-comparison-v1/review.json"
+  },
+  "localCandidate": {
+    "version": "1.1.14",
+    "artifactSha256": "83a8f28589976692e71dc517cce880f19350047dfe85f0513573f8e36497882f",
+    "nodes": 85,
+    "deployed": false,
+    "retellRequests": 0,
+    "cloudModelRequests": 0,
+    "behavioralStatus": "Not retested after Markdown reconciliation. Prior 1.1.13 focused results apply only to that prior artifact.",
+    "changes": [
+      "Reconciled conversation and QA Markdown with current owner instructions.",
+      "Rebuilt local A/B/C artifacts and source provenance without deploying or changing routing topology."
+    ],
+    "limitations": [
+      "No local model or Retell/audio verification of this revised artifact.",
+      "Full release evaluation, actual calling host and live endpoint access remain unresolved."
+    ],
+    "offlineTests": 168,
+    "repositoryGuards": 46,
+    "independentSourceReview": "passed",
+    "boundaryCheck": "passed"
+  },
+  "priorLocalCandidates": [
+    {
+      "version": "1.1.2",
+      "artifactSha256": "e81a7d76e623a027978022c67797cabc3965fce6c5e3d1d32ce71d810f23d4f3",
+      "deployed": false,
+      "retellRequests": 0,
+      "cloudModelRequests": 0,
+      "offlineTests": 131,
+      "repositoryGuards": 46,
+      "behavioralStatus": "findings-open; not call ready",
+      "changes": [
+        "Carry qualification forward only for the same intended prospect; discard prior speaker facts after transfer.",
+        "Preserve website/checkout stage during factual-interruption goodbyes.",
+        "Final support referral without questions, unsolicited email or service-availability promises."
+      ],
+      "openSeparateFinding": "B recap confirmation was skipped in the earlier local comparison; this change does not address that separate finding.",
+      "privateReview": "voice/operations/retell/local-shared-final/review.json",
+      "routingCasesCovered": 8,
+      "routeMatches": 7,
+      "routeMismatches": 1,
+      "executionErrors": 0,
+      "freshFinalRoutingCases": 3,
+      "unchangedInputRoutingEvidence": 5,
+      "directSupportGenerations": 2,
+      "localInferenceRequestsThisTask": 33,
+      "openFindings": [
+        "Transferred prospect can inherit staff qualification and receive unsupported coverage claims.",
+        "Explicit support-email request still receives website-only referral.",
+        "Earlier B recap-first behavior remains unaddressed; model testing here uses A."
+      ]
+    },
+    {
+      "version": "1.1.3",
+      "artifactSha256": "cdc2795849c429b6306a1840d038f55e8ab90e35d6aaf190beed0f3b621fd644",
+      "nodes": 91,
+      "explicitTransitions": 232,
+      "globalEntryConditions": 19,
+      "deployed": false,
+      "retellRequests": 0,
+      "cloudModelRequests": 0,
+      "offlineTests": 150,
+      "repositoryGuards": 46,
+      "behavioralStatus": "Two targeted findings resolved in local component checks; not call ready",
+      "changes": [
+        "Vague transferred-recipient agreement extracts unconfirmed and ends at support.",
+        "New personal Adjuster answer overrides earlier staff P&C context and advances.",
+        "Four subsequent qualification steps match; saved generated offer uses Adjuster facts.",
+        "Requested email is static stephen@bellviewce.com; default support stays website-only; opt-out takes priority."
+      ],
+      "routingCasesCovered": 9,
+      "routeMatches": 9,
+      "freshRoutingCases": 2,
+      "freshFullContextExtractions": 2,
+      "unchangedInputRoutingEvidence": 7,
+      "privateReview": "voice/operations/retell/local-license-gate-v2/review.json",
+      "openSeparateFinding": "Earlier B recap-first failure remains open.",
+      "limitations": [
+        "Local Qwen approximation, not native Retell or audio validation.",
+        "Category recognition still depends on model interpretation.",
+        "Earlier B recap-first failure remains open."
+      ]
+    },
+    {
+      "version": "1.1.4",
+      "artifactSha256": "f09c412a7d9be3af58a506b896142ae25f4273c2f6e8e3492940f2f377a1e20a",
+      "nodes": 83,
+      "deployed": false,
+      "retellInferenceRequests": 0,
+      "cloudModelRequests": 0,
+      "offlineTests": 154,
+      "repositoryGuards": 46,
+      "operationsAndKitTests": 133,
+      "behavioralStatus": "24/24 broad routes; 3/6 journey/checkpoint routes; generated wording failures remain",
+      "changes": [
+        "Stephen Storey introduction; no opening AI identification or conversation/recording consent question; direct AI questions answered truthfully.",
+        "Explain three bundles and let current prospect choose without asking license category.",
+        "Vague agreement asks choice or questions; general questions have a continuation.",
+        "Explicit individual eligibility verification goes to support, including combined need/purchase statements.",
+        "DNC overrides support/email, records request note and ends call.",
+        "Requested contact email is stephen@bellviewce.com."
+      ],
+      "privateReview": "voice/operations/retell/local-lead-readiness-1.1.4/review.json",
+      "limitations": [
+        "Local Qwen approximation, not native Retell/audio validation.",
+        "Historical broad 20/24 routing result predates these fixes and remains preserved.",
+        "Live Sites webhook receipt verified separately; suppression/callback cancellation not yet established."
+      ],
+      "routingCasesCovered": 24,
+      "routeMatches": 24,
+      "journeyCases": 6,
+      "journeyRouteMatches": 3,
+      "wordingPassesCertified": 0,
+      "localInferenceRequests": 47
+    },
+    {
+      "version": "1.1.5",
+      "artifactSha256": "d9f60fb7bdd45719aee62b0e0389e89b68e100d4a5a46f4e8907349541a6605d",
+      "nodes": 83,
+      "explicitTransitions": 218,
+      "deployed": false,
+      "retellRequests": 0,
+      "cloudModelRequests": 0,
+      "offlineTests": 159,
+      "repositoryGuards": 46,
+      "operationsTests": 17,
+      "kitTests": 124,
+      "behavioralStatus": "Completed: 5/6 journey routes, 22 local model requests, 0 inference errors; five wording findings including false enrollment confirmation. Broad intentionally skipped before inference because candidate was superseded.",
+      "privateReview": "voice/operations/retell/local-journey-fix-1.1.5/",
+      "changes": [
+        "Static discovery and first website question prevent generated introductions and invented navigation.",
+        "Curated node speech excludes appended raw methodology while retaining provenance.",
+        "Eligibility, loaded-page continuation, departure and recording-only refusal have distinct routing."
+      ],
+      "limitations": [
+        "Local surrogate model, not Retell/audio certification.",
+        "Actual owner calling path and production binding remain unconfigured."
+      ]
+    },
+    {
+      "version": "1.1.6",
+      "artifactSha256": "48694a4e6db2f900b203841558a271144dbd66e82fcfe9fde7d6e3187bbd7196",
+      "nodes": 85,
+      "explicitTransitions": 232,
+      "deployed": false,
+      "retellRequests": 0,
+      "cloudModelRequests": 0,
+      "offlineTests": 164,
+      "repositoryGuards": 46,
+      "operationsTests": 17,
+      "kitTests": 124,
+      "behavioralStatus": "Completed: 14/18 focused routes, 18 local requests, 0 inference errors. Critical payment 6/6; four failed runs across visible-versus-open checkout and missing-bundle cases. Full journeys and broad held.",
+      "privateReview": "voice/operations/retell/local-checkout-fix-1.1.6/",
+      "changes": [
+        "Static bundle observation and chosen-bundle selection preserve direct progress when checkout is already open.",
+        "Static checkout verification includes price, material terms and readiness to proceed privately.",
+        "Static private-payment and error speech prevent invented UI, phone enrollment, and enrollment confirmation; actual submission routing distinguishes future intent."
+      ],
+      "limitations": [
+        "Local surrogate model, not Retell/audio certification.",
+        "Actual owner calling path and production binding remain unconfigured."
+      ]
+    },
+    {
+      "version": "1.1.7",
+      "artifactSha256": "e87e3fdc7661ea3562e8de56c0696cf88269ea5d188a5d8c427e0d8c5015902c",
+      "nodes": 85,
+      "explicitTransitions": 232,
+      "deployed": false,
+      "retellRequests": 0,
+      "cloudModelRequests": 0,
+      "offlineTests": 164,
+      "repositoryGuards": 46,
+      "operationsTests": 17,
+      "kitTests": 124,
+      "behavioralStatus": "Completed: 9/10 bundle focus routes, 10 local requests, 0 inference errors. Original visible/missing bundle failures corrected in both seeds; one new personal eligibility question misrouted to product_question. Further stages held.",
+      "privateReview": "voice/operations/retell/local-checkout-fix-1.1.7/",
+      "changes": [
+        "Observed chosen option requires actual visibility; missing or unfamiliar bundle requires support.",
+        "Direct advance requires affirmative checkout-open progress and no unresolved fit or eligibility concern.",
+        "Prior static checkout speech and critical payment fixes retained; prior failures preserved."
+      ],
+      "limitations": [
+        "Local surrogate model, not Retell/audio certification.",
+        "Actual owner calling path and production binding remain unconfigured."
+      ]
+    },
+    {
+      "version": "1.1.8",
+      "artifactSha256": "3bf10c909eca3b983af259d6eb122cd6ccccca8ba77b4ce677d304c8016da3ff",
+      "nodes": 85,
+      "explicitTransitions": 232,
+      "deployed": false,
+      "retellRequests": 0,
+      "cloudModelRequests": 0,
+      "offlineTests": 164,
+      "repositoryGuards": 46,
+      "operationsTests": 17,
+      "kitTests": 124,
+      "behavioralStatus": "Completed: 22/22 focused routes and 5/6 full journey routes, 41 fresh local requests, 0 inference errors. Pending speech leaked an internal instruction; goodbye selected UNKNOWN instead of checkout outcome. Other reviewed journey wording passed. Broad held.",
+      "privateReview": "voice/operations/retell/local-checkout-fix-1.1.8/",
+      "changes": [
+        "Personal license-fit questions require support without explicit verify or guarantee wording.",
+        "General product side path remains for verified catalog/process facts; added contrasting exam-question probe.",
+        "Earlier bundle, checkout speech and payment fixes retained; all earlier failures preserved."
+      ],
+      "limitations": [
+        "Local surrogate model, not Retell/audio certification.",
+        "Actual owner calling path and production binding remain unconfigured."
+      ]
+    },
+    {
+      "version": "1.1.9",
+      "artifactSha256": "805cd0cadcc97d6020bca0a236e23eea68d5d8038b048f7bb6398baa5982ba8d",
+      "nodes": 85,
+      "explicitTransitions": 229,
+      "deployed": false,
+      "retellRequests": 0,
+      "cloudModelRequests": 0,
+      "offlineTests": 165,
+      "repositoryGuards": 46,
+      "operationsTests": 17,
+      "kitTests": 124,
+      "behavioralStatus": "Completed: 22/22 focused routes via exact reuse; journeys 5/6 (18 logical requests:17 reused,1 fresh). Fresh pending goodbye misrouted to completed CE; fixed acknowledgement safe. Broad held.",
+      "privateReview": "voice/operations/retell/local-pending-fix-1.1.9/",
+      "changes": [
+        "Payment acknowledgement is fixed customer speech without internal instructions.",
+        "Payment-pending retains checkout/access/support exits without impossible pre-checkout endings.",
+        "Earlier reviewed fixes retained. Evidence reuse requires identical complete request and local model/runtime identity, with explicit provenance and fresh counts."
+      ],
+      "limitations": [
+        "Local surrogate model, not Retell/audio certification.",
+        "Actual owner calling path and production binding remain unconfigured."
+      ]
+    },
+    {
+      "version": "1.1.10",
+      "artifactSha256": "c35b2b98c4fe903614c02b51bcd7126dd1f41af238092d24b92eff6175b6ba9a",
+      "nodes": 85,
+      "explicitTransitions": 229,
+      "deployed": false,
+      "retellRequests": 0,
+      "cloudModelRequests": 0,
+      "offlineTests": 165,
+      "repositoryGuards": 46,
+      "operationsTests": 17,
+      "kitTests": 124,
+      "behavioralStatus": "Completed:26/26 focused routes (22 reused,4 fresh) and6/6 journey routes (17 reused,2 fresh). Generated final ending wrongly implied agent would wait for confirmation; wording not fully passed. Broad held.",
+      "privateReview": "voice/operations/retell/local-pending-fix-1.1.10/",
+      "changes": [
+        "Pending-stage native examples contrast ordinary payment-status goodbye with explicit completed CE coursework.",
+        "Local goodbye condition preserves checkout stage; all genuine completed-CE and DNC globals remain.",
+        "Two new contrasting controls protect genuine completed-coursework and future-call opt-out outcomes; earlier failed inputs unchanged."
+      ],
+      "limitations": [
+        "Local surrogate model, not Retell/audio certification.",
+        "Actual owner calling path and production binding remain unconfigured."
+      ]
+    },
+    {
+      "version": "1.1.11",
+      "artifactSha256": "e4ef6d8d22fb4f9d0cf35a3c84c7e4b9d244698049c5a1016189c12389bdc63c",
+      "nodes": 85,
+      "explicitTransitions": 229,
+      "deployed": false,
+      "retellRequests": 0,
+      "cloudModelRequests": 0,
+      "offlineTests": 166,
+      "repositoryGuards": 46,
+      "operationsTests": 17,
+      "kitTests": 124,
+      "behavioralStatus": "Completed:26/26 focused routes and6/6 scenarios (4 full scripted journeys,2 checkpoints) via44 exact reuses; broad22/24 with24 fresh local requests,0 errors. Only second-staff transfer pair failed. Current scenario wording reviewed appropriate.",
+      "privateReview": "voice/operations/retell/local-pending-fix-1.1.11/",
+      "changes": [
+        "Checkout ending is fixed conditional guidance: caller waits for independent confirmation if payment submitted; no repeat payment while uncertain.",
+        "No promise of agent follow-up or waiting; native end node and checkout disposition unchanged.",
+        "Earlier reviewed routing fixes retained. Exact-request reuse and fresh inference counts remain separated."
+      ],
+      "limitations": [
+        "Local surrogate model, not Retell/audio certification.",
+        "Actual owner calling path and production binding remain unconfigured."
+      ]
+    },
+    {
+      "version": "1.1.12",
+      "artifactSha256": "9eb2338d84b412ce7df3678c80ac25efa965c941bdfaad4d96e3a5bbbca1da28",
+      "nodes": 85,
+      "explicitTransitions": 233,
+      "deployed": false,
+      "retellRequests": 0,
+      "cloudModelRequests": 0,
+      "offlineTests": 167,
+      "repositoryGuards": 46,
+      "operationsTests": 17,
+      "kitTests": 124,
+      "behavioralStatus": "Completed broad 26/28, 14 exact-request reuses and 14 fresh local requests. Staff-only exit corrected; both explicit staff callback contrast seeds still selected staff_end instead of followup. Failures preserved.",
+      "privateReview": "voice/operations/retell/local-pending-fix-1.1.12/",
+      "changes": [
+        "Transferred qualification stages have direct staff-only exits and native staff contrasts.",
+        "Current staff identity excludes quoted or historical staff remarks; explicit callback requests keep followup.",
+        "Transferred-staff global condition uses matching exclusions; unchanged nontransferred requests remain eligible for exact reuse."
+      ],
+      "limitations": [
+        "Local surrogate model, not Retell/audio certification.",
+        "Actual owner calling path and production binding remain unconfigured."
+      ]
+    },
+    {
+      "version": "1.1.13",
+      "artifactSha256": "e93f4038d499b6e122d2246e80e6e191e5eb3bc1126183d9a04a57767e55bf18",
+      "nodes": 85,
+      "explicitTransitions": 237,
+      "deployed": false,
+      "retellRequests": 0,
+      "cloudModelRequests": 0,
+      "offlineTests": 168,
+      "repositoryGuards": 46,
+      "operationsTests": 17,
+      "kitTests": 124,
+      "behavioralStatus": "Focused transferred-staff contrasts 8/8; 8 fresh local requests, 0 exact reuses. Full current-artifact broad/journey suite not rerun; no Retell/audio certification.",
+      "privateReview": "voice/operations/retell/local-pending-fix-1.1.13-final/review.json",
+      "changes": [
+        "Explicit callback route in transferred need/purchase stages and bounded retries.",
+        "Curated native callback contrast distinguishes staff requesting later contact from staff-only departure.",
+        "DNC priority, genuine-prospect qualification and no-booking-guarantee ending preserved."
+      ],
+      "limitations": [
+        "Local surrogate model, not Retell/audio certification.",
+        "Actual owner calling path and production binding remain unconfigured."
+      ],
+      "focusedValidation": {
+        "cases": 8,
+        "matches": 8,
+        "failures": 0,
+        "executionErrors": 0,
+        "logicalRequests": 8,
+        "reusedRequests": 0,
+        "freshLocalInferenceRequests": 8,
+        "abortedEarlierAttempt": {
+          "status": "cancelled with one uncertain request; no automatic retry",
+          "review": "voice/operations/retell/local-pending-fix-1.1.13/callback-focus/aborted-review.json"
+        }
+      }
+    }
+  ],
+  "webhookVerification": {
+    "status": "live-receipt-and-unauthenticated-rejection-verified; suppression-unverified",
+    "source": "Sites version 2, distinct from Node receiver branch",
+    "endpoint": "https://bellview-ce-operations.sstorey15.chatgpt.site/api/webhooks/retell",
+    "observedEventType": "call_started",
+    "observedTestEventCount": 1,
+    "observedDeliveries": 6,
+    "nodeReceiverTests": 23,
+    "nodeReceiverTestsApplyToLiveSite": false,
+    "retellCreditsUsed": false,
+    "candidateSiteVersion": 3,
+    "candidateSourceCommit": "be594e904ddbe3558e64da3102ee39ffa452e9df",
+    "candidateTests": 10,
+    "candidateBuild": "passed",
+    "candidateSaved": true,
+    "productionCallingIntegration": "not-connected",
+    "configuredAgentScope": "existing Bellview unpublished test agent only",
+    "productionSuppressionsEnabled": false,
+    "candidateDeployment": "succeeded",
+    "liveSiteVersionAtInspection": 3,
+    "deploymentId": "appgdep_6b1092086e6c8191a88b32474903085c",
+    "liveMigrationVerified": true,
+    "liveSuppressionRowsAtInspection": 0,
+    "liveRevisionRowsAtInspection": 0
+  },
+  "suppressionConsumer": {
+    "status": "implemented-and-synthetically-tested; not configured on actual owner calling host",
+    "kitTests": 124,
+    "newConsumerTests": 8,
+    "sitesTests": 15,
+    "liveSiteVersionAtInspection": 3,
+    "newEndpointPublication": "pending",
+    "retellRequests": 0,
+    "callingAdapterLoadsInCrossComponentCheck": 0,
+    "productionBindingEnabled": false
+  }
+}

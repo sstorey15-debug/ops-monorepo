@@ -9,3 +9,5 @@ batches/
 !*.example*
 !fixtures/
 !fixtures/**
+# Private Bellview operational data and imports.
+operations/

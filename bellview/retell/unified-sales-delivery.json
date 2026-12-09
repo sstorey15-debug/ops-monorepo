@@ -1,0 +1,237 @@
+{
+  "verifiedAt": "2026-12-09T16:51:00.808Z",
+  "sourceCommit": "67dbea74a022e98c24c166fb6723e5ff8022da5e",
+  "compilerVersion": "1.2.3",
+  "variant": "A",
+  "artifactSha256": "eb736cb38ab26a7d7ad4d434986ee782ef977bd5d0cc2f885333b06a2e03526f",
+  "globalPrompt": {
+    "previousCharacters": 28905,
+    "characters": 3483,
+    "sha256": "db9b70e81c42e4c26a54a091f9235c102abb904f64958f9f35d74b53e8f3466b"
+  },
+  "structure": {
+    "nodes": 98,
+    "edges": 352,
+    "globalNodes": 21
+  },
+  "agents": [
+    {
+      "name": "Stebo",
+      "agentId": "agent_e014503c073adb424a49599e64",
+      "flowId": "conversation_flow_eae5e2ca8215",
+      "agentVersion": 2,
+      "flowVersion": 2,
+      "isPublished": true,
+      "responseEngine": {
+        "conversation_flow_id": "conversation_flow_eae5e2ca8215",
+        "type": "conversation-flow",
+        "version": 2
+      },
+      "nodeCount": 98,
+      "subagentCount": 0,
+      "globalPromptSha256": "db9b70e81c42e4c26a54a091f9235c102abb904f64958f9f35d74b53e8f3466b",
+      "spokenName": "Stephen Storey",
+      "automatedIdentity": true
+    },
+    {
+      "name": "Estefano",
+      "agentId": "agent_3b2b51eaf0cdcd276e87592d1c",
+      "flowId": "conversation_flow_e2fa2781cdb0",
+      "agentVersion": 1,
+      "flowVersion": 1,
+      "isPublished": true,
+      "responseEngine": {
+        "conversation_flow_id": "conversation_flow_e2fa2781cdb0",
+        "type": "conversation-flow",
+        "version": 1
+      },
+      "nodeCount": 98,
+      "subagentCount": 0,
+      "globalPromptSha256": "db9b70e81c42e4c26a54a091f9235c102abb904f64958f9f35d74b53e8f3466b",
+      "spokenName": "Stephen Storey",
+      "automatedIdentity": true
+    },
+    {
+      "name": "Steph",
+      "agentId": "agent_dde6287cc0fe2fe1c9bacbcfdd",
+      "flowId": "conversation_flow_d26023343d74",
+      "agentVersion": 1,
+      "flowVersion": 1,
+      "isPublished": true,
+      "responseEngine": {
+        "conversation_flow_id": "conversation_flow_d26023343d74",
+        "type": "conversation-flow",
+        "version": 1
+      },
+      "nodeCount": 98,
+      "subagentCount": 0,
+      "globalPromptSha256": "db9b70e81c42e4c26a54a091f9235c102abb904f64958f9f35d74b53e8f3466b",
+      "spokenName": "Stephen Storey",
+      "automatedIdentity": true
+    },
+    {
+      "name": "Stee",
+      "agentId": "agent_0c6dfa4f4ca8ff64505fd4ca70",
+      "flowId": "conversation_flow_5ea8e143414f",
+      "agentVersion": 2,
+      "flowVersion": 2,
+      "isPublished": true,
+      "responseEngine": {
+        "conversation_flow_id": "conversation_flow_5ea8e143414f",
+        "type": "conversation-flow",
+        "version": 2
+      },
+      "nodeCount": 98,
+      "subagentCount": 0,
+      "globalPromptSha256": "db9b70e81c42e4c26a54a091f9235c102abb904f64958f9f35d74b53e8f3466b",
+      "spokenName": "Stephen Storey",
+      "automatedIdentity": true
+    }
+  ],
+  "apiResults": [
+    {
+      "agentId": "agent_e014503c073adb424a49599e64",
+      "version": 2,
+      "operation": "clear-existing-examples",
+      "status": "verified",
+      "httpStatus": 200
+    },
+    {
+      "agentId": "agent_e014503c073adb424a49599e64",
+      "version": 2,
+      "operation": "install-common-architecture",
+      "status": "verified",
+      "httpStatus": 200
+    },
+    {
+      "agentId": "agent_e014503c073adb424a49599e64",
+      "version": 2,
+      "operation": "attach-reviewed-examples",
+      "status": "verified",
+      "httpStatus": 200
+    },
+    {
+      "agentId": "agent_3b2b51eaf0cdcd276e87592d1c",
+      "version": 1,
+      "operation": "clear-existing-examples",
+      "status": "verified",
+      "httpStatus": 200
+    },
+    {
+      "agentId": "agent_3b2b51eaf0cdcd276e87592d1c",
+      "version": 1,
+      "operation": "install-common-architecture",
+      "status": "verified",
+      "httpStatus": 200
+    },
+    {
+      "agentId": "agent_3b2b51eaf0cdcd276e87592d1c",
+      "version": 1,
+      "operation": "attach-reviewed-examples",
+      "status": "verified",
+      "httpStatus": 200
+    },
+    {
+      "agentId": "agent_3b2b51eaf0cdcd276e87592d1c",
+      "version": 1,
+      "operation": "neutralize-existing-objections-description",
+      "status": "verified",
+      "httpStatus": 200
+    },
+    {
+      "agentId": "agent_dde6287cc0fe2fe1c9bacbcfdd",
+      "version": 1,
+      "operation": "clear-existing-examples",
+      "status": "verified",
+      "httpStatus": 200
+    },
+    {
+      "agentId": "agent_dde6287cc0fe2fe1c9bacbcfdd",
+      "version": 1,
+      "operation": "install-common-architecture",
+      "status": "verified",
+      "httpStatus": 200
+    },
+    {
+      "agentId": "agent_dde6287cc0fe2fe1c9bacbcfdd",
+      "version": 1,
+      "operation": "attach-reviewed-examples",
+      "status": "verified",
+      "httpStatus": 200
+    },
+    {
+      "agentId": "agent_dde6287cc0fe2fe1c9bacbcfdd",
+      "version": 1,
+      "operation": "neutralize-existing-objections-description",
+      "status": "verified",
+      "httpStatus": 200
+    },
+    {
+      "agentId": "agent_0c6dfa4f4ca8ff64505fd4ca70",
+      "version": 2,
+      "operation": "clear-existing-examples",
+      "status": "verified",
+      "httpStatus": 200
+    },
+    {
+      "agentId": "agent_0c6dfa4f4ca8ff64505fd4ca70",
+      "version": 2,
+      "operation": "install-common-architecture",
+      "status": "verified",
+      "httpStatus": 200
+    },
+    {
+      "agentId": "agent_0c6dfa4f4ca8ff64505fd4ca70",
+      "version": 2,
+      "operation": "attach-reviewed-examples",
+      "status": "verified",
+      "httpStatus": 200
+    },
+    {
+      "agentId": "agent_0c6dfa4f4ca8ff64505fd4ca70",
+      "version": 2,
+      "operation": "neutralize-existing-objections-description",
+      "status": "verified",
+      "httpStatus": 200
+    },
+    {
+      "agentId": "agent_e014503c073adb424a49599e64",
+      "version": 2,
+      "operation": "publish-reviewed-version",
+      "status": "verified",
+      "httpStatus": 200
+    },
+    {
+      "agentId": "agent_3b2b51eaf0cdcd276e87592d1c",
+      "version": 1,
+      "operation": "publish-reviewed-version",
+      "status": "verified",
+      "httpStatus": 200
+    },
+    {
+      "agentId": "agent_dde6287cc0fe2fe1c9bacbcfdd",
+      "version": 1,
+      "operation": "publish-reviewed-version",
+      "status": "verified",
+      "httpStatus": 200
+    },
+    {
+      "agentId": "agent_0c6dfa4f4ca8ff64505fd4ca70",
+      "version": 2,
+      "operation": "publish-reviewed-version",
+      "status": "verified-by-readback",
+      "httpStatus": null
+    }
+  ],
+  "preserved": {
+    "voices": true,
+    "phoneConfigurations": 6,
+    "webhooks": true,
+    "modelsAndTools": true,
+    "rootTags": true,
+    "historicalVersions": 6,
+    "analytics": "Existing fields preserved; three retired provider-specific objection descriptions neutralized."
+  },
+  "callsPlaced": 0,
+  "paidTestsRun": false
+}

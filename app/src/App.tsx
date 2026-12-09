@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
   Bot,
+  BarChart3,
   CheckSquare,
   FileText,
   Info,
@@ -28,11 +29,14 @@ import { ValidatorView } from "./components/views/ValidatorView.tsx";
 import { AuditView } from "./components/views/AuditView.tsx";
 import { GatesView } from "./components/views/GatesView.tsx";
 
+import { BellviewView } from "./components/views/BellviewView.tsx";
+
 const NAV_ITEMS: Array<{
   id: NavSection;
   label: string;
   icon: typeof Bot;
 }> = [
+  { id: "bellview", label: "Sales Performance", icon: BarChart3 },
   { id: "agents", label: "Agents", icon: Bot },
   { id: "scripts", label: "Scripts", icon: FileText },
   { id: "batches", label: "Staged Batches", icon: Layers },
@@ -414,6 +418,8 @@ export default function App() {
         )}
 
         <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-6xl w-full mx-auto">
+          {activeView === "bellview" && <BellviewView />}
+
           {activeView === "agents" && (
             <AgentsView
               loading={agentsLoading}

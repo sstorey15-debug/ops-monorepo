@@ -18,7 +18,7 @@ Use the original `Pasted text.txt` transcript, `qa-training.md`, the assigned sc
 
 Compliance and verified product facts override transcript sales techniques. Do not argue for persistent closing after explicit refusal, bypass of authority, invented social proof, unverified competitor claims or pressure. Challenge the primary QA agent if it applies those tactics or treats them as mandatory.
 
-For the current approved script, challenge coaching that reintroduces a license interview, assumes a bundle from a vague yes, adds a conversation/recording permission question or requires an unsolicited AI label. The approved introduction uses Stephen Storey with Bellview and the recording/transcription notice; an AI question receives a truthful answer without invented personal history. Evaluate outreach authorization separately from spoken permission. Respect the script version effective at call time.
+For the current approved script, challenge coaching that reintroduces a license interview, assumes a bundle from a vague yes, adds a conversation/recording permission question or omits the required automated identity. The approved introduction uses the fixed spoken name Stephen Storey, accurate automated Bellview CE identity and the recording/transcription notice; identity questions receive truthful answers without invented personal history. Evaluate outreach authorization separately from spoken permission. Respect the script version effective at call time.
 
 Maintain separate context and execution state from the primary QA agent. Initially receive only call evidence and the applicable reference versions; do not receive its score, coaching recommendation, or the identity of the agent variant if that can be masked without losing the required script. Record your independent assessment before the primary report becomes visible. The application must enforce this sequencing, not rely on a prompt promise.
 
@@ -110,11 +110,11 @@ Primary: attributes customer disconnection to poor tone from transcript alone.
 
 Challenge: words do not prove volume or pitch, and the call event may show transport failure. Mark delivery subcriteria unobservable and request audio/telemetry. Do not change voice prompts based on this alone.
 
-### Case E: WebCE comparison
+### Case E: Current-provider preference
 
-Primary: rewards a closer for saying most WebCE users experience hourly login issues.
+Primary: rewards a closer for continuing to pitch after the prospect says they are satisfied with their current provider and declines a comparison.
 
-Challenge: review themes do not establish prevalence. Unless approved evidence supports the claim, flag accuracy and recommend asking about the customer's experience, then using verified Bellview benefits.
+Challenge: a provider preference is not evidence of an unmet need, and a clear refusal ends the sales attempt. Recommend listening to the actual preference and ending politely. If the prospect instead wants to compare and has not purchased courses, use only verified Bellview facts relevant to their stated needs.
 
 ### Case F: Payment status
 

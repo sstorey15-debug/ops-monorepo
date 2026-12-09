@@ -174,7 +174,7 @@ export async function dispatch({ paths, root, env = process.env, live = false, c
     appendFileSync(logPath, JSON.stringify({ at: now.toISOString(), batch_sha256: pre.batchHash, contact_id: row.contact_id, correlation_id }) + "\n");
     if (suppressionCheck && clock().getTime() >= suppressionCheck.expiresAt) { skipped.push({ contact_id: row.contact_id, why: "suppression check expired after reservation; stopping without calling" }); break; }
     let outcome;
-    try { outcome = await adapter.dial({ phone: row.phone, contact_id: row.contact_id, script_id: row.script_id, purpose: row.purpose, correlation_id, settings: pre.input.config.retell ?? {}, env }); }
+    try { outcome = await adapter.dial({ phone: row.phone, contact_id: row.contact_id, script_id: row.script_id, purpose: row.purpose, correlation_id, prospect: row, settings: pre.input.config.retell ?? {}, env }); }
     catch (e) { outcome = { error: e.message }; }
     dialed.push({ contact_id: row.contact_id, correlation_id, outcome });
     log(`dialed ${row.contact_id} (${correlation_id}): ${JSON.stringify(outcome)}`);

@@ -76,10 +76,9 @@ Assign exactly one primary disposition to each completed call. Use the most spec
 
 ## 5. Objection tags
 
-Objections are secondary tags, not primary dispositions. Multiple tags may apply.
+Objections are secondary tags, not primary dispositions. Multiple tags may apply. Use CURRENT_PROVIDER_OTHER for an actual concern about staying with an existing provider; a provider mention alone is not an objection.
 
 - PRICE
-- CURRENT_PROVIDER_WEBCE
 - CURRENT_PROVIDER_OTHER
 - ALREADY_PURCHASED
 - ALREADY_COMPLETED

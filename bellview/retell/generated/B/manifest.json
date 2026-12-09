@@ -1,20 +1,20 @@
 {
-  "version": "1.1.14",
+  "version": "1.2.3",
   "variant": "B",
   "scriptVersion": "BV-B-1",
   "hypothesis": "A brief confirmed recap before the offer may improve perceived relevance.",
   "sources": [
     {
       "file": "bellview/knowledge/analytics-rules.md",
-      "sha256": "79d4e79f0d8e9e992042b16a9a620e22a6a1caf7a3ac7b3902d732cef1517a6f"
+      "sha256": "c027e9bf4666614d736449fda6da48d5f69adb3a61055f578f60690fd36e101b"
     },
     {
       "file": "bellview/knowledge/bellview_voice_closer_sales_training.md",
-      "sha256": "e548424dd71e5271b006cf41924d2a5ad597a45cdc7f003cc7136902de0b01b8"
+      "sha256": "f3291ff313cfaab11b76682ececf3d7b171c0c8c70b587f92f3e0ed495c799e9"
     },
     {
       "file": "bellview/knowledge/call-dispositions.md",
-      "sha256": "88f179742fd8639373b930e5a0ccaa52487905f6929be4d7777c9f7dcd86a328"
+      "sha256": "3eebb7e42c7b0aa68a77949e64c9436bbac9c6cf3ec6c8bc2009db4b9cbaf044"
     },
     {
       "file": "bellview/knowledge/checkout-process.md",
@@ -22,7 +22,7 @@
     },
     {
       "file": "bellview/knowledge/compliance.md",
-      "sha256": "fa8ce0180204bab0a4938856b9daee6120a5071a4806c44ee10404179bfda988"
+      "sha256": "f1e87d6c944c6ca5a95e6599cb57cc5bc118019355bbf3b32b8c338140896bf4"
     },
     {
       "file": "bellview/knowledge/experiment-rules.md",
@@ -30,11 +30,15 @@
     },
     {
       "file": "bellview/knowledge/manifest.md",
-      "sha256": "7160546cc4f03d50683c43b5592922d0c6c91f8814e319343503c8972bfdd28e"
+      "sha256": "d4bdc8fb616ce29d0a0490b79b2fc09385952c6639afbea26c5b2c9f523e618e"
     },
     {
       "file": "bellview/knowledge/objection-handling.md",
-      "sha256": "2d5806b4d1e22a4dc75a18c10156610f34da593d1015e1587905dc997f2348e9"
+      "sha256": "d1479f190916cc601dee219ac11fcd48197587020ba3e829164c62fffc53a573"
+    },
+    {
+      "file": "bellview/knowledge/owner-sales-script-2026-12-08.md",
+      "sha256": "d5ed16fd5f5174905989c19f3aba09f28babb2c3288583d5f4e85367848078c9"
     },
     {
       "file": "bellview/knowledge/product-knowledge.md",
@@ -42,15 +46,15 @@
     },
     {
       "file": "bellview/knowledge/qa-adversarial-agent.md",
-      "sha256": "8778f17371d38f937e1843f3f5aa610515e68dadd4752da58fb6aa885571bb9a"
+      "sha256": "f829960777c029d9de9c752b0f85b2afd3f8d2ae9fd10596b2259730495f64a2"
     },
     {
       "file": "bellview/knowledge/qa-training.md",
-      "sha256": "e8cb89d93f4806e379c4a010bc6a4ac7f52f57c49132bd2f2a98a68e60d919cc"
+      "sha256": "351d74cb0b4afa9721c3a1a6866eaa90abc039130c787829bfcb401806b98a36"
     },
     {
       "file": "bellview/knowledge/sales-script-a.md",
-      "sha256": "025a229766469dfd67f38de2c240166407b4ee8aa86457e3819daa3495c650e2"
+      "sha256": "400de864cf799d6f010c3a74acd49b514ed17a8b5b8851c2f5e6be558fbb0a29"
     }
   ],
   "originalTranscript": {
@@ -58,20 +62,27 @@
     "expectedSha256": "4a65f9affde9a80f65d89e4ffa8161ed9e4d437510fe4cce16781dc40636b3ce"
   },
   "precedence": [
+    "current owner requirements: accurate automated identity, truthful backend operations, immediate opt-out",
     "compliance.md",
     "product-knowledge.md (owner correction: exam required)",
+    "owner-sales-script-2026-12-08.md (authoritative dialogue and tone; conflicting factual examples are source-only)",
     "manifest.md conflict resolutions",
     "assigned variant",
     "shared methodology"
   ],
-  "runtimeKnowledgeSha256": "55cfb5f5d83ff0a5571b967dba79a044414123be489bd9d047d163f6cca6fd24",
-  "draftCatalogSha256": "2bada2f36e0ae56dd4083b7e2a3cc0a96c20fab663cbb057ed13ada66dc72307",
+  "runtimeKnowledgeSha256": "7d78095d7e12fcb390ab68c49eae34c6a040b25859b26c48b9e177a32b0b8647",
+  "draftCatalogSha256": "125473ba1c1296bcd4c237a093e285cda00f8b56ddb3063ccc32cd1de3dde236",
   "nodeSources": {
     "opening": [
       {
+        "file": "owner-sales-script-2026-12-08.md",
+        "heading": "## Opening",
+        "sha256": "79552482930980caecd7f7e7899dea65904cd587640359945e974ab5f7e6fe69"
+      },
+      {
         "file": "bellview_voice_closer_sales_training.md",
         "heading": "### 3.1 Intro",
-        "sha256": "a37e0396ce2d21579a56c2c49043f4daeb179452cc342cfe32dbbaa58395d95b"
+        "sha256": "1e0203285d6d8e1da4e7b22885714b45682d457ad5c31a6f8174f557bd7d0747"
       },
       {
         "file": "compliance.md",
@@ -81,12 +92,22 @@
     ],
     "discovery": [
       {
+        "file": "owner-sales-script-2026-12-08.md",
+        "heading": "## Opening",
+        "sha256": "79552482930980caecd7f7e7899dea65904cd587640359945e974ab5f7e6fe69"
+      },
+      {
         "file": "bellview_voice_closer_sales_training.md",
         "heading": "### 3.2 Discovery (Disco)",
         "sha256": "f3b078260dbdcb33ae3d8575970836cdea8d9a6ecee650c2b4e523ddf77e1ac1"
       }
     ],
     "qualification": [
+      {
+        "file": "owner-sales-script-2026-12-08.md",
+        "heading": "## Opening",
+        "sha256": "79552482930980caecd7f7e7899dea65904cd587640359945e974ab5f7e6fe69"
+      },
       {
         "file": "bellview_voice_closer_sales_training.md",
         "heading": "### 3.2 Discovery (Disco)",
@@ -100,6 +121,11 @@
     ],
     "offer": [
       {
+        "file": "owner-sales-script-2026-12-08.md",
+        "heading": "## Opening",
+        "sha256": "79552482930980caecd7f7e7899dea65904cd587640359945e974ab5f7e6fe69"
+      },
+      {
         "file": "bellview_voice_closer_sales_training.md",
         "heading": "### 3.4 Bridge and pitch",
         "sha256": "9b9a806a2c91f633c10ea6f137492ba149bcea33959fb653fcad9fae1d09a191"
@@ -111,6 +137,11 @@
       }
     ],
     "purchase_ask": [
+      {
+        "file": "owner-sales-script-2026-12-08.md",
+        "heading": "## Close",
+        "sha256": "94e8e06ef7f9e2cd41e0b281ac2912c1fa2f302e9d4178a02b56cd947dbb0c81"
+      },
       {
         "file": "bellview_voice_closer_sales_training.md",
         "heading": "### 3.5 Direct close",
@@ -188,11 +219,71 @@
         "sha256": "e1e8555ac0b834c5756faf961f663a522fd1285275703695da6d8defe3d4562e"
       }
     ],
+    "interest_signal": [
+      {
+        "file": "owner-sales-script-2026-12-08.md",
+        "heading": "## Opening",
+        "sha256": "79552482930980caecd7f7e7899dea65904cd587640359945e974ab5f7e6fe69"
+      },
+      {
+        "file": "bellview_voice_closer_sales_training.md",
+        "heading": "### 3.2 Discovery (Disco)",
+        "sha256": "f3b078260dbdcb33ae3d8575970836cdea8d9a6ecee650c2b4e523ddf77e1ac1"
+      }
+    ],
+    "current_situation": [
+      {
+        "file": "bellview_voice_closer_sales_training.md",
+        "heading": "### 3.2 Discovery (Disco)",
+        "sha256": "f3b078260dbdcb33ae3d8575970836cdea8d9a6ecee650c2b4e523ddf77e1ac1"
+      }
+    ],
+    "pain_point": [
+      {
+        "file": "bellview_voice_closer_sales_training.md",
+        "heading": "### 3.2 Discovery (Disco)",
+        "sha256": "f3b078260dbdcb33ae3d8575970836cdea8d9a6ecee650c2b4e523ddf77e1ac1"
+      },
+      {
+        "file": "bellview_voice_closer_sales_training.md",
+        "heading": "### 3.4 Bridge and pitch",
+        "sha256": "9b9a806a2c91f633c10ea6f137492ba149bcea33959fb653fcad9fae1d09a191"
+      }
+    ],
+    "timeline": [
+      {
+        "file": "bellview_voice_closer_sales_training.md",
+        "heading": "### 3.2 Discovery (Disco)",
+        "sha256": "f3b078260dbdcb33ae3d8575970836cdea8d9a6ecee650c2b4e523ddf77e1ac1"
+      },
+      {
+        "file": "bellview_voice_closer_sales_training.md",
+        "heading": "### 3.3 Qualification: BANT",
+        "sha256": "6a8eb41ec5118183478b1e686a85877ad8c012dc51f778d53c6b5af0929a4721"
+      }
+    ],
+    "decision_maker": [
+      {
+        "file": "bellview_voice_closer_sales_training.md",
+        "heading": "### 3.3 Qualification: BANT",
+        "sha256": "6a8eb41ec5118183478b1e686a85877ad8c012dc51f778d53c6b5af0929a4721"
+      },
+      {
+        "file": "objection-handling.md",
+        "heading": "### 4.3 Decision-making authority",
+        "sha256": "c2f4c3c2f41c58d22acd49fd31f400abe032296a0d69c31a3b4fb00d718cfc1c"
+      }
+    ],
     "receptionist": [
+      {
+        "file": "owner-sales-script-2026-12-08.md",
+        "heading": "## When the receptionist answers",
+        "sha256": "ce1f9facf619fe60e93aad2846b7640c3af0f9489c5ebab8b1fafb3efbcf77dc"
+      },
       {
         "file": "bellview_voice_closer_sales_training.md",
         "heading": "### 3.1 Intro",
-        "sha256": "a37e0396ce2d21579a56c2c49043f4daeb179452cc342cfe32dbbaa58395d95b"
+        "sha256": "1e0203285d6d8e1da4e7b22885714b45682d457ad5c31a6f8174f557bd7d0747"
       },
       {
         "file": "compliance.md",
@@ -202,6 +293,11 @@
     ],
     "followup": [
       {
+        "file": "owner-sales-script-2026-12-08.md",
+        "heading": "## When the receptionist answers",
+        "sha256": "ce1f9facf619fe60e93aad2846b7640c3af0f9489c5ebab8b1fafb3efbcf77dc"
+      },
+      {
         "file": "objection-handling.md",
         "heading": "### 4.1 Time and availability",
         "sha256": "d256e5f8bd00c226a44b815f47888589c827fcc010a3444442a87e613bd64945"
@@ -210,6 +306,102 @@
         "file": "objection-handling.md",
         "heading": "### 4.3 Decision-making authority",
         "sha256": "c2f4c3c2f41c58d22acd49fd31f400abe032296a0d69c31a3b4fb00d718cfc1c"
+      }
+    ],
+    "receptionist_reason": [
+      {
+        "file": "owner-sales-script-2026-12-08.md",
+        "heading": "## When the receptionist answers",
+        "sha256": "ce1f9facf619fe60e93aad2846b7640c3af0f9489c5ebab8b1fafb3efbcf77dc"
+      },
+      {
+        "file": "compliance.md",
+        "heading": "## 4. Prospect qualification and checkout (BELLVIEW POLICY)",
+        "sha256": "aba0f1a28aed3c0a912c7852a4932ba749c579bba42b0a7e857fc5af5888a5f6"
+      }
+    ],
+    "receptionist_expected": [
+      {
+        "file": "owner-sales-script-2026-12-08.md",
+        "heading": "## When the receptionist answers",
+        "sha256": "ce1f9facf619fe60e93aad2846b7640c3af0f9489c5ebab8b1fafb3efbcf77dc"
+      },
+      {
+        "file": "bellview_voice_closer_sales_training.md",
+        "heading": "### 3.1 Intro",
+        "sha256": "1e0203285d6d8e1da4e7b22885714b45682d457ad5c31a6f8174f557bd7d0747"
+      }
+    ],
+    "prospect_unavailable": [
+      {
+        "file": "owner-sales-script-2026-12-08.md",
+        "heading": "## When the receptionist answers",
+        "sha256": "ce1f9facf619fe60e93aad2846b7640c3af0f9489c5ebab8b1fafb3efbcf77dc"
+      },
+      {
+        "file": "objection-handling.md",
+        "heading": "### 4.1 Time and availability",
+        "sha256": "d256e5f8bd00c226a44b815f47888589c827fcc010a3444442a87e613bd64945"
+      }
+    ],
+    "callback_permission": [
+      {
+        "file": "owner-sales-script-2026-12-08.md",
+        "heading": "## When the receptionist answers",
+        "sha256": "ce1f9facf619fe60e93aad2846b7640c3af0f9489c5ebab8b1fafb3efbcf77dc"
+      },
+      {
+        "file": "objection-handling.md",
+        "heading": "### 4.1 Time and availability",
+        "sha256": "d256e5f8bd00c226a44b815f47888589c827fcc010a3444442a87e613bd64945"
+      }
+    ],
+    "callback_direct_line": [
+      {
+        "file": "owner-sales-script-2026-12-08.md",
+        "heading": "## When the receptionist answers",
+        "sha256": "ce1f9facf619fe60e93aad2846b7640c3af0f9489c5ebab8b1fafb3efbcf77dc"
+      },
+      {
+        "file": "objection-handling.md",
+        "heading": "### 4.1 Time and availability",
+        "sha256": "d256e5f8bd00c226a44b815f47888589c827fcc010a3444442a87e613bd64945"
+      }
+    ],
+    "receptionist_message": [
+      {
+        "file": "owner-sales-script-2026-12-08.md",
+        "heading": "## When the receptionist answers",
+        "sha256": "ce1f9facf619fe60e93aad2846b7640c3af0f9489c5ebab8b1fafb3efbcf77dc"
+      },
+      {
+        "file": "compliance.md",
+        "heading": "## 4. Prospect qualification and checkout (BELLVIEW POLICY)",
+        "sha256": "aba0f1a28aed3c0a912c7852a4932ba749c579bba42b0a7e857fc5af5888a5f6"
+      }
+    ],
+    "ce_coordinator": [
+      {
+        "file": "owner-sales-script-2026-12-08.md",
+        "heading": "## When the receptionist answers",
+        "sha256": "ce1f9facf619fe60e93aad2846b7640c3af0f9489c5ebab8b1fafb3efbcf77dc"
+      },
+      {
+        "file": "bellview_voice_closer_sales_training.md",
+        "heading": "### 3.3 Qualification: BANT",
+        "sha256": "6a8eb41ec5118183478b1e686a85877ad8c012dc51f778d53c6b5af0929a4721"
+      }
+    ],
+    "coordinator_need": [
+      {
+        "file": "owner-sales-script-2026-12-08.md",
+        "heading": "## When the receptionist answers",
+        "sha256": "ce1f9facf619fe60e93aad2846b7640c3af0f9489c5ebab8b1fafb3efbcf77dc"
+      },
+      {
+        "file": "bellview_voice_closer_sales_training.md",
+        "heading": "### 3.2 Discovery (Disco)",
+        "sha256": "f3b078260dbdcb33ae3d8575970836cdea8d9a6ecee650c2b4e523ddf77e1ac1"
       }
     ],
     "objection_1": [
@@ -246,6 +438,16 @@
         "file": "objection-handling.md",
         "heading": "## 2. Objection triage and response loop",
         "sha256": "b44273a3978400fe02a9875fb6560d8989a95350df227b548e9a52eca44a603d"
+      },
+      {
+        "file": "product-knowledge.md",
+        "heading": "## 4. Bundle selection",
+        "sha256": "6056f72f4920017aa0b44aaa80f77ab372cc87b687b490fa4cf4ae4eb4a524e5"
+      },
+      {
+        "file": "product-knowledge.md",
+        "heading": "## 6. Learning experience",
+        "sha256": "b2de6f2a7c6c0ec09c4b1da9dbdb7d624b32190a09be7e17276e54c27d7dae20"
       }
     ],
     "authority_1": [
@@ -270,6 +472,16 @@
         "file": "objection-handling.md",
         "heading": "## 2. Objection triage and response loop",
         "sha256": "b44273a3978400fe02a9875fb6560d8989a95350df227b548e9a52eca44a603d"
+      },
+      {
+        "file": "product-knowledge.md",
+        "heading": "## 4. Bundle selection",
+        "sha256": "6056f72f4920017aa0b44aaa80f77ab372cc87b687b490fa4cf4ae4eb4a524e5"
+      },
+      {
+        "file": "product-knowledge.md",
+        "heading": "## 6. Learning experience",
+        "sha256": "b2de6f2a7c6c0ec09c4b1da9dbdb7d624b32190a09be7e17276e54c27d7dae20"
       }
     ],
     "trust_1": [
@@ -284,16 +496,26 @@
         "sha256": "b44273a3978400fe02a9875fb6560d8989a95350df227b548e9a52eca44a603d"
       }
     ],
-    "webce_1": [
+    "current_provider_1": [
       {
         "file": "objection-handling.md",
-        "heading": "## 5. WebCE competitive objection handling",
-        "sha256": "b9528f3ac0dbd3e8b46613140b66b93b30a8bc9a545a61ebca8befabad34a379"
+        "heading": "## 5. Current-provider objection handling",
+        "sha256": "457282b742597cb9816a862cd404c0968f0daf4aa72d13cd7977cd994a4a7746"
       },
       {
         "file": "objection-handling.md",
         "heading": "## 2. Objection triage and response loop",
         "sha256": "b44273a3978400fe02a9875fb6560d8989a95350df227b548e9a52eca44a603d"
+      },
+      {
+        "file": "product-knowledge.md",
+        "heading": "## 4. Bundle selection",
+        "sha256": "6056f72f4920017aa0b44aaa80f77ab372cc87b687b490fa4cf4ae4eb4a524e5"
+      },
+      {
+        "file": "product-knowledge.md",
+        "heading": "## 6. Learning experience",
+        "sha256": "b2de6f2a7c6c0ec09c4b1da9dbdb7d624b32190a09be7e17276e54c27d7dae20"
       }
     ],
     "reask_1": [
@@ -342,6 +564,16 @@
         "file": "objection-handling.md",
         "heading": "## 2. Objection triage and response loop",
         "sha256": "b44273a3978400fe02a9875fb6560d8989a95350df227b548e9a52eca44a603d"
+      },
+      {
+        "file": "product-knowledge.md",
+        "heading": "## 4. Bundle selection",
+        "sha256": "6056f72f4920017aa0b44aaa80f77ab372cc87b687b490fa4cf4ae4eb4a524e5"
+      },
+      {
+        "file": "product-knowledge.md",
+        "heading": "## 6. Learning experience",
+        "sha256": "b2de6f2a7c6c0ec09c4b1da9dbdb7d624b32190a09be7e17276e54c27d7dae20"
       }
     ],
     "authority_2": [
@@ -366,6 +598,16 @@
         "file": "objection-handling.md",
         "heading": "## 2. Objection triage and response loop",
         "sha256": "b44273a3978400fe02a9875fb6560d8989a95350df227b548e9a52eca44a603d"
+      },
+      {
+        "file": "product-knowledge.md",
+        "heading": "## 4. Bundle selection",
+        "sha256": "6056f72f4920017aa0b44aaa80f77ab372cc87b687b490fa4cf4ae4eb4a524e5"
+      },
+      {
+        "file": "product-knowledge.md",
+        "heading": "## 6. Learning experience",
+        "sha256": "b2de6f2a7c6c0ec09c4b1da9dbdb7d624b32190a09be7e17276e54c27d7dae20"
       }
     ],
     "trust_2": [
@@ -380,16 +622,26 @@
         "sha256": "b44273a3978400fe02a9875fb6560d8989a95350df227b548e9a52eca44a603d"
       }
     ],
-    "webce_2": [
+    "current_provider_2": [
       {
         "file": "objection-handling.md",
-        "heading": "## 5. WebCE competitive objection handling",
-        "sha256": "b9528f3ac0dbd3e8b46613140b66b93b30a8bc9a545a61ebca8befabad34a379"
+        "heading": "## 5. Current-provider objection handling",
+        "sha256": "457282b742597cb9816a862cd404c0968f0daf4aa72d13cd7977cd994a4a7746"
       },
       {
         "file": "objection-handling.md",
         "heading": "## 2. Objection triage and response loop",
         "sha256": "b44273a3978400fe02a9875fb6560d8989a95350df227b548e9a52eca44a603d"
+      },
+      {
+        "file": "product-knowledge.md",
+        "heading": "## 4. Bundle selection",
+        "sha256": "6056f72f4920017aa0b44aaa80f77ab372cc87b687b490fa4cf4ae4eb4a524e5"
+      },
+      {
+        "file": "product-knowledge.md",
+        "heading": "## 6. Learning experience",
+        "sha256": "b2de6f2a7c6c0ec09c4b1da9dbdb7d624b32190a09be7e17276e54c27d7dae20"
       }
     ],
     "reask_2": [
@@ -525,14 +777,19 @@
     ],
     "identity_question": [
       {
+        "file": "owner-sales-script-2026-12-08.md",
+        "heading": "## When the receptionist answers",
+        "sha256": "ce1f9facf619fe60e93aad2846b7640c3af0f9489c5ebab8b1fafb3efbcf77dc"
+      },
+      {
         "file": "bellview_voice_closer_sales_training.md",
         "heading": "### 3.1 Intro",
-        "sha256": "a37e0396ce2d21579a56c2c49043f4daeb179452cc342cfe32dbbaa58395d95b"
+        "sha256": "1e0203285d6d8e1da4e7b22885714b45682d457ad5c31a6f8174f557bd7d0747"
       },
       {
         "file": "qa-training.md",
         "heading": "## 4. Critical gates (not averaged into the sales score)",
-        "sha256": "ece5fa535c7177d5b877466266d6e56f5b60777822b6ac15f8716194d4b36671"
+        "sha256": "766fd204a85f6744928c2d136e55996c43840d4e0b8f326674d0d401cec0621f"
       }
     ],
     "product_question": [
@@ -550,6 +807,21 @@
         "file": "compliance.md",
         "heading": "## 4. Prospect qualification and checkout (BELLVIEW POLICY)",
         "sha256": "aba0f1a28aed3c0a912c7852a4932ba749c579bba42b0a7e857fc5af5888a5f6"
+      },
+      {
+        "file": "product-knowledge.md",
+        "heading": "## 4. Bundle selection",
+        "sha256": "6056f72f4920017aa0b44aaa80f77ab372cc87b687b490fa4cf4ae4eb4a524e5"
+      },
+      {
+        "file": "product-knowledge.md",
+        "heading": "## 6. Learning experience",
+        "sha256": "b2de6f2a7c6c0ec09c4b1da9dbdb7d624b32190a09be7e17276e54c27d7dae20"
+      },
+      {
+        "file": "product-knowledge.md",
+        "heading": "## 8. Completion, credit reporting and certificates",
+        "sha256": "51f88837eb3df55ddc791886b24b79f510fee66fab6ec15838f4313b2209911d"
       }
     ],
     "payment_privacy": [
@@ -561,9 +833,14 @@
     ],
     "transfer_opening": [
       {
+        "file": "owner-sales-script-2026-12-08.md",
+        "heading": "## Opening",
+        "sha256": "79552482930980caecd7f7e7899dea65904cd587640359945e974ab5f7e6fe69"
+      },
+      {
         "file": "bellview_voice_closer_sales_training.md",
         "heading": "### 3.1 Intro",
-        "sha256": "a37e0396ce2d21579a56c2c49043f4daeb179452cc342cfe32dbbaa58395d95b"
+        "sha256": "1e0203285d6d8e1da4e7b22885714b45682d457ad5c31a6f8174f557bd7d0747"
       },
       {
         "file": "compliance.md",
@@ -620,6 +897,11 @@
       }
     ],
     "offer_retry": [
+      {
+        "file": "owner-sales-script-2026-12-08.md",
+        "heading": "## Opening",
+        "sha256": "79552482930980caecd7f7e7899dea65904cd587640359945e974ab5f7e6fe69"
+      },
       {
         "file": "bellview_voice_closer_sales_training.md",
         "heading": "### 3.4 Bridge and pitch",
@@ -699,9 +981,14 @@
     ],
     "reset_recipient": [
       {
+        "file": "owner-sales-script-2026-12-08.md",
+        "heading": "## Opening",
+        "sha256": "79552482930980caecd7f7e7899dea65904cd587640359945e974ab5f7e6fe69"
+      },
+      {
         "file": "bellview_voice_closer_sales_training.md",
         "heading": "### 3.1 Intro",
-        "sha256": "a37e0396ce2d21579a56c2c49043f4daeb179452cc342cfe32dbbaa58395d95b"
+        "sha256": "1e0203285d6d8e1da4e7b22885714b45682d457ad5c31a6f8174f557bd7d0747"
       },
       {
         "file": "compliance.md",
@@ -711,9 +998,14 @@
     ],
     "transfer_reset_recipient": [
       {
+        "file": "owner-sales-script-2026-12-08.md",
+        "heading": "## Opening",
+        "sha256": "79552482930980caecd7f7e7899dea65904cd587640359945e974ab5f7e6fe69"
+      },
+      {
         "file": "bellview_voice_closer_sales_training.md",
         "heading": "### 3.1 Intro",
-        "sha256": "a37e0396ce2d21579a56c2c49043f4daeb179452cc342cfe32dbbaa58395d95b"
+        "sha256": "1e0203285d6d8e1da4e7b22885714b45682d457ad5c31a6f8174f557bd7d0747"
       },
       {
         "file": "compliance.md",
@@ -848,14 +1140,28 @@
       }
     ]
   },
-  "artifactSha256": "d9347c296a3bce5aa6817a73fed43d5b6e9221e8c325d4ce134a1a258c42d46d",
-  "scope": "unpublished-test-only",
+  "globalExampleSources": [
+    {
+      "sourceNodeId": "opening",
+      "sourceExampleId": "opening__optout_priority",
+      "globalNodeId": "dnc",
+      "exampleIndex": 0
+    },
+    {
+      "sourceNodeId": "transfer_opening",
+      "sourceExampleId": "transfer_opening__optout_priority",
+      "globalNodeId": "dnc",
+      "exampleIndex": 1
+    }
+  ],
+  "artifactSha256": "467d94691ea3d1db98feba3fe9237a5b00049b9db8181163428a492581b43f8e",
+  "scope": "reviewed-sales-dialogue",
   "productionBlockers": [
     "Live signed opt-out suppression and callback cancellation are not connected.",
     "Stripe attribution and real-time payment verification are not connected; SALE is never asserted.",
     "Verified human callback number/transfer and recording incident handling are not configured.",
     "Current course approvals, exact credit allocations, methods/equipment/exam/refund terms and live checkout require verification.",
     "Original private training transcript is not in this checkout; original-source fidelity is not certified.",
-    "Vendor simulations and voice/interruptions testing must pass before any publication."
+    "Live voice/model behavior has not been validated; paid simulations require separate authorization."
   ]
 }

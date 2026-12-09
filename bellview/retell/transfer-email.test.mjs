@@ -40,7 +40,7 @@ test('catalog lists three options and advances only after the prospect chooses',
  const b=build(),by=new Map(b.flow.nodes.map(n=>[n.id,n]));
  for(const id of ['transfer_license','transfer_authority','transfer_permission','extract_transfer_license','transfer_license_guard'])assert.ok(!by.has(id));
  assert.equal(by.get('offer').instruction.type,'static_text');
- for(const text of ['Property and Casualty','Life and Health','Adjuster','24 credit hours','ethics','final exam','$110.20','Which bundle'])assert.ok(by.get('offer').instruction.text.includes(text));
+ for(const text of ['Property and Casualty','Life and Health','Adjuster','24-hour online bundles','ethics','final exam','$110.20','Which bundle'])assert.ok(by.get('offer').instruction.text.includes(text));
  assert.match(by.get('offer').edges.find(e=>e.destination_node_id==='purchase_ask').transition_condition.prompt,/personally chooses/);
  const unclear=replay({start:'offer',choices:[{fallback:true},{fallback:true}]});assert.equal(unclear.end,'finish_support');
  const selected=replay({start:'offer',choices:[{to:'purchase_ask'},{to:'website'},{to:'website_directed'}]});assert.equal(selected.variables.bv_disposition,'WEBSITE_DIRECTED');

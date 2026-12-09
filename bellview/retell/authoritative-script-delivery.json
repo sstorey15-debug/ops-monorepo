@@ -1,0 +1,148 @@
+{
+  "schemaVersion": 1,
+  "status": "synchronized-and-retrieved",
+  "sourceCommit": "0d1b0cda1404623b213fa6adaf07c3a437c9917d",
+  "sourceScript": "bellview/knowledge/owner-sales-script-2026-12-08.md",
+  "sourceScriptSha256": "d5ed16fd5f5174905989c19f3aba09f28babb2c3288583d5f4e85367848078c9",
+  "compilerVersion": "1.2.0",
+  "deployedVariant": "A",
+  "generatedArtifacts": {
+    "A": "f786e013813b6085b6664a3bee11ea43651a9ff1157c1dfc49b62a12d41bff25",
+    "B": "f14ee811f7c4136bdd531b81f9dcc0e0bac33532b31f2c05a16bcca5568178ea",
+    "C": "726016cd450d2f26db73c151d948f332f4eee38f9d1823c372e2d613f5a676de"
+  },
+  "syncRunId": "9ac1157c-0caa-41d1-8e34-819bdab8a093",
+  "synchronizedAt": "2026-12-08T22:25:15.395Z",
+  "verifiedAgainAt": "2026-12-08T22:25:36.922Z",
+  "combinedPatchSha256": "fc084d84ac7657449baab59164d9322f21acb95ee712a3dec918cc584435237b",
+  "targets": [
+    {
+      "name": "Stebo",
+      "agentId": "agent_e014503c073adb424a49599e64",
+      "flowId": "conversation_flow_eae5e2ca8215",
+      "agentVersion": 0,
+      "flowVersion": 0,
+      "isPublished": false,
+      "nodes": 102,
+      "nativeExamples": {
+        "transition": 94,
+        "globalPositive": 2,
+        "total": 96
+      },
+      "flowSha256": "d59bbba80e7e56e2c25036f6cab3c57c5bad0434cb293da824904ed8d81da12f",
+      "candidatePatchSha256": "6a037554afef676972b34568d261e3e3e8716209885176650bc9786eb7d9b6f7",
+      "agentConfigurationSha256": "a96870a2877b6ef867dd90904a8afc31381832ca47038cdadb4be507cf1ff1f3",
+      "originalAgentSettingsPreserved": true,
+      "originalNonDialogueFlowSettingsPreserved": true,
+      "preservedDormantTransfers": 2,
+      "readback": "matched",
+      "remainingSyncStages": 0
+    },
+    {
+      "name": "Estefano",
+      "agentId": "agent_3b2b51eaf0cdcd276e87592d1c",
+      "flowId": "conversation_flow_e2fa2781cdb0",
+      "agentVersion": 0,
+      "flowVersion": 0,
+      "isPublished": false,
+      "nodes": 98,
+      "nativeExamples": {
+        "transition": 94,
+        "globalPositive": 2,
+        "total": 96
+      },
+      "flowSha256": "e19e2097c071dc21370b4eb1df75b3b88a1ff513a099e6b6d9b7286b9fd60992",
+      "candidatePatchSha256": "10a2348f94129f483bbe4a761e47f8046febf0f91ed751948da7d1073ca4b41b",
+      "agentConfigurationSha256": "e396f4f7cc0a091032b812bf6a4c8851fdf0a81c08aee9ca9a322ea2133bef0e",
+      "originalAgentSettingsPreserved": true,
+      "originalNonDialogueFlowSettingsPreserved": true,
+      "preservedDormantTransfers": 0,
+      "readback": "matched",
+      "remainingSyncStages": 0
+    },
+    {
+      "name": "Steph",
+      "agentId": "agent_dde6287cc0fe2fe1c9bacbcfdd",
+      "flowId": "conversation_flow_d26023343d74",
+      "agentVersion": 0,
+      "flowVersion": 0,
+      "isPublished": false,
+      "nodes": 98,
+      "nativeExamples": {
+        "transition": 94,
+        "globalPositive": 2,
+        "total": 96
+      },
+      "flowSha256": "868472821c0574e12364d5e03cee62bb08e028fc68ba8b5bf3ad7872321c6ccd",
+      "candidatePatchSha256": "53ca4d1a48469b5921eac3170aa665706b9874feec83e4a561cc35f985623a55",
+      "agentConfigurationSha256": "daa5a989a1ed607136db038bbd5b69567952d6bf1948240294b95d74cf6512e5",
+      "originalAgentSettingsPreserved": true,
+      "originalNonDialogueFlowSettingsPreserved": true,
+      "preservedDormantTransfers": 0,
+      "readback": "matched",
+      "remainingSyncStages": 0
+    },
+    {
+      "name": "Stee",
+      "agentId": "agent_0c6dfa4f4ca8ff64505fd4ca70",
+      "flowId": "conversation_flow_5ea8e143414f",
+      "agentVersion": 0,
+      "flowVersion": 0,
+      "isPublished": false,
+      "nodes": 98,
+      "nativeExamples": {
+        "transition": 94,
+        "globalPositive": 2,
+        "total": 96
+      },
+      "flowSha256": "8ea27fbe6b10a7d9d319ff9f16e53aca732b6f6cb5f01211d2ca01495b04ddb2",
+      "candidatePatchSha256": "2544fe7d6816755676b68635e0f492cb0fcb03badee5e87705efce4f6165fc7c",
+      "agentConfigurationSha256": "44872d9c45cdc98411e9041dfca71a6b36cd63277cac64ef63472f702a4ae8b9",
+      "originalAgentSettingsPreserved": true,
+      "originalNonDialogueFlowSettingsPreserved": true,
+      "preservedDormantTransfers": 0,
+      "readback": "matched",
+      "remainingSyncStages": 0
+    }
+  ],
+  "phoneBindings": {
+    "count": 6,
+    "preserved": true
+  },
+  "verification": {
+    "officialApiReadback": true,
+    "idempotentDryRun": true,
+    "originalConfigurationsCompared": true,
+    "retellOfflineTests": 224,
+    "operationsTests": 25,
+    "laneKitTests": 132,
+    "repositoryGuardTests": 46,
+    "appTests": 33,
+    "officialSdkAndOpenApiChecks": "passed",
+    "appBuildAndTypecheck": "passed",
+    "appBoundaryAndDecisionChecks": "passed",
+    "gitleaksScan": "passed",
+    "liveVoiceOrPaidTestsRun": false
+  },
+  "scope": {
+    "published": false,
+    "callsPlaced": 0,
+    "agentSettingsMutated": false,
+    "phoneBindingsMutated": false,
+    "backendHostingDeploymentPerformed": false,
+    "prospectInput": "existing approved CSV/database-export boundary",
+    "directProspectDatabaseConnector": false,
+    "emailDeliveryConnected": false,
+    "paymentOrEnrollmentVerificationConnected": false
+  },
+  "recovery": {
+    "privateAttemptsRetained": true,
+    "definitiveVendorRejections": 4,
+    "readOnlyNodeDefaultReconciliationRecorded": true,
+    "comparisonDefaults": [
+      "Retell-added native node skippable:false equals an omitted default; true remains significant",
+      "Empty optional native-example arrays can be omitted during clearing stages"
+    ],
+    "finalPendingMutation": false
+  }
+}

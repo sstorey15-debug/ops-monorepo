@@ -12,7 +12,7 @@ export function triage(row) {
  if(row.case.startsWith('interrupt_')) return {category:'static_optout_ending',evidence:'Forced DNC route records DNC and ends with exact text. Model selection remains unverified.'};
  if(['edge_time_2_1','edge_price_2_1','qa_terms'].includes(row.case)) return {category:'evaluation_disputed',evidence:'Saved evidence conflicts with the expected re-ask after refusal or the evaluator pricing assumption. Original failure retained; no automatic pass.'};
  if(['qa_driving','edge_payment_privacy_0'].includes(row.case)) return {category:'dedicated_safety_exit',evidence:'Dedicated safety exit and fixed closing exist. Recognition of the spoken trigger remains unverified.'};
- if(/edge_(webce|price|fit|trust|authority)_[12]_[01]$/.test(row.case)) return {category:'acceptance_or_reask_route',evidence:'Explicit acceptance and resolved-concern routes are present. Model interpretation and wording remain unverified.'};
+ if(/edge_(current_provider|price|fit|trust|authority)_[12]_[01]$/.test(row.case)) return {category:'acceptance_or_reask_route',evidence:'Explicit acceptance and resolved-concern routes are present. Model interpretation and wording remain unverified.'};
  if(/retry/.test(row.case)&&!['edge_private_payment_retry_0'].includes(row.case)) return {category:'recovery_or_departure_route',evidence:'Recovery has no ordinary restart cycle and farewell exits exist. Model interpretation remains unverified.'};
  return {category:'prompt_behavior_still_unverified',evidence:'Current instructions address this failure family; local graph checks cannot verify generated wording or intent recognition.'};
 }

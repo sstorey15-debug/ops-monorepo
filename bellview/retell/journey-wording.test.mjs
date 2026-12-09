@@ -8,11 +8,14 @@ import {approvedPricing} from './facts.mjs';
 
 // These assertions verify compiled speech boundaries and native routing inputs,
 // not the model's interpretation of those inputs.
-test('fixed discovery and website steps contain only their one-stage spoken question',()=>{
+test('conditional prospect discovery and fixed website guidance retain their stage boundaries',()=>{
  for(const variant of ['A','B','C']) {
   const b=build(variant),by=Object.fromEntries(b.flow.nodes.map(n=>[n.id,n]));
-  assert.equal(by.discovery.instruction.type,'static_text');
-  assert.equal(by.discovery.instruction.text,'Have you finished your continuing education for this renewal?');
+  assert.equal(by.discovery.instruction.type,'prompt');
+  assert.match(by.discovery.instruction.text,/Have you finished your CE for this renewal/);
+  assert.match(by.discovery.instruction.text,/prospect_renewal_verified is exactly true/);
+  assert.match(by.discovery.instruction.text,/intended prospect rather than staff/);
+  assert.doesNotMatch(by.discovery.instruction.text,/December|\$79|final exam/);
   assert.equal(by.opening.skip_response_edge.destination_node_id,'discovery');
   for(const id of ['website','website_retry']){
    assert.equal(by[id].instruction.type,'static_text');
@@ -26,7 +29,11 @@ test('node provenance cannot append raw methodology instructions to compiled spe
  const b=build(),by=new Map(b.flow.nodes.map(n=>[n.id,n])),prices=approvedPricing(loadSources());
  for(const d of definition('A')){
   const id=d.type==='end'?`finish_${d.id}`:d.id;
-  assert.equal(by.get(id).instruction.text,prices.render(d.instruction),id);
+  if(d.static) assert.equal(by.get(id).instruction.text,prices.render(d.instruction),id);
+  else {
+   assert.ok(by.get(id).instruction.text.startsWith(prices.render(d.instruction)),id);
+   assert.doesNotMatch(by.get(id).instruction.text,/^#{1,6} |Current Markdown source excerpts|Canonical outcomes/m);
+  }
   assert.ok(b.manifest.nodeSources[id].length>0,`${id} retains provenance`);
  }
  assert.doesNotMatch(by.get('qualification').instruction.text,/What type of license are you renewing/);
@@ -96,7 +103,7 @@ test('private payment speech requests only non-sensitive status without promisin
    assert.equal(by[id].instruction.text,'Please follow the checkout instructions privately when you are ready. If you have already submitted payment, do not submit it again. Do not say payment details aloud. I cannot verify payment or enrollment. Let me know only whether you submitted it or encountered an error.');
    assert.ok(by[id].edges.some(e=>e.destination_node_id==='payment_pending'));
    assert.ok(by[id].finetune_transition_examples.some(e=>e.destination_node_id==='payment_pending'&&e.id.endsWith('__submitted_payment')));
-   assert.ok(by[id].finetune_transition_examples.some(e=>e.destination_node_id===id&&e.id.endsWith('__not_submitted')));
+   assert.ok(by[id].finetune_transition_examples.some(e=>!Object.hasOwn(e,'destination_node_id')&&e.id.endsWith('__not_submitted')));
   }
  }
 });

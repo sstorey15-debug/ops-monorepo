@@ -21,6 +21,6 @@ export function provenance(sources) {
   return {
     sources: Object.entries(sources).map(([file, text]) => ({file: `bellview/knowledge/${file}`, sha256: digest(text)})),
     originalTranscript: existsSync(original) ? {status:'available', sha256:digest(readFileSync(original, 'utf8'))} : {status:'missing', expectedSha256:'4a65f9affde9a80f65d89e4ffa8161ed9e4d437510fe4cce16781dc40636b3ce'},
-    precedence: ['compliance.md', 'product-knowledge.md (owner correction: exam required)', 'manifest.md conflict resolutions', 'assigned variant', 'shared methodology'],
+    precedence: ['current owner requirements: accurate automated identity, truthful backend operations, immediate opt-out', 'compliance.md', 'product-knowledge.md (owner correction: exam required)', 'owner-sales-script-2026-12-08.md (authoritative dialogue and tone; conflicting factual examples are source-only)', 'manifest.md conflict resolutions', 'assigned variant', 'shared methodology'],
   };
 }

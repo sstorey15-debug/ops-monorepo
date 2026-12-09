@@ -1,5 +1,5 @@
 {
-  "agent_name": "Bellview CE TEST A v1.1.14",
+  "agent_name": "Bellview CE TEST A v1.2.3",
   "voice_id": "11labs-Adrian",
   "language": "en-US",
   "interruption_sensitivity": 0.9,
@@ -45,7 +45,7 @@
         "TECH_ERROR",
         "UNKNOWN"
       ],
-      "description": "Exactly one Bellview outcome. Prefer the terminal bv_disposition collected variable when supported by the transcript; never override a recorded DNC. Preserve the furthest established stage on ordinary goodbye. DNC overrides every outcome. Explicit callback request = FOLLOW_UP, but do not claim booked. Customer-reported payment = CHECKOUT_STARTED, never SALE. Keep established outcome after hangup; UNKNOWN for insufficient evidence. Use canonical definitions in the global prompt."
+      "description": "Exactly one Bellview outcome. Prefer the terminal bv_disposition collected variable when supported by the transcript; never override a recorded DNC. Preserve the furthest established stage on ordinary goodbye. DNC overrides every outcome. Explicit callback request = FOLLOW_UP, but do not claim booked. Customer-reported payment = CHECKOUT_STARTED, never SALE. Keep established outcome after hangup; UNKNOWN for insufficient evidence. Use native recorded state and transcript evidence under the canonical flow definitions."
     },
     {
       "type": "string",
@@ -80,7 +80,7 @@
       "type": "string",
       "name": "objections",
       "required": false,
-      "description": "Comma-separated supported codes only: PRICE, CURRENT_PROVIDER_WEBCE, CURRENT_PROVIDER_OTHER, ALREADY_PURCHASED, ALREADY_COMPLETED, NO_TIME, TRUST_OR_LEGITIMACY, COURSE_FORMAT_OR_EXAM, REPORTING_CONCERNS, EMPLOYER_PROVIDES_CE, NOT_DUE, PAYMENT_OR_CHECKOUT_ISSUE, OTHER. Empty if none."
+      "description": "Comma-separated supported codes only: PRICE, CURRENT_PROVIDER_OTHER, ALREADY_PURCHASED, ALREADY_COMPLETED, NO_TIME, TRUST_OR_LEGITIMACY, COURSE_FORMAT_OR_EXAM, REPORTING_CONCERNS, EMPLOYER_PROVIDES_CE, NOT_DUE, PAYMENT_OR_CHECKOUT_ISSUE, OTHER. Empty if none."
     },
     {
       "type": "string",

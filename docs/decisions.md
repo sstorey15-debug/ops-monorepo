@@ -430,3 +430,59 @@ calls, or a send/dial tool reaches an agent while the checker passes.
 **Decision:** Align the sales script, shared methodology, objection handling, product checklist, compliance wording, QA references, dispositions, checkout conversation guidance and manifest. Use Stephen Storey with the existing recording notice and no permission question or unsolicited AI introduction; answer AI questions truthfully. Explain three bundles and confirm the prospect's choice without a license interview, clarify vague agreement, protect prospect information from gatekeepers, exclude unapproved competitor claims, require accurate exam statements, and distinguish callback requests from verified bookings. Preserve immediate DNC termination and notation. Financial instructions, calling authorization and release-evaluation requirements are unchanged.
 
 **Validation:** Independent Markdown review passed. Regenerated local A/B/C artifacts and source provenance; 168 offline tests, schema checks, 46 repository guards and the app boundary check passed. No routing topology changes. No model inference, Retell requests, calls, Stripe actions or deployment. Prior 1.1.13 behavioral evidence is preserved under its original fingerprint and does not certify this revised artifact.
+
+## REPO-017 — Authoritative owner dialogue with existing-agent synchronization
+
+**Date:** 2026-12-08
+
+**Decision:** Preserve the December 8 owner script verbatim as a versioned Markdown source and adapt its dialogue in the existing native Retell compiler. Correct automated identity and product claims from current product knowledge, retain the conversational CE inquiry/close, and add explicit receptionist/coordinator/unavailable/callback paths. Preserve relevant interest, current-situation, pain and timeline reasoning. Bind optional verified prospect export fields through the existing owner batch adapter and retain callback information in the existing reviewed SQLite call records. Use flow-only synchronization for the four existing draft agents, with complete private before/after snapshots and exact configuration readback.
+
+**Why:** The owner explicitly requested implementation and Retell synchronization while preserving voices, phone numbers, webhooks and analytics. The generic create/update deployment path would overwrite agent settings or create duplicate agents when its state is absent. A dedicated existing-resource update changes only dialogue and preserves other configuration. The original source's exact ethics hours, no-exam claim, human insurance experience, emailed-link delivery and completed enrollment cannot be asserted by the actual agent or available backend.
+
+**Dissent:** Speaking every source line verbatim would preserve wording but contradict verified product facts and the owner's accurate-identity/backend-confirmation requirements. A new CRM or callback scheduler would expand scope unnecessarily. The current repository consumes approved CSV prospect exports; no direct upstream database connector or credentials are configured. Keep that limitation explicit, use validated dynamic fields, and never fabricate missing renewal context or booking success.
+
+**Validation and recovery:** Offline graph, provenance, schema, prospect mapping, callback persistence, DNC precedence, app and repository checks precede API synchronization. Save all agent/flow configurations and phone bindings privately before mutation; retain any configured transfer destinations without adding new active routes. Compare agent settings, non-dialogue flow settings and all phone bindings after each update. Uncertain writes remain journaled for read-only reconciliation rather than blind retries. No outbound calls, messages, paid simulations or publication are part of this change.
+
+**Reopen if:** the owner supplies the actual prospect database/export binding; a backend email, live payment or enrollment operation becomes available; verified product facts change; new model/voice behavior requires a separately authorized test; or existing-resource drift invalidates the saved synchronization plan.
+
+## REPO-018 — Provider-neutral outbound sales guidance
+
+**Date:** 2026-12-09
+
+**Decision:** Remove named-provider sales scripts, review/complaint themes, dedicated node names and QA criteria. Keep the existing current-provider objection pathway using the prospect's actual needs and verified Bellview features, tuition, reporting fee and total. Preserve discovery, qualification, delivery, active listening, timeline, pain points, interest signals, AAA, the five universal closing techniques, checkout assistance and all primary dispositions. Normalize historical provider-specific objection tags into the existing general-provider category during imports.
+
+**Why:** The owner requested a focused content cleanup without architectural changes or new sales features. General provider-preference handling is still necessary to distinguish an existing provider from already-purchased courses and to respect a satisfied prospect's refusal.
+
+**Dissent:** Deleting all current-provider handling would remove useful qualification and duplicate-purchase safeguards. Initial inspection also found two empty subagent placeholders on Stebo. The owner's subsequent request for an identical architecture on every sales agent supersedes retaining these placeholders; REPO-019 records the reviewed common-architecture replacement and publication scope.
+
+**Validation and recovery:** Search all repository content case-insensitively, regenerate A/B/C artifacts, validate native examples and all graph references, and run offline conversation, import and repository checks. Snapshot current drafts, prior published versions and phone bindings privately. Verify zero named-provider instructions in the corrected configuration while preserving voices, phone bindings, webhooks, models and unaffected analytics. Retain uncertain writes for read-only reconciliation. Publication is separately authorized and scoped in REPO-019; no calls or paid model tests are included.
+
+**Reopen if:** the owner requests publication of the cleaned draft; new named-provider instructions appear; a published/draft binding changes; or a new legitimate customer need requires approved provider-neutral guidance.
+
+## REPO-019 — Publish one common sales architecture on existing agents
+
+**Date:** 2026-12-09
+
+**Decision:** Apply the same reviewed variant A global prompt, 98 native nodes, transitions, editor overview and zero native subagent nodes to Stebo, Estefano, Steph and Stee. Use Stephen Storey as the fixed spoken name with an accurate automated-assistant disclosure. Preserve prospect name, renewal month/year and license-category personalization. Remove Stebo's four obsolete template transfer/end nodes, two empty subagent placeholders and stale Outreach Dialer editor note. Keep their original configuration in private backups. Update only the retired provider-specific analytics description; retain all other agent/voice/webhook/backend settings, per-agent attribution identifiers, account phone bindings and root/tag settings.
+
+**Why:** The owner explicitly requested actual Retell API correction and publication of STEBO, then clarified that all sales agents must have the same structure, script, nodes and subagents. The earlier instruction to preserve experiment variants is superseded for these deployments: all use A, with B/C retained as undeployed future candidates. The original snapshot's generic Jordan/PeakReach wording and the retained editor note explain the visible template mismatch; the API supplies no original creator/provenance metadata.
+
+**Dissent:** Keeping the template remnants as disconnected nodes preserves more old configuration but fails the owner's identical-architecture acceptance criteria. The two empty subagent placeholders contain no working sales instructions or transitions and are not part of the authoritative architecture. Creating new agents or rebinding phone numbers would expand scope and is unnecessary.
+
+**Validation and recovery:** Validate the source, all conversation branches structurally, native examples, API schemas and protected integrations locally. Refresh and pin exact current draft versions because the owner may publish independently. Journal and verify every configuration stage; verify all four common drafts before publishing any. Publish each exact version in place through the official API, record the actual response status, then retrieve that published version and compare its response-engine binding and configuration. Preserve all previous published versions. An uncertain publish is reconciled read-only and is never retried blindly. Publishing is explicitly authorized here; outbound calls, purchases, phone creation and paid voice/model testing remain excluded.
+
+**Reopen if:** an unreviewed node, note, binding, voice, webhook, analytics or root/tag change appears; publication/readback differs from the reviewed candidate; or the owner requests a different script, spoken identity or future experiment.
+
+## REPO-020 — Separate universal operating rules from stage prompts
+
+**Date:** 2026-12-09
+
+**Decision:** Compile a short global prompt containing only identity, communication behavior, safety, privacy, context trust and truthful operating limits. Keep discovery, product facts, objection methods, purchase asks and checkout guidance in their existing nodes. Preserve node IDs, edges, static disclosures, dynamic variables and A/B/C purchase-ask distinctions. The existing common deployment selection from REPO-019 remains A for all four agents; this refactor does not introduce a new experiment assignment.
+
+**Why:** The owner requested removal of duplicated and conflicting stage instructions from the oversized global prompt and a durable generator change so future deployments cannot restore it. The authoritative dialogue, the repository's sales-training document (`bellview_voice_closer_sales_training.md`), product knowledge and objection handling remain the source of node guidance. Verified facts and truthful capabilities override conflicting historical script examples.
+
+**Dissent:** Deleting the global excerpts without auditing each destination node could lose material product, checkout and privacy safeguards. Copying all excerpts into every node would recreate the same instruction overlap. Stage-specific guidance belongs only where it is needed; universal safety priorities remain available throughout the call.
+
+**Validation and recovery:** Regression-check global scope, retained node safeguards, variant differences, native topology and source provenance. Run offline and API schema checks. Use a fresh private synchronization journal for the revised candidate, preserve previous backups, verify each API write and protected configuration, then publish the exact reviewed existing versions under the owner's publication authorization. No calls or paid tests are included.
+
+**Reopen if:** global scope expands to include stage scripts, authoritative facts change, or readback reveals concurrent owner changes or a protected configuration difference.

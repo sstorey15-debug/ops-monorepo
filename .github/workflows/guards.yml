@@ -18,6 +18,8 @@ jobs:
       - run: node tools/check-app-boundary.mjs .
       - name: app server and integration adapters (read-only Retell gateway, gates bridge)
         run: node --test "app/server/**/*.test.ts"
+      - name: aggregate reporting tests
+        run: node --test app/server/governance/reporting.test.mjs
   kit:
     name: lane kit selftest and gate lint
     runs-on: ubuntu-latest

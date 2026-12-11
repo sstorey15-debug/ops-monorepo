@@ -11,3 +11,6 @@ This standalone module is deliberately not an HTTP route. No financial data belo
 - marginGate: conservative daily positive contribution on days with sales, with reconciled evidence; no-sale-day treatment requires agreement.
 
 No account access, live data adapters, reporting delivery or external actions are implemented. Do not add raw records or private policy values to Git. Verify attribution, deduplication, refunds and bank settlement before supplying aggregates. Existing call safety gates remain unchanged. This change adds no dependencies. Decision: keep the calculation layer separate from the console until access control and private data sourcing are verified.
+
+## Operator workflow
+Keep the input and output outside the checkout, with owner-only file permissions. Run `node app/server/governance/report-cli.mjs < /private/report-input.json > /private/report-output.json`. Input is an object with `weeks`, `policy`, optional `bank`, `capital` and `days`; see the synthetic test fixture for required weekly fields. Null output sections mean missing evidence, never zero. No automatic external delivery. Review and attest before sharing.

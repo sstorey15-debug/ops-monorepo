@@ -9,3 +9,6 @@ test('four weeks, refunds and violations',()=>{const a=weeks();assert.equal(pilo
 test('unknown values and duplicate weeks fail',()=>{assert.throws(()=>weekly({...w,voiceCents:null},policy));const a=weeks();a[1].weekStart=a[0].weekStart;assert.throws(()=>pilot(a,policy))});
 test('bank and principal separated',()=>{assert.equal(reconcile({openingCents:0,settledReceiptsCents:100,fundingCents:1000,otherInflowsCents:0,outflowsCents:20,distributionsCents:0,actualClosingCents:1080}).reconciled,true);assert.equal(capitalBalance(1000,200),800)});
 test('daily margin requires evidence',()=>{const a=Array.from({length:30},(_,i)=>({date:new Date(Date.UTC(2026,10,1+i)).toISOString().slice(0,10),netSales:1,contributionCents:10,reconciled:true}));assert.equal(marginGate(a),true);a[0].netSales=0;assert.equal(marginGate(a),false)});
+
+import {report} from './report-cli.mjs';
+test('operator report marks missing evidence unknown',()=>{const a=report({weeks:weeks().slice(0,1),policy});assert.equal(a.pilot,null);assert.equal(a.bank,null);assert.equal(a.requiresHumanVerification,true);assert.throws(()=>report({weeks:[],policy}));});
